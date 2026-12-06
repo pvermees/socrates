@@ -1,0 +1,265 @@
+<!DOCTYPE html> 
+<html lang='en-US' xml:lang='en-US'> 
+<head><title>8 Error estimation</title> 
+<meta charset='utf-8' /> 
+<meta content='TeX4ht (https://tug.org/tex4ht/)' name='generator' /> 
+<meta content='width=device-width,initial-scale=1' name='viewport' /> 
+<link href='geostats.css' rel='stylesheet' type='text/css' /> 
+<meta content='geostats.tex' name='src' /> 
+<script>window.MathJax = { tex: { packages: {"[+]": ["tagformat"]}, tags: "ams", tagformat: { number: function (n) { var chapter = parseInt(document.title); return isNaN(chapter) ? String(n) : chapter + "." + n; } }, macros: { gap: "\\hspace{4pt}", tgap: "\\hspace{1pt}" } } }</script> 
+<script async='async' id='MathJax-script' src='https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js' type='text/javascript'></script>  
+</head><body>
+   <!-- l. 1 --><div class='crosslinks'><p class='noindent'>[<a href='geostatsch9.html'>next</a>] [<a href='geostatsch7.html'>prev</a>] [<a href='geostatsch7.html#tailgeostatsch7.html'>prev-tail</a>] [<a href='#tailgeostatsch8.html'>tail</a>] [<a href='index.html#geostatsch8.html'>up</a>] </p></div>
+   <h2 class='chapterHead' id='error-estimation'><span class='titlemark'>Chapter 8</span><br /><a id='x10-370008'></a>Error estimation</h2>
+<!-- l. 4 --><p class='noindent'>Suppose that the extinction of the dinosaurs has been dated at 65 Ma in one field location, and a
+meteorite impact has been dated at 64 Ma elsewhere. These two numbers are effectively meaningless in
+the absence of an estimate of precision. Taken at face value, the dates imply that the meteorite impact
+took place 1 million years after the mass extinction, which rules out a causal relationship between the
+two events. However, if the analytical uncertainty of the age estimates is significantly greater than 1
+Myr, then such a causal relationship remains plausible. There are two aspects of analytical uncertainty
+that need to be considered:
+</p>
+     <ul class='itemize1'>
+     <li class='itemize'><span class='cmbx-10x-x-109'>accuracy </span>is the closeness of a statistical estimate to its true (but unknown) value.
+     </li>
+     <li class='itemize'><span class='cmbx-10x-x-109'>precision </span>is the closeness of multiple measurements to each other.</li></ul>
+<!-- l. 22 --><p class='noindent' id='darts-board-illustration-of-accuracy-closeness-to-the-centre-and-precision-closeness-of-the-measurements-the-best-case-scenario-combines-high-precision-with-high-accuracy-the-worst-case-scenario-combines-high-precision-with-low-accuracy-this-is-the-worst-possible-situation-because-the-high-precision-gives-false-confidence-in-the-data-'><img alt='PIC' class='graphics' src='../figures/accuracyvsprecision.svg' style='width:100%' /> <a id='x10-37001r1'></a>
+</p>
+<figcaption class='caption'><span class='id'>Figure 8.1: </span><span class='content'>Darts board illustration of accuracy (closeness to the centre) and precision (closeness
+of the measurements). The best case scenario combines high precision with high accuracy. The
+worst case scenario combines high precision with low accuracy. This is the worst possible situation
+because the high precision gives false confidence in the data.
+</span></figcaption><!-- tex4ht:label?: x10-37001r1  --><p>
+   Accuracy can be assessed by analysing <span class='cmti-10x-x-109'>reference materials </span>(or ‘secondary standards’) whose true
+parameter values are known through independent means. This procedure involves little statistics and
+won’t be discussed further in this chapter. Quantifying precision is a more involved process that is also
+known as <span class='cmbx-10x-x-109'>error propagation</span>. This procedure will be discussed in some detail in the following
+sections.
+   
+   </p><h3 class='sectionHead' id='error-propagation'><span class='titlemark'>8.1   </span> <a id='x10-380008.1'></a>Error propagation</h3>
+<!-- l. 43 --><p class='noindent'>Suppose that a physical quantity (<span class='mathjax-inline'>\(z\)</span>) is calculated as a function (<span class='mathjax-inline'>\(g\)</span>) of some measurements (<span class='mathjax-inline'>\(x\)</span>):
+</p><div class='mathjax-env mathjax-equation'>\begin{equation} z = g(x) \label {eq:zgx} \end{equation}</div><p><a id='x10-38001r1'></a>
+<!-- l. 50 --></p><p class='noindent'>and suppose that replicate measurements of <span class='mathjax-inline'>\(x\)</span> (<span class='mathjax-inline'>\(x_i\)</span>, for <span class='mathjax-inline'>\(i=1...n\)</span>) <span class='cmti-10x-x-109'>follow a normal distribution </span>with mean <span class='mathjax-inline'>\(\bar {x}\)</span> and
+standard deviation <span class='mathjax-inline'>\(s[x]\)</span>. Then these values can be used to estimate <span class='mathjax-inline'>\(s[z]\)</span>, the standard deviation of the
+calculated value <span class='mathjax-inline'>\(z\)</span>. If the function <span class='mathjax-inline'>\(g\)</span> is (approximately) linear in the vicinity of <span class='mathjax-inline'>\(\bar {x}\)</span>, then small deviations <span class='mathjax-inline'>\((\bar {x}-x_i)\)</span> of
+the measured parameter <span class='mathjax-inline'>\(x_i\)</span> from the mean value <span class='mathjax-inline'>\(\bar {x}\)</span> are proportional to small deviations <span class='mathjax-inline'>\((\bar {z}-z_i)\)</span> of the estimated
+quantity <span class='mathjax-inline'>\(z\)</span> from the mean value <span class='mathjax-inline'>\(\bar {z}=g(\overline {x})\)</span>.
+</p><!-- l. 60 --><p class='indent'>   Recall the definition of the sample standard deviation and variance (Equation <a href='geostatsch7.html#x9-36005r12'>7.12<!-- tex4ht:ref: eq:stdevrepeat  --></a>):
+</p><div class='mathjax-env mathjax-equation'>\begin{equation} s[z]^2 \equiv \frac {1}{n-1} \sum _{i=1}^{n} (z_i-\bar {z})^2 \label {eq:varz} \end{equation}</div><p><a id='x10-38002r2'></a>
+<!-- l. 67 --></p><p class='indent'>   Let <span class='mathjax-inline'>\(\partial {z}/\partial {x}\)</span> be the slope of the function <span class='mathjax-inline'>\(g\)</span> with respect to the measurements <span class='mathjax-inline'>\(x\)</span> (evaluated at
+<span class='mathjax-inline'>\(\bar {x}\)</span>)<span class='footnote-mark'><a href='#fn1x104' id='fn1x104-bk'><sup class='textsuperscript'>1</sup></a></span><a id='x10-38003f1'></a> then:
+</p><div class='mathjax-env mathjax-equation'>\begin{equation} (z_i-\bar {z}) \approx \frac {\partial z}{\partial x} (x_i-\bar {x}) \label {eq:zi-z} \end{equation}</div><p><a id='x10-38005r3'></a>
+                                                                                       
+                                                                                       
+<!-- l. 76 --></p><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/errorprop2d.svg' style='width:45%' />                                   </div> <div class='minipage' id='error-propagation-of-two-linear-functions-g-black-line-and-g-grey-line-the-input-data-xi-are-normally-distributed-around-some-average-value-x-error-propagation-estimates-the-dispersion-of-the-inferred-quantity-zi-from-the-dispersion-of-the-measurements-xi-deviations-xi-x-from-the-average-xvalue-are-reduced-for-function-g-or-magnified-for-function-g-depending-on-the-slope-of-the-functions-resulting-in-deviations-of-the-dependent-variable-that-are-smaller-zi-z-or-greater-zi-z-than-xi-x-'><a id='x10-38006r2'></a>
+<figcaption class='caption'><span class='id'>Figure 8.2:   </span><span class='content'>Error   propagation   of   two   linear
+functions, <span class='mathjax-inline'>\(g_1\)</span> (black line) and <span class='mathjax-inline'>\(g_2\)</span> (grey line). The input
+data <span class='mathjax-inline'>\(\{x_i\}\)</span> are normally distributed around some average
+value <span class='mathjax-inline'>\(\bar {x}\)</span>. Error propagation estimates the dispersion
+of the inferred quantity <span class='mathjax-inline'>\(z_i\)</span> from the dispersion of the
+measurements <span class='mathjax-inline'>\(x_i\)</span>. Deviations <span class='mathjax-inline'>\((x_i-\bar {x})\)</span> from the average <span class='mathjax-inline'>\(x\)</span>-value
+are reduced (for function <span class='mathjax-inline'>\(g_1\)</span>) or magnified (for function
+<span class='mathjax-inline'>\(g_2\)</span>) depending on the slope of the functions, resulting in
+deviations of the dependent variable that are smaller
+<span class='mathjax-inline'>\((z_{i1}-\bar {z}_1)\)</span> or greater <span class='mathjax-inline'>\((z_{i2}-\bar {z}_2)\)</span> than <span class='mathjax-inline'>\((x_i-\bar {x})\)</span>.
+</span></figcaption><!-- tex4ht:label?: x10-38006r2  -->                                                                     </div>
+<!-- l. 93 --><p class='indent'>   Plugging Equation <a href='#x10-38005r3'>8.3<!-- tex4ht:ref: eq:zi-z  --></a> into <a href='#x10-38002r2'>8.2<!-- tex4ht:ref: eq:varz  --></a>, we obtain: </p><div class='mathjax-env mathjax-equation'>\begin{equation} \begin {split} s[z]^2 &amp; \approx \frac {1}{n-1} \sum _{i=1}^{n} \left [(x_i-\overline {x}) \frac {\partial z}{\partial x}\right ]^2 \\ &amp; = \left [\frac {\partial z}{\partial x}\right ]^2 \left [\frac {1}{n-1} \sum _{i=1}^{n} (x_i-\overline {x})^2 \right ] = \left [\frac {\partial z}{\partial x}\right ]^2 s[x]^2\\ \Rightarrow s[z] &amp; = \left |\frac {\partial z}{\partial x}\right | s[x] \end {split} \label {eq:errorprop1d} \end{equation}</div><p><a id='x10-38007r4'></a>
+<!-- l. 106 --></p><p class='indent'>   <span class='mathjax-inline'>\(s[z]\)</span> is the <span class='cmbx-10x-x-109'>standard error </span>of <span class='mathjax-inline'>\(z\)</span>, i.e. the <span class='cmti-10x-x-109'>estimated </span>standard deviation of the inferred quantity
+<span class='mathjax-inline'>\(z\)</span>.
+</p><!-- l. 109 --><p class='indent'>   Equation <a href='#x10-38007r4'>8.4<!-- tex4ht:ref: eq:errorprop1d  --></a> is the general equation for the propagation of uncertainty with one variable. Next, let
+us move on to multivariate problems. Suppose that our estimated quantity (<span class='mathjax-inline'>\(z\)</span>) is calculated as a
+function (<span class='mathjax-inline'>\(g\)</span>) of two measurements (<span class='mathjax-inline'>\(x\)</span> and <span class='mathjax-inline'>\(y\)</span>): </p><div class='mathjax-env mathjax-equation'>\begin{equation} z = g(x,y) \label {eq:zfxy} \end{equation}</div><p><a id='x10-38008r5'></a>
+<!-- l. 118 --></p><p class='noindent'>and further suppose that <span class='mathjax-inline'>\(x\)</span> and <span class='mathjax-inline'>\(y\)</span> follow a bivariate normal distribution (Equation <a href='geostatsch7.html#x9-34004r7'>7.7<!-- tex4ht:ref: eq:2dgauss  --></a>), then <span class='mathjax-inline'>\(\mu _x\)</span>, <span class='mathjax-inline'>\(\mu _{y}\)</span>, <span class='mathjax-inline'>\(\sigma _{x}\)</span>, <span class='mathjax-inline'>\(\sigma _{y}\)</span> and
+<span class='mathjax-inline'>\(\sigma _{x,y}\)</span> can all be estimated (as <span class='mathjax-inline'>\(\bar {x}, \bar {y}, s[x], s[y]\)</span> and <span class='mathjax-inline'>\(s[x,y]\)</span>) from the input data (<span class='mathjax-inline'>\(\{x_i, y_i\}\)</span>, for <span class='mathjax-inline'>\(i~=~1...n\)</span>). These values can then be
+used to infer <span class='mathjax-inline'>\(s[z]\)</span>, the standard error of <span class='mathjax-inline'>\(z\)</span>, in exactly the same way as for the one dimensional
+case.
+</p><!-- l. 126 --><p class='indent'>   Differentiating <span class='mathjax-inline'>\(g\)</span> with respect to <span class='mathjax-inline'>\(x\)</span> and <span class='mathjax-inline'>\(y\)</span>: </p><div class='mathjax-env mathjax-equation'>\begin{equation} z_i - \overline {z} \approx (x_i-\overline {x}) \frac {\partial z}{\partial x} + (y_i-\overline {y}) \frac {\partial z}{\partial y} \label {eq:dg} \end{equation}</div><p><a id='x10-38009r6'></a>
+<!-- l. 133 --></p><p class='indent'>   Plugging Equation <a href='#x10-38009r6'>8.6<!-- tex4ht:ref: eq:dg  --></a> into Equation <a href='#x10-38002r2'>8.2<!-- tex4ht:ref: eq:varz  --></a>: </p><div class='mathjax-env mathjax-equation'>\begin{equation} s[z]^2 \approx \frac {1}{n-1} \sum _{i=1}^{n} \left [ (x_i-\overline {x}) \frac {\partial z}{\partial x} + (y_i-\overline {y}) \frac {\partial z}{\partial y} \right ]^2 \end{equation}</div><p><a id='x10-38010r7'></a>
+<!-- l. 140 --></p><p class='indent'>   After some rearranging (similar to the derivation of Equation <a href='#x10-38007r4'>8.4<!-- tex4ht:ref: eq:errorprop1d  --></a>), this leads to: </p><div class='mathjax-env mathjax-equation'>\begin{equation} s[z]^2 \approx s[x]^2 \left (\frac {\partial z}{\partial x}\right )^2 + s[y]^2 \left (\frac {\partial z}{\partial y}\right )^2 + 2~s[x,y] \frac {\partial z}{\partial x} \frac {\partial z}{\partial y} \label {eq:errorprop2d} \end{equation}</div><p><a id='x10-38011r8'></a>
+<!-- l. 149 --></p><p class='indent'>   This is the general equation for the propagation of uncertainty with two variables, which can also
+be written in a matrix form: </p><div class='mathjax-env mathjax-equation'>\begin{equation} s[z]^2 \approx \left [ \begin {array}{@{}cc@{}} \frac {\partial z}{\partial x} &amp; \frac {\partial z}{\partial y} \end {array} \right ] \left [ \begin {array}{@{}cc@{}} s[x]^2 &amp; s[x,y]\\ s[x,y] &amp; s[y]^2 \end {array} \right ] \left [ \begin {array}{@{}c@{}} \frac {\partial z}{\partial x} \\ \frac {\partial z}{\partial y} \end {array} \right ] \label {eq:errorprop2dmatrix} \end{equation}</div><p><a id='x10-38012r9'></a>
+<!-- l. 173 --></p><p class='noindent'>where the innermost matrix is known as the <span class='cmti-10x-x-109'>variance-covariance </span>matrix and the outermost matrix
+(and its transpose) as the <span class='cmti-10x-x-109'>Jacobian matrix</span>. The advantage of the matrix formulation is that it can
+easily be scaled up to three or more dimensions.
+</p><!-- l. 179 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/errorprop3d.svg' style='width:55%' />                                            </div> <div class='minipage' id='error-propagation-of-a-bivariate-function-z-gxy-the-uncertainty-in-z-is-approximately-proportional-to-the-slope-of-the-surface-g-wrt-the-measurements-x-and-y-if-the-curvature-of-the-d-surface-is-minor-relative-to-the-uncertainties-then-said-surface-can-be-locally-approximated-by-a-plane-using-such-a-linear-approximation-the-size-of-the-error-ellipses-sx-sy-around-the-mean-measurements-black-dots-linearly-scales-with-corresponding-deviations-in-the-inferred-quantity-sz'><a id='x10-38013r3'></a>
+<figcaption class='caption'><span class='id'>Figure 8.3:         </span><span class='content'>Error         propagation
+of a bivariate function <span class='mathjax-inline'>\(z = g(x,y)\)</span>. The uncertainty in
+<span class='mathjax-inline'>\(z\)</span> is <span class='cmti-10x-x-109'>approximately </span>proportional to the slope
+of  the  surface  <span class='mathjax-inline'>\(g\)</span>  w.r.t.  the  measurements  <span class='mathjax-inline'>\(x\)</span>
+and  <span class='mathjax-inline'>\(y\)</span>.  If  the  curvature  of  the  3D  surface
+is minor relative to the uncertainties, then
+said surface can be <span class='cmti-10x-x-109'>locally </span>approximated by
+a plane. Using such a linear approximation,
+the size of the error ellipses (<span class='mathjax-inline'>\(s[x]\)</span>, <span class='mathjax-inline'>\(s[y]\)</span>) around the
+mean  measurements  (black  dots)  linearly
+scales with corresponding deviations in the
+inferred quantity (<span class='mathjax-inline'>\(s[z]\)</span>).
+</span></figcaption><!-- tex4ht:label?: x10-38013r3  -->                                                        </div>
+   
+   <h3 class='sectionHead' id='examples'><span class='titlemark'>8.2   </span> <a id='x10-390008.2'></a>Examples</h3>
+<!-- l. 198 --><p class='noindent'>Equation <a href='#x10-38011r8'>8.8<!-- tex4ht:ref: eq:errorprop2d  --></a>/<a href='#x10-38012r9'>8.9<!-- tex4ht:ref: eq:errorprop2dmatrix  --></a> is the generic error propagation formula. This section will apply this formula to some
+                                                                                       
+                                                                                       
+common mathematical functions. It will use the following notation:
+</p>
+     <ul class='itemize1'>
+     <li class='itemize'><span class='mathjax-inline'>\(a, b, c, \ldots \)</span> are constants, i.e. values that are known without uncertainty (<span class='mathjax-inline'>\(s[a]=s[b]=s[c]=\ldots =0\)</span>);
+     </li>
+     <li class='itemize'><span class='mathjax-inline'>\(x\)</span> and <span class='mathjax-inline'>\(y\)</span> are measurements whose uncertainties (<span class='mathjax-inline'>\(s[x]\)</span> and <span class='mathjax-inline'>\(s[y]\)</span>) were estimated from replicates;
+     </li>
+     <li class='itemize'><span class='mathjax-inline'>\(z = g(x,y)\)</span> is the estimated quantity.</li></ul>
+<!-- l. 211 --><p class='noindent'>For example, <span class='mathjax-inline'>\(z = x/2 + y^3\)</span> can be written as <span class='mathjax-inline'>\(z = a x + y^b\)</span>, where <span class='mathjax-inline'>\(a=1/2\)</span> and <span class='mathjax-inline'>\(b=3\)</span>.
+</p><!-- l. 215 --><p class='indent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'><span class='cmbx-10x-x-109'>addition: </span><div class='mathjax-block'>\[ z = a + b x + c y \]</div>
+     <!-- l. 221 --><p class='noindent'>Taking the derivatives of <span class='mathjax-inline'>\(z\)</span> with respect to <span class='mathjax-inline'>\(x\)</span> and <span class='mathjax-inline'>\(y\)</span>:
+</p>
+     <div class='mathjax-block'>\[ \frac {\partial z}{\partial x} = b \mbox {~and~} \frac {\partial z}{\partial y} = c \]</div>
+     <!-- l. 227 --><p class='noindent'>Plugging these into Equation <a href='#x10-38011r8'>8.8<!-- tex4ht:ref: eq:errorprop2d  --></a>: </p><div class='mathjax-env mathjax-equation'>\begin{equation} s[z]^2 = b^2 s[x]^2 + c^2 s[y]^2 + 2bc~s[x,y] \label {eq:addition} \end{equation}</div><a id='x10-39002r10'></a>
+     <!-- l. 233 --><p class='noindent'>If <span class='mathjax-inline'>\(x\)</span> and <span class='mathjax-inline'>\(y\)</span> are uncorrelated (i.e., <span class='mathjax-inline'>\(s[x,y]=0\)</span>), then the variance of the sum equals the sum of the
+     variances.
+     </p></dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'><span class='cmbx-10x-x-109'>subtraction: </span><div class='mathjax-block'>\[ z = a x - b y \]</div>
+     <!-- l. 241 --><p class='noindent'>The partial derivatives of <span class='mathjax-inline'>\(z\)</span> with respect to <span class='mathjax-inline'>\(x\)</span> and <span class='mathjax-inline'>\(y\)</span> are
+</p>
+     <div class='mathjax-block'>\[ \frac {\partial z}{\partial x} = a \mbox {~and~} \frac {\partial z}{\partial y} = -b \]</div>
+     <!-- l. 248 --><p class='noindent'>Plugging these into Equation <a href='#x10-38011r8'>8.8<!-- tex4ht:ref: eq:errorprop2d  --></a>: </p><div class='mathjax-env mathjax-equation'>\begin{equation} s[z]^2 = a^2 s[x]^2 + b^2 s[y]^2 - 2ab~s[x,y] \label {eq:subtraction} \end{equation}</div><a id='x10-39004r11'></a>
+     <!-- l. 254 --><p class='noindent'>Note that, if <span class='mathjax-inline'>\(x\)</span> and <span class='mathjax-inline'>\(y\)</span> are uncorrelated, then Equations <a href='#x10-39002r10'>8.10<!-- tex4ht:ref: eq:addition  --></a> and <a href='#x10-39004r11'>8.11<!-- tex4ht:ref: eq:subtraction  --></a> are identical.
+     </p></dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'><span class='cmbx-10x-x-109'>multiplication: </span><div class='mathjax-block'>\[ z = a x y \]</div>
+     <!-- l. 262 --><p class='noindent'>The partial derivatives are </p><div class='mathjax-block'>\[ \frac {\partial z}{\partial x} = a y \mbox {~and~} \frac {\partial z}{\partial y} = a x \]</div>
+     <!-- l. 268 --><p class='noindent'>Plugging these into Equation <a href='#x10-38011r8'>8.8<!-- tex4ht:ref: eq:errorprop2d  --></a>: </p><div class='mathjax-block'>\[ s[z]^2 = (a y)^2 s[x]^2 + (a x)^2 s[y]^2 + 2(a y)(a x)~s[x,y] \]</div>
+     <!-- l. 273 --><p class='noindent'>Dividing both sides of this equation by <span class='mathjax-inline'>\(z^2 = (a x y)^2\)</span>: </p><div class='mathjax-block'>\[ \left (\frac {s[z]}{z}\right )^2 = \left (\frac {a y}{a x y} s[x]\right )^2 + \left (\frac {a x}{a x y} s[y]\right )^2 + 2\left (\frac {a y}{a x y}\right )\left (\frac {a x}{a x y}\right ) s[x,y] \]</div>
+     <!-- l. 281 --><p class='noindent'>which simplifies to: </p><div class='mathjax-env mathjax-equation'>\begin{equation} \left (\frac {s[z]}{z}\right )^2 = \left (\frac {s[x]}{x}\right )^2 + \left (\frac {s[y]}{y}\right )^2 + 2 \frac {s[x,y]}{x y} \label {eq:multiplication} \end{equation}</div><a id='x10-39006r12'></a>
+     <!-- l. 288 --><p class='noindent'><span class='mathjax-inline'>\((s[x]/x)\)</span> and <span class='mathjax-inline'>\((s[y]/y)\)</span> represent the <span class='cmti-10x-x-109'>relative standard deviation</span>s of <span class='mathjax-inline'>\(x\)</span> and <span class='mathjax-inline'>\(y\)</span>. These are also known as the
+     <span class='cmbx-10x-x-109'>coefficient</span>s <span class='cmbx-10x-x-109'>of variation </span>(CoV). If <span class='mathjax-inline'>\(x\)</span> and <span class='mathjax-inline'>\(y\)</span> are uncorrelated, then the squared CoVs of a product
+     equals the sum of the squared CoVs.
+                                                                                       
+                                                                                       
+     </p></dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'><span class='cmbx-10x-x-109'>division: </span><div class='mathjax-block'>\[ z = a \frac {x}{y} \]</div>
+     <!-- l. 299 --><p class='noindent'>The partial derivatives are </p><div class='mathjax-block'>\[ \frac {\partial z}{\partial x} = \frac {a}{y} \mbox {~and~} \frac {\partial z}{\partial y} = -\frac {a x}{y^2} \]</div>
+     <!-- l. 305 --><p class='noindent'>Plugging these into Equation <a href='#x10-38011r8'>8.8<!-- tex4ht:ref: eq:errorprop2d  --></a>: </p><div class='mathjax-block'>\[ s[z]^2 = \left (\frac {a}{y}\right )^2 s[x]^2 + \left (-\frac {a x}{y^2}\right )^2 s[y]^2 + 2\left (\frac {a}{y}\right )\left (-\frac {a x}{y^2}\right ) s[x,y] \]</div>
+     <!-- l. 312 --><p class='noindent'>Dividing both sides of this equation by <span class='mathjax-inline'>\(z^2 = \left (a x / y\right )^2\)</span>: </p><div class='mathjax-block'>\[ \left (\frac {s[z]}{z}\right )^2 = \left (\frac {a}{y}\frac {y}{ax}\right )^2 s[x]^2 + \left (-\frac {a x}{y^2}\frac {y}{ax}\right )^2 s[y]^2 + 2\left (\frac {a}{y}\frac {y}{ax}\right ) \left (-\frac {a x}{y^2}\frac {y}{ax}\right ) s[x,y] \]</div>
+     <!-- l. 322 --><p class='noindent'>which simplifies to: </p><div class='mathjax-env mathjax-equation'>\begin{equation} \left (\frac {s[z]}{z}\right )^2 = \left (\frac {s[x]}{x}\right )^2 + \left (\frac {s[y]}{y}\right )^2 - 2 \frac {s[x,y]}{x y} \label {eq:division} \end{equation}</div><a id='x10-39008r13'></a>
+     <!-- l. 329 --><p class='noindent'>If <span class='mathjax-inline'>\(x\)</span> and <span class='mathjax-inline'>\(y\)</span> are uncorrelated, then the uncertainty of the quotient (Equation <a href='#x10-39008r13'>8.13<!-- tex4ht:ref: eq:division  --></a>) equals the
+     uncertainty of the product (Equation <a href='#x10-39006r12'>8.12<!-- tex4ht:ref: eq:multiplication  --></a>).
+     </p></dd><dt class='enumerate-enumitem'>
+   5. </dt><dd class='enumerate-enumitem'><span class='cmbx-10x-x-109'>exponentiation: </span><div class='mathjax-block'>\[ z = a e^{bx} \]</div>
+     <!-- l. 338 --><p class='noindent'>The partial derivative of <span class='mathjax-inline'>\(z\)</span> w.r.t. <span class='mathjax-inline'>\(x\)</span> is </p><div class='mathjax-block'>\[ \frac {\partial z}{\partial x} = ab e^{bx} \]</div>
+     <!-- l. 343 --><p class='noindent'>Plugging this into Equation <a href='#x10-38011r8'>8.8<!-- tex4ht:ref: eq:errorprop2d  --></a>: </p><div class='mathjax-block'>\[ s[z]^2 = \left (ab e^{bx}\right )^2 s[x]^2 \]</div>
+     <!-- l. 348 --><p class='noindent'>Dividing both sides by <span class='mathjax-inline'>\(z^2 = \left (a e^{bx}\right )^2\)</span>: </p><div class='mathjax-block'>\[ \left (\frac {s[z]}{z}\right )^2 = \left (\frac {ab e^{bx}}{a e^{bx}}s[x]\right )^2 \]</div>
+     <!-- l. 354 --><p class='noindent'>which simplifies to </p><div class='mathjax-env mathjax-equation'>\begin{equation} \left (\frac {s[z]}{z}\right )^2 = b^2 s[x]^2 \label {eq:exponentiation} \end{equation}</div><a id='x10-39010r14'></a>
+     </dd><dt class='enumerate-enumitem'>
+   6. </dt><dd class='enumerate-enumitem'><span class='cmbx-10x-x-109'>logarithms: </span><div class='mathjax-block'>\[ z = a \ln [bx] \]</div>
+     <!-- l. 365 --><p class='noindent'>The partial derivative of <span class='mathjax-inline'>\(z\)</span> w.r.t. <span class='mathjax-inline'>\(x\)</span> is </p><div class='mathjax-block'>\[ \frac {\partial z}{\partial x} = \frac {a}{x} \]</div>
+     <!-- l. 370 --><p class='noindent'>Plugging this into Equation <a href='#x10-38011r8'>8.8<!-- tex4ht:ref: eq:errorprop2d  --></a>: </p><div class='mathjax-env mathjax-equation'>\begin{equation} s[z]^2 = a^2 \left (\frac {s[x]}{x}\right )^2 \label {eq:logarithms} \end{equation}</div><a id='x10-39012r15'></a>
+     </dd><dt class='enumerate-enumitem'>
+   7. </dt><dd class='enumerate-enumitem'><span class='cmbx-10x-x-109'>power: </span><div class='mathjax-block'>\[ z = a x^b \]</div>
+     <!-- l. 381 --><p class='noindent'>The partial derivative of <span class='mathjax-inline'>\(z\)</span> w.r.t. <span class='mathjax-inline'>\(x\)</span> is </p><div class='mathjax-block'>\[ \frac {\partial z}{\partial x} = ab x^{b-1} \]</div>
+     <!-- l. 386 --><p class='noindent'>Plugging this into Equation <a href='#x10-38011r8'>8.8<!-- tex4ht:ref: eq:errorprop2d  --></a>: </p><div class='mathjax-block'>\[ s[z]^2 = \left (ab x^{b-1}\right )^2 s[x]^2 \]</div>
+     <!-- l. 391 --><p class='noindent'>Dividing both sides by <span class='mathjax-inline'>\(z^2 = \left (a x^b\right )^2\)</span>: </p><div class='mathjax-block'>\[ \left (\frac {s[z]}{z}\right )^2 = \left (\frac {ab x^{b-1}}{a x^{b}}s[x]\right )^2 \]</div>
+     <!-- l. 396 --><p class='noindent'>which simplifies to </p><div class='mathjax-env mathjax-equation'>\begin{equation} \left (\frac {s[z]}{z}\right )^2 = b^2\left (\frac {s[x]}{x}\right )^2 \label {eq:power} \end{equation}</div><a id='x10-39014r16'></a>
+     </dd><dt class='enumerate-enumitem'>
+   8. </dt><dd class='enumerate-enumitem'><span class='cmbx-10x-x-109'>other:</span>
+     <!-- l. 404 --><p class='noindent'>Error propagation for more complicated functions can either be derived from Equation <a href='#x10-38011r8'>8.8<!-- tex4ht:ref: eq:errorprop2d  --></a>
+     directly, or can be done with Equations <a href='#x10-39002r10'>8.10<!-- tex4ht:ref: eq:addition  --></a>–<a href='#x10-39014r16'>8.16<!-- tex4ht:ref: eq:power  --></a> using the <span class='cmbx-10x-x-109'>chain rule</span>. For example, consider
+     the following equation: </p><div class='mathjax-env mathjax-equation'>\begin{equation} d = d_0 + v_0 t + \frac {1}{2} g t^2 \label {eq:newtons2nd} \end{equation}</div><a id='x10-39016r17'></a>
+     <!-- l. 413 --><p class='noindent'>which describes the distance <span class='mathjax-inline'>\(d\)</span> travelled by an object as a function of time <span class='mathjax-inline'>\(t\)</span>, where <span class='mathjax-inline'>\(d_0\)</span> is the position
+     at <span class='mathjax-inline'>\(t=0\)</span>, <span class='mathjax-inline'>\(v_0\)</span> is the velocity at <span class='mathjax-inline'>\(t=0\)</span>, and <span class='mathjax-inline'>\(g\)</span> is the acceleration. Although Equation <a href='#x10-39016r17'>8.17<!-- tex4ht:ref: eq:newtons2nd  --></a> does not directly fit into
+     any of the formulations that we have derived thus far, it is easy to define two new functions that
+     do. Let </p><div class='mathjax-env mathjax-equation'>\begin{equation} x \equiv d_0 + v_0 t \label {eq:xvt} \end{equation}</div><a id='x10-39017r18'></a>
+     <!-- l. 424 --><p class='noindent'>and </p><div class='mathjax-env mathjax-equation'>\begin{equation} y \equiv \frac {1}{2} g t^2 \label {eq:ygt2} \end{equation}</div><a id='x10-39018r19'></a>
+     <!-- l. 430 --><p class='noindent'>then Equation <a href='#x10-39017r18'>8.18<!-- tex4ht:ref: eq:xvt  --></a> matches with the formula for addition (Equation <a href='#x10-39002r10'>8.10<!-- tex4ht:ref: eq:addition  --></a>): </p><div class='mathjax-block'>\[ z = a + bx + cy \]</div>
+     <!-- l. 436 --><p class='noindent'>where <span class='mathjax-inline'>\(a \equiv d_0\)</span>, <span class='mathjax-inline'>\(b \equiv v_0\)</span>, <span class='mathjax-inline'>\(x \equiv t\)</span>, <span class='mathjax-inline'>\(c \equiv 0\)</span> and <span class='mathjax-inline'>\(y\)</span> is undefined. Then uncertainty propagation of Equation <a href='#x10-39017r18'>8.18<!-- tex4ht:ref: eq:xvt  --></a> using
+     Equation <a href='#x10-39002r10'>8.10<!-- tex4ht:ref: eq:addition  --></a> gives: </p><div class='mathjax-env mathjax-equation'>\begin{equation} s[x]^2 = \left (v_0 s[t]\right )^2 \label {eq:sx} \end{equation}</div><a id='x10-39019r20'></a>
+     <!-- l. 444 --><p class='noindent'>Similarly, Equation <a href='#x10-39018r19'>8.19<!-- tex4ht:ref: eq:ygt2  --></a> matches with the formula for powering (Equation <a href='#x10-39014r16'>8.16<!-- tex4ht:ref: eq:power  --></a>):
+     </p><div class='mathjax-block'>\[ z = a x^b \]</div>
+     <!-- l. 450 --><p class='noindent'>where <span class='mathjax-inline'>\(a \equiv g/2\)</span>, <span class='mathjax-inline'>\(b \equiv 2\)</span> and <span class='mathjax-inline'>\(x \equiv t\)</span>. Applying Equation <a href='#x10-39014r16'>8.16<!-- tex4ht:ref: eq:power  --></a> to Equation <a href='#x10-39018r19'>8.19<!-- tex4ht:ref: eq:ygt2  --></a> yields: </p><div class='mathjax-env mathjax-equation'>\begin{equation} \left (\frac {s[y]}{y}\right )^2 = 2^2 \left (\frac {s[t]}{t}\right )^2 \Rightarrow s[y]^2 = \left (2 \frac {g t^2}{2} \frac {s[t]}{t}\right )^2 = \left (g t s[t]\right )^2 \label {eq:sy} \end{equation}</div><a id='x10-39020r21'></a>
+     <!-- l. 459 --><p class='noindent'>Combining Equations <a href='#x10-39017r18'>8.18<!-- tex4ht:ref: eq:xvt  --></a> and <a href='#x10-39018r19'>8.19<!-- tex4ht:ref: eq:ygt2  --></a> turns Equation <a href='#x10-39016r17'>8.17<!-- tex4ht:ref: eq:newtons2nd  --></a> into a simple sum: </p><div class='mathjax-block'>\[ d = x + y \]</div>
+                                                                                       
+                                                                                       
+     <!-- l. 465 --><p class='noindent'>whose uncertainty can be propagated with Equation <a href='#x10-39002r10'>8.10<!-- tex4ht:ref: eq:addition  --></a>: </p><div class='mathjax-block'>\[ s[d]^2 = s[x]^2 + s[y]^2 \]</div>
+     <!-- l. 471 --><p class='noindent'>Substituting Equation <a href='#x10-39019r20'>8.20<!-- tex4ht:ref: eq:sx  --></a> for <span class='mathjax-inline'>\(s[x]^2\)</span> and Equation <a href='#x10-39020r21'>8.21<!-- tex4ht:ref: eq:sy  --></a> for <span class='mathjax-inline'>\(s[y]^2\)</span>: </p><div class='mathjax-block'>\[ s[d]^2 = \left (v_0 s[t]\right )^2 + \left (g t s[t]\right )^2 \]</div>
+     <!-- l. 477 --><p class='noindent'>which leads to the following expression for the uncertainty of <span class='mathjax-inline'>\(d\)</span>: </p><div class='mathjax-env mathjax-equation'>\begin{equation} s[d] = \sqrt {\left (v_0 s[t]\right )^2 + \left (g t s[t]\right )^2} = s[t] \sqrt {v_0^2 + \left (g t\right )^2} \label {eq:sdnewton} \end{equation}</div><a id='x10-39021r22'></a>
+     <!-- l. 485 --><p class='noindent'>To illustrate the use of this formula, suppose that <span class='mathjax-inline'>\(d_0=0\)</span> m, <span class='mathjax-inline'>\(v_0=10\)</span> m/s and <span class='mathjax-inline'>\(g=9.81\)</span> m/s<sup class='textsuperscript'><span class='cmr-10'>2</span></sup>. Further
+     suppose that we measure the time <span class='mathjax-inline'>\(t\)</span> with a watch that has a 1/10<sup class='textsuperscript'><span class='cmr-10'>th</span></sup> of a second
+     precision<span class='footnote-mark'><a href='#fn2x104' id='fn2x104-bk'><sup class='textsuperscript'>2</sup></a></span><a id='x10-39022f2'></a>
+     (<span class='mathjax-inline'>\(s[t]=0.1\)</span> s). Then we can predict how far the object will have travelled after 5 seconds: </p><div class='mathjax-env mathjax-equation'>\begin{equation} d = 0 \mbox {~m} + 10 \frac {\mbox {m}}{\mbox {s}} \times 5 \mbox {~s} + \frac {1}{2} \times 9.81\frac {\mbox {m}}{\mbox {s}^2} \times (5 \mbox {~s})^2 = 172.625\mbox {~m} \label {eq:snowy} \end{equation}</div><a id='x10-39024r23'></a>
+     <!-- l. 500 --><p class='noindent'>Using Equation <a href='#x10-39021r22'>8.22<!-- tex4ht:ref: eq:sdnewton  --></a>, the uncertainty<span class='footnote-mark'><a href='#fn3x104' id='fn3x104-bk'><sup class='textsuperscript'>3</sup></a></span><a id='x10-39025f3'></a>
+     of <span class='mathjax-inline'>\(d\)</span> is given by: </p><div class='mathjax-env mathjax-equation'>\begin{equation} s[d] = 0.1\mbox {~s} \times \sqrt {\left (10 \frac {\mbox {m}}{\mbox {s}}\right )^2 + \left (9.81\frac {\mbox {m}}{\mbox {s}^2} \times 5\mbox {~s}\right )^2} = 5.006\mbox {~m} \label {eq:haddock} \end{equation}</div><a id='x10-39027r24'></a>
+     <!-- l. 512 --><p class='noindent'>Thus the predicted displacement after 5 seconds can be reported as <span class='mathjax-inline'>\(172.625\pm {5.006}\)</span> m, or as <span class='mathjax-inline'>\(172.6\pm {5.0}\)</span> m if we <span class='cmbx-10x-x-109'>round</span>
+     the estimate to two <span class='cmbx-10x-x-109'>significant digits</span>. Note how Equations <a href='#x10-39024r23'>8.23<!-- tex4ht:ref: eq:snowy  --></a> and <a href='#x10-39027r24'>8.24<!-- tex4ht:ref: eq:haddock  --></a> specify the units of
+     all the variables. Checking that these units are balanced is good practice that avoids arithmetic
+     errors.
+</p>
+     </dd></dl>
+   
+   <h3 class='sectionHead' id='standard-deviation-vs-standard-error'><span class='titlemark'>8.3   </span> <a id='x10-400008.3'></a>Standard deviation vs. standard error</h3>
+<!-- l. 524 --><p class='noindent'>As defined in Section <a href='#error-propagation'>8.1<!-- tex4ht:ref: sec:linearerrorprop  --></a>, the standard error is the estimated standard deviation of some
+derived quantity obtained by error propagation. The mean of set of numbers is an example
+of such a derived quantity, and its estimated uncertainty is called the standard error of
+the mean. Let <span class='mathjax-inline'>\(\{x_1,x_2, \ldots x_n\}\)</span> be <span class='mathjax-inline'>\(n\)</span> measurements of some quantity <span class='mathjax-inline'>\(x\)</span>, and let <span class='mathjax-inline'>\(\bar {x}\)</span> be its mean (Equation <a href='geostatsch3.html#x5-11002r1'>3.1<!-- tex4ht:ref: eq:mean  --></a>):
+</p><div class='mathjax-block'>\[ \bar {x} = \sum \limits _{i=1}^n \frac {x_i}{n} = \frac {1}{n} \sum \limits _{i=1}^n x_i \]</div>
+<!-- l. 535 --><p class='indent'>   Applying the error propagation formula for a sum (Equation <a href='#x10-39002r10'>8.10<!-- tex4ht:ref: eq:addition  --></a>): </p><div class='mathjax-block'>\[ s[\bar {x}]^2 = \sum \limits _{i=1}^{n}\left (\frac {s[x_i]}{n}\right )^2 = \left (\frac {1}{n}\right )^2 \sum \limits _{i=1}^{n}s[x_i]^2 \]</div>
+<!-- l. 542 --><p class='indent'>   If all the <span class='mathjax-inline'>\(x_i\)</span>s were drawn from the same normal distribution with standard deviation <span class='mathjax-inline'>\(s[x]\)</span>, then
+</p><div class='mathjax-block'>\[ s[\bar {x}]^2 = \left (\frac {1}{n}\right )^2 \sum \limits _{i=1}^{n}s[x]^2 = n \left (\frac {1}{n}\right )^2 s[x]^2 \]</div>
+<!-- l. 549 --><p class='noindent'>which simplifies to </p><div class='mathjax-env mathjax-equation'>\begin{equation} s[\bar {x}] = \frac {s[x]}{\sqrt {n}} \label {eq:stderrmean} \end{equation}</div><p><a id='x10-40001r25'></a>
+<!-- l. 555 --></p><p class='indent'>   The standard error of the mean monotonically decreases with the square root of sample size. In
+other words, we can arbitrarily increase the <span class='cmti-10x-x-109'>precision </span>of our analytical data by acquiring
+more data. However, it is important to note that the same is generally not the case for
+the <span class='cmti-10x-x-109'>accuracy </span>of those data (Figure <a href='#darts-board-illustration-of-accuracy-closeness-to-the-centre-and-precision-closeness-of-the-measurements-the-best-case-scenario-combines-high-precision-with-high-accuracy-the-worst-case-scenario-combines-high-precision-with-low-accuracy-this-is-the-worst-possible-situation-because-the-high-precision-gives-false-confidence-in-the-data-'>8.1<!-- tex4ht:ref: fig:darts  --></a>). To illustrate the effect of the square root rule,
+consider the statistics of human height as an example. The distribution of the heights of
+adult people is approximately normal with a mean of 165 cm and a standard deviation of
+10 cm. There are about 5 billion adult humans on the planet. Averaging their heights should
+produce a value of 165 cm with a standard error of <span class='mathjax-inline'>\(10/\sqrt {5\times {10}^9} = 1.4\times {10}^{-4}\)</span> cm. So even though there is a lot
+of dispersion among the heights of humans, the standard error of the mean is only 1.4
+<span class='cmti-10x-x-109'>microns</span>.
+   
+</p>
+   <h3 class='sectionHead' id='fisher-information'><span class='titlemark'>8.4   </span> <a id='x10-410008.4'></a>Fisher Information</h3>
+<!-- l. 573 --><p class='noindent'>We used the method of maximum likelihood to estimate the parameters of the binomial
+(Section <a href='geostatsch5.html#parameter-estimation'>5.1<!-- tex4ht:ref: sec:binompar  --></a>), Poisson (Section <a href='geostatsch6.html#parameter-estimation1'>6.2<!-- tex4ht:ref: sec:poispar  --></a>) and normal (Section <a href='geostatsch7.html#parameter-estimation2'>7.4<!-- tex4ht:ref: sec:normalparameters  --></a>) distributions. An extension of
+the same method can be used to estimate the standard errors of the parameters without
+                                                                                       
+                                                                                       
+any other information. Let <span class='mathjax-inline'>\(\hat {z}\)</span> be the maximum likelihood estimate of some parameter <span class='mathjax-inline'>\(z\)</span>. We
+can approximate the log-likelihood with a second order Taylor series in the vicinity of <span class='mathjax-inline'>\(\hat {z}\)</span>:
+</p><div class='mathjax-block'>\[ \mathcal {LL}(z) \approx \mathcal {LL}(\hat {z}) + \left .\frac {\partial \mathcal {LL}}{\partial {z}}\right |_{\hat {z}} \!(z-\hat {z}) + \left .\frac {1}{2} \frac {\partial ^2\mathcal {LL}}{\partial {z^2}}\right |_{\hat {z}} \!(z-\hat {z})^2 \]</div>
+<!-- l. 590 --><p class='indent'>   By definition, <span class='mathjax-inline'>\(\partial {\mathcal {LL}}/\partial {z}=0\)</span> at <span class='mathjax-inline'>\(\hat {z}\)</span>. Therefore, the likelihood (<span class='mathjax-inline'>\(\mathcal {L}(z) = \exp [\mathcal {LL}(z)]\)</span>) is proportional to: </p><div class='mathjax-block'>\[ \mathcal {L}(z) \propto \exp \left [ \frac {1}{2} \left .\frac {\partial ^2\mathcal {LL}}{\partial {z^2}}\right |_{\hat {z}} \!(z-\hat {z})^2 \right ] \]</div>
+<!-- l. 602 --><p class='noindent'>which can also be written as: </p><div class='mathjax-block'>\[ \mathcal {L}(z) \propto \exp \!\left [ -\frac {1}{2} \frac {(z-\hat {z})^2}{ -\frac {1}{\left .\frac {\partial ^2\mathcal {LL}}{\partial {z^2}}\right |_{\hat {z}}} }\right ] \]</div>
+<!-- l. 610 --><p class='indent'>   This equation fits the functional form of the normal distribution (Equation <a href='geostatsch7.html#x9-33005r6'>7.6<!-- tex4ht:ref: eq:gauss  --></a>): </p><div class='mathjax-block'>\[ \mathcal {L}(z) \propto \exp \!\left [ -\frac {1}{2} \frac {(z-\hat {z})^2}{\sigma [z]^2} \right ] \]</div>
+<!-- l. 618 --><p class='noindent'>which leads to </p><div class='mathjax-env mathjax-equation'>\begin{equation} \hat {\sigma }[z]^2 = \frac {1}{-\left .\frac {\partial ^2\mathcal {LL}}{\partial {z^2}}\right |_{\hat {z}}} \label {eq:Fisher} \end{equation}</div><p><a id='x10-41001r26'></a>
+<!-- l. 625 --></p><p class='indent'>   <span class='mathjax-inline'>\(-\left .\frac {\partial ^2\mathcal {LL}}{\partial {z^2}}\right |_{\hat {z}}\)</span> is known as the <span class='cmbx-10x-x-109'>Fisher Information</span>. Equation <a href='#x10-41001r26'>8.26<!-- tex4ht:ref: eq:Fisher  --></a> can be generalised to multiple dimensions:
+</p><div class='mathjax-env mathjax-equation'>\begin{equation} \hat {\Sigma } = -\mathcal {H}^{-1} \label {eq:multidimFisher} \end{equation}</div><p><a id='x10-41002r27'></a>
+<!-- l. 633 --></p><p class='noindent'>where <span class='mathjax-inline'>\(\hat {\Sigma }\)</span> is the estimated covariance matrix and <span class='mathjax-inline'>\((\mathcal {H})^{-1}\)</span> is the inverse of the (‘Hessian’) matrix of second
+derivatives of the log-likelihood function with respect to the parameters.
+</p><!-- l. 638 --><p class='indent'>   To illustrate the usefulness of Equation <a href='#x10-41001r26'>8.26<!-- tex4ht:ref: eq:Fisher  --></a>, let us apply it to the Poisson distribution. Recalling
+the log-likelihood function (Equation <a href='geostatsch6.html#x8-28003r4'>6.4<!-- tex4ht:ref: eq:poisLL  --></a>) and denoting the maximum likelihood estimate of the
+parameter by <span class='mathjax-inline'>\(\hat {\lambda }\)</span>: </p><div class='mathjax-block'>\[ \mathcal {LL}(\hat {\lambda }|k) = k \ln [\hat {\lambda }] - \hat {\lambda } - \sum \limits _{i=1}^{k}\ln [i] \]</div>
+<!-- l. 647 --><p class='indent'>   Taking the second derivative of <span class='mathjax-inline'>\(\mathcal {LL}\)</span> with respect to <span class='mathjax-inline'>\(\lambda \)</span>: </p><div class='mathjax-env mathjax-equation'>\begin{equation} \left .\frac {\partial ^2{\mathcal {LL}}}{\partial {\lambda ^2}}\right |_{\hat {\lambda }}\! = -\frac {k}{\hat {\lambda }^2} \label {eq:d2LLdl2} \end{equation}</div><p><a id='x10-41003r28'></a>
+<!-- l. 655 --></p><p class='indent'>   Plugging Equation <a href='#x10-41003r28'>8.28<!-- tex4ht:ref: eq:d2LLdl2  --></a> into <a href='#x10-41001r26'>8.26<!-- tex4ht:ref: eq:Fisher  --></a>: </p><div class='mathjax-block'>\[ \hat {\sigma }[\lambda ]^2 = \frac {\hat {\lambda }^2}{k} \]</div>
+<!-- l. 660 --><p class='indent'>   Recalling that <span class='mathjax-inline'>\(\hat {\lambda } = k\)</span> (Equation <a href='geostatsch6.html#x8-28007r8'>6.8<!-- tex4ht:ref: eq:lambda=k  --></a>), we get: </p><div class='mathjax-env mathjax-equation'>\begin{equation} \hat {\sigma }[\lambda ]^2 = \hat {\lambda } \label {eq:poisvar} \end{equation}</div><p><a id='x10-41004r29'></a>
+<!-- l. 667 --></p><p class='indent'>   Thus we have proved that the variance of a Poisson variable equals its mean, which was already
+shown empirically in Chapter <a href='geostatsch6.html#the-poisson-distribution'>6<!-- tex4ht:ref: ch:poisson  --></a>.
+</p><!-- l. 671 --><p class='indent'>   Using the same rationale to estimate the standard error of a binomial variable, we take the
+logarithm of Equation <a href='geostatsch5.html#x7-20001r3'>5.3<!-- tex4ht:ref: eq:Lbinom  --></a>: </p><div class='mathjax-block'>\[ \mathcal {LL}(p|n,k) = \ln \!\binom {n}{k} + k \ln (p) + (n-k) \ln (1-p) \]</div>
+<!-- l. 677 --><p class='noindent'>the second derivative of which is: </p><div class='mathjax-block'>\[ \frac {\partial ^2\mathcal {LL}}{\partial {p^2}} = -\frac {k}{p^2} - \frac {n-k}{(1-p)^2} \]</div>
+<!-- l. 683 --><p class='indent'>   At the maximum likelihood estimate <span class='mathjax-inline'>\(\hat {p}=k/n\)</span> (Equation <a href='geostatsch5.html#x7-20002r4'>5.4<!-- tex4ht:ref: eq:phat  --></a>), this becomes: </p><div class='mathjax-block'>\[ \left .\frac {\partial ^2\mathcal {LL}}{\partial {p^2}}\right |_{\hat {p}} = -\frac {n\hat {p}}{\hat {p}^2} - \frac {n-n\hat {p}}{(1-\hat {p})^2} = -\frac {n}{\hat {p}(1-\hat {p})} \]</div>
+<!-- l. 691 --><p class='noindent'>so that the variance of <span class='mathjax-inline'>\(p\)</span> is: </p><div class='mathjax-block'>\[ \hat {\sigma }[p]^2 = \frac {\hat {p}(1-\hat {p})}{n} \]</div>
+<!-- l. 696 --><p class='noindent'>which proves Equation <a href='geostatsch5.html#x7-25012r9'>5.9<!-- tex4ht:ref: eq:sigmabinom  --></a>.
+                                                                                       
+                                                                                       
+</p>
+   <div class='footnotes'><a id='x10-38004x8.1'></a>
+<!-- l. 70 --><p class='indent'>     <span class='footnote-mark'><a href='#fn1x104-bk' id='fn1x104'><sup class='textsuperscript'>1</sup></a></span><span class='cmr-9'>In this chapter, all derivatives will be evaluated at the measured value.</span></p><a id='x10-39023x2'></a>
+<!-- l. 490 --><p class='noindent'><span class='footnote-mark'><a href='#fn2x104-bk' id='fn2x104'><sup class='textsuperscript'>2</sup></a></span><span class='cmr-9'>Here precision refers not to the magnitude of normally distributed noise, but to the resolution of the
+clock.</span></p><a id='x10-39026x3'></a>
+<!-- l. 503 --><p class='noindent'><span class='footnote-mark'><a href='#fn3x104-bk' id='fn3x104'><sup class='textsuperscript'>3</sup></a></span><span class='cmr-9'>Here the uncertainty is not a standard error in the traditional sense of the word, but we can still use the same error
+propagation methods to compute it.</span></p>                                                                                                    </div>
+<!-- l. 1 --><div class='crosslinks'><p class='noindent'>[<a href='geostatsch9.html'>next</a>] [<a href='geostatsch7.html'>prev</a>] [<a href='geostatsch7.html#tailgeostatsch7.html'>prev-tail</a>] [<a href='geostatsch8.html'>front</a>] [<a href='index.html#geostatsch8.html'>up</a>] </p></div>
+<!-- l. 1 --><p class='indent'>   <a id='tailgeostatsch8.html'></a>  </p> 
+</body> 
+</html>

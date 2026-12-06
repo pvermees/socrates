@@ -1,0 +1,1421 @@
+<!DOCTYPE html> 
+<html lang='en-US' xml:lang='en-US'> 
+<head><title>19 Solutions</title> 
+<meta charset='utf-8' /> 
+<meta content='TeX4ht (https://tug.org/tex4ht/)' name='generator' /> 
+<meta content='width=device-width,initial-scale=1' name='viewport' /> 
+<link href='geostats.css' rel='stylesheet' type='text/css' /> 
+<meta content='geostats.tex' name='src' /> 
+<script>window.MathJax = { tex: { packages: {"[+]": ["tagformat"]}, tags: "ams", tagformat: { number: function (n) { var chapter = parseInt(document.title); return isNaN(chapter) ? String(n) : chapter + "." + n; } }, macros: { gap: "\\hspace{4pt}", tgap: "\\hspace{1pt}" } } }</script> 
+<script async='async' id='MathJax-script' src='https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js' type='text/javascript'></script>  
+</head><body>
+   <!-- l. 1 --><div class='crosslinks'><p class='noindent'>[<a href='geostatsch20.html'>next</a>] [<a href='geostatsch18.html'>prev</a>] [<a href='geostatsch18.html#tailgeostatsch18.html'>prev-tail</a>] [<a href='#tailgeostatsch19.html'>tail</a>] [<a href='index.html#geostatsch19.html'>up</a>] </p></div>
+   <h2 class='chapterHead' id='solutions'><span class='titlemark'>Chapter 19</span><br /><a id='x21-12000019'></a>Solutions</h2>
+<!-- l. 4 --><p class='noindent'>In programming there nearly always exist multiple ways to solve a problem. Your code does not have
+to be exactly the same as the solutions given in this chapter. Occasionally some of these solutions
+include <span class='cmtt-10x-x-109'>R </span>functions and optional arguments that have not yet been introduced before. These
+additional ‘bells and whistles’ are optional, and the code will still work without them. Several
+exercises depend on the <span class='cmtt-10x-x-109'>geostats </span>package, which we assume to have been loaded into
+memory:
+</p>
+   <pre class='fancyvrb' id='fancyvrb188'><a id='x21-120002r1'></a><span class='cmtt-10x-x-109'>library(geostats)</span></pre>
+   
+   <h3 class='sectionHead' id='the-basics2'><span class='titlemark'>19.1   </span> <a id='x21-12100019.1'></a>The basics</h3>
+<!-- l. 21 --><p class='noindent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>Plotting the sine:
+     <!-- l. 23 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb189'><a id='x21-121003r1'></a><span class='cmr-6'>1</span><span class='cmtt-10x-x-109'>theta &lt;- seq(from=0,to=2*pi,length.out=50)</span> 
+<a id='x21-121005r2'></a><span class='cmr-6'>2</span><span class='cmtt-10x-x-109'>plot(theta,sin(theta),type='l')</span></pre>
+     <!-- l. 28 --><p class='noindent'>Adding the cosine:
+     </p><!-- l. 30 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb190'><a id='x21-121007r3'></a><span class='cmr-6'>3</span><span class='cmtt-10x-x-109'>lines(theta,cos(theta),lty=2)</span></pre>
+     <!-- l. 34 --><p class='noindent'>where <span class='cmtt-10x-x-109'>lty=2 </span>creates a dashed line (see <span class='cmtt-10x-x-109'>?par</span>).
+     </p></dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>Define the function
+     <!-- l. 39 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb191'><a id='x21-121010r1'></a><span class='cmr-6'>1</span><span class='cmtt-10x-x-109'>ellipse &lt;- function(a=1,b=1,alpha=pi/4){</span> 
+<a id='x21-121012r2'></a><span class='cmr-6'>2</span><span class='cmtt-10x-x-109'>  beta &lt;- seq(from=0,to=2*pi,length.out=50)</span> 
+<a id='x21-121014r3'></a><span class='cmr-6'>3</span><span class='cmtt-10x-x-109'>  x &lt;- a*cos(alpha)*cos(beta) - b*sin(alpha)*sin(beta)</span> 
+<a id='x21-121016r4'></a><span class='cmr-6'>4</span><span class='cmtt-10x-x-109'>  y &lt;- a*sin(alpha)*cos(beta) + b*cos(alpha)*sin(beta)</span> 
+<a id='x21-121018r5'></a><span class='cmr-6'>5</span><span class='cmtt-10x-x-109'>  plot(x,y,type='l',asp=1)</span> 
+<a id='x21-121020r6'></a><span class='cmr-6'>6</span><span class='cmtt-10x-x-109'>}</span></pre>
+     <!-- l. 48 --><p class='noindent'>Using the new function:
+     </p><!-- l. 50 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb192'><a id='x21-121022r1'></a><span class='cmtt-10x-x-109'>&gt; ellipse() # produces a circle</span> 
+<a id='x21-121024r2'></a><span class='cmtt-10x-x-109'>&gt; ellipse(a=1,b=2)</span></pre>
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>Here we need a conditional statement:
+     <!-- l. 57 --><p class='noindent'>
+                                                                                       
+                                                                                       
+</p>
+     <pre class='fancyvrb' id='fancyvrb193'><a id='x21-121027r1'></a><span class='cmr-6'>1</span><span class='cmtt-10x-x-109'>multiples &lt;- function(n,m){</span> 
+<a id='x21-121029r2'></a><span class='cmr-6'>2</span><span class='cmtt-10x-x-109'>  remainder &lt;- max(n,m) %% min(n,m)</span> 
+<a id='x21-121031r3'></a><span class='cmr-6'>3</span><span class='cmtt-10x-x-109'>  if (remainder == 0){</span> 
+<a id='x21-121033r4'></a><span class='cmr-6'>4</span><span class='cmtt-10x-x-109'>    decision &lt;- paste(n,'and',m,'are multiples')</span> 
+<a id='x21-121035r5'></a><span class='cmr-6'>5</span><span class='cmtt-10x-x-109'>  } else {</span> 
+<a id='x21-121037r6'></a><span class='cmr-6'>6</span><span class='cmtt-10x-x-109'>    decision &lt;- paste(n,'and',m,'are not multiples')</span> 
+<a id='x21-121039r7'></a><span class='cmr-6'>7</span><span class='cmtt-10x-x-109'>  }</span> 
+<a id='x21-121041r8'></a><span class='cmr-6'>8</span><span class='cmtt-10x-x-109'>  print(decision)</span> 
+<a id='x21-121043r9'></a><span class='cmr-6'>9</span><span class='cmtt-10x-x-109'>}</span></pre>
+     <!-- l. 69 --><p class='noindent'>where the <span class='cmtt-10x-x-109'>paste </span>function concatenates text strings (see <span class='cmtt-10x-x-109'>?paste </span>for details).
+     </p></dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>This exercise requires a for-loop:
+     <!-- l. 74 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb194'><a id='x21-121046r1'></a><span class='cmr-6'>1</span><span class='cmtt-10x-x-109'>triangle &lt;- function(n){</span> 
+<a id='x21-121048r2'></a><span class='cmr-6'>2</span><span class='cmtt-10x-x-109'>  for (i in 1:n){</span> 
+<a id='x21-121050r3'></a><span class='cmr-6'>3</span><span class='cmtt-10x-x-109'>    print(rep(i,i))</span> 
+<a id='x21-121052r4'></a><span class='cmr-6'>4</span><span class='cmtt-10x-x-109'>  }</span> 
+<a id='x21-121054r5'></a><span class='cmr-6'>5</span><span class='cmtt-10x-x-109'>}</span></pre>
+     </dd></dl>
+   
+   <h3 class='sectionHead' id='plotting-data3'><span class='titlemark'>19.2   </span> <a id='x21-12200019.2'></a>Plotting data</h3>
+<!-- l. 88 --><p class='noindent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>The bars produced by <span class='cmtt-10x-x-109'>barplot </span>correspond to years, whereas those produced by <span class='cmtt-10x-x-109'>hist</span>
+     correspond to the number of earthquakes per year. The following code shows both diagrams
+     side by side:
+     <!-- l. 94 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb195'><a id='x21-122003r1'></a><span class='cmr-6'>1</span><span class='cmtt-10x-x-109'>quakesperyear &lt;- countQuakes(declustered,minmag=4.5,from=2000,to=2016)</span> 
+<a id='x21-122005r2'></a><span class='cmr-6'>2</span><span class='cmtt-10x-x-109'>op &lt;- par(mfrow=c(1,2))</span> 
+<a id='x21-122007r3'></a><span class='cmr-6'>3</span><span class='cmtt-10x-x-109'>barplot(quakesperyear)</span> 
+<a id='x21-122009r4'></a><span class='cmr-6'>4</span><span class='cmtt-10x-x-109'>hist(quakesperyear)</span> 
+<a id='x21-122011r5'></a><span class='cmr-6'>5</span><span class='cmtt-10x-x-109'>par(op)</span></pre>
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'><a id='x21-1220122'></a> Write a plotting function to avoid duplicate code:
+     <!-- l. 105 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb196'><a id='x21-122014r1'></a><span class='cmr-6'>1</span><span class='cmtt-10x-x-109'>rugdensity &lt;- function(dat){</span> 
+<a id='x21-122016r2'></a><span class='cmr-6'>2</span><span class='cmtt-10x-x-109'>  plot(density(dat))</span> 
+<a id='x21-122018r3'></a><span class='cmr-6'>3</span><span class='cmtt-10x-x-109'>  rug(dat)</span> 
+<a id='x21-122020r4'></a><span class='cmr-6'>4</span><span class='cmtt-10x-x-109'>}</span></pre>
+     <!-- l. 112 --><p class='noindent'>Then we can use this function to show that the (reciprocal) ratios of random numbers drawn
+     from a symmetric (e.g. uniform) distribution follow a skewed distribution:
+     </p><!-- l. 116 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb197'><a id='x21-122022r5'></a><span class='cmr-6'>5</span><span class='cmtt-10x-x-109'>A &lt;- runif(100)</span> 
+<a id='x21-122024r6'></a><span class='cmr-6'>6</span><span class='cmtt-10x-x-109'>B &lt;- runif(100)</span> 
+<a id='x21-122026r7'></a><span class='cmr-6'>7</span><span class='cmtt-10x-x-109'>op &lt;- par(mfrow=c(2,2))</span> 
+<a id='x21-122028r8'></a><span class='cmr-6'>8</span><span class='cmtt-10x-x-109'>rugdensity(A/B)</span> 
+<a id='x21-122030r9'></a><span class='cmr-6'>9</span><span class='cmtt-10x-x-109'>rugdensity(B/A)</span> 
+<a id='x21-122032r10'></a><span class='cmr-6'>10</span><span class='cmtt-10x-x-109'>rugdensity(log(A/B))</span> 
+<a id='x21-122034r11'></a><span class='cmr-6'>11</span><span class='cmtt-10x-x-109'>rugdensity(log(B/A))</span> 
+<a id='x21-122036r12'></a><span class='cmr-6'>12</span><span class='cmtt-10x-x-109'>par(op)</span></pre>
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'><a id='x21-1220373'></a> Using the optional <span class='cmtt-10x-x-109'>min </span>and <span class='cmtt-10x-x-109'>max </span>arguments of the <span class='cmtt-10x-x-109'>runif(</span><span class='mathjax-inline'>\(\ldots \)</span><span class='cmtt-10x-x-109'>) </span>function:
+     <!-- l. 130 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb198'><a id='x21-122039r1'></a><span class='cmr-6'>1</span><span class='cmtt-10x-x-109'>library(MASS)</span> 
+<a id='x21-122041r2'></a><span class='cmr-6'>2</span><span class='cmtt-10x-x-109'>x &lt;- runif(1000,min=-1,max=1)</span> 
+<a id='x21-122043r3'></a><span class='cmr-6'>3</span><span class='cmtt-10x-x-109'>y &lt;- runif(1000,min=2,max=22)</span> 
+<a id='x21-122045r4'></a><span class='cmr-6'>4</span><span class='cmtt-10x-x-109'>contour(kde2d(x,y))</span> 
+<a id='x21-122047r5'></a><span class='cmr-6'>5</span><span class='cmtt-10x-x-109'>points(x,y)</span></pre>
+                                                                                       
+                                                                                       
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>Continuing the previous solution:
+     <!-- l. 140 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb199'><a id='x21-122050r6'></a><span class='cmr-6'>6</span><span class='cmtt-10x-x-109'>op &lt;- par(mfrow=c(1,2))</span> 
+<a id='x21-122052r7'></a><span class='cmr-6'>7</span><span class='cmtt-10x-x-109'>cdfx &lt;- ecdf(x)</span> 
+<a id='x21-122054r8'></a><span class='cmr-6'>8</span><span class='cmtt-10x-x-109'>plot(cdfx)</span> 
+<a id='x21-122056r9'></a><span class='cmr-6'>9</span><span class='cmtt-10x-x-109'>cdfy &lt;- ecdf(y)</span> 
+<a id='x21-122058r10'></a><span class='cmr-6'>10</span><span class='cmtt-10x-x-109'>plot(cdfy)</span> 
+<a id='x21-122060r11'></a><span class='cmr-6'>11</span><span class='cmtt-10x-x-109'>par(op)</span></pre>
+     <!-- l. 149 --><p class='noindent'>Querying the ECDFs:
+     </p><!-- l. 151 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb200'><a id='x21-122062r1'></a><span class='cmtt-10x-x-109'>&gt; cdfx(0)</span> 
+<a id='x21-122064r2'></a><span class='cmtt-10x-x-109'>[1] 0.492</span> 
+<a id='x21-122066r3'></a><span class='cmtt-10x-x-109'>&gt; cdfy(c(7,17))</span> 
+<a id='x21-122068r4'></a><span class='cmtt-10x-x-109'>[1] 0.248 0.748</span></pre>
+     <!-- l. 158 --><p class='noindent'>You may get slightly different values due to the randomness of the <span class='cmtt-10x-x-109'>runif(</span><span class='mathjax-inline'>\(\ldots \)</span><span class='cmtt-10x-x-109'>) </span>function. But they
+     should hover around <span class='mathjax-inline'>\(\sim {0.5}, \sim {0.25}\)</span> and <span class='mathjax-inline'>\(\sim {0.75}\)</span>, respectively.
+</p>
+     </dd></dl>
+   
+   <h3 class='sectionHead' id='summary-statistics3'><span class='titlemark'>19.3   </span> <a id='x21-12300019.3'></a>Summary statistics</h3>
+<!-- l. 168 --><p class='noindent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>Carrying on from Section <a href='geostatsch17.html#plotting-data1'>17.2<!-- tex4ht:ref: sec:R-plotting  --></a>.<a href='geostatsch17.html#x19-880031'>1<!-- tex4ht:ref: it:anscombe  --></a>, and using a for-loop to avoid duplicate code:
+     <!-- l. 171 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb201'><a id='x21-123003r1'></a><span class='cmr-6'>1</span><span class='cmtt-10x-x-109'>nc &lt;- ncol(anscombe)                  # number of columns</span> 
+<a id='x21-123005r2'></a><span class='cmr-6'>2</span><span class='cmtt-10x-x-109'>mv &lt;- matrix(0,nrow=2,ncol=nc)        # mv = 'mean-variance'</span> 
+<a id='x21-123007r3'></a><span class='cmr-6'>3</span><span class='cmtt-10x-x-109'>rownames(mv) &lt;- c('mean','variance')</span> 
+<a id='x21-123009r4'></a><span class='cmr-6'>4</span><span class='cmtt-10x-x-109'>colnames(mv) &lt;- colnames(anscombe)</span> 
+<a id='x21-123011r5'></a><span class='cmr-6'>5</span><span class='cmtt-10x-x-109'>for (i in 1:nc){                      # loop through the columns</span> 
+<a id='x21-123013r6'></a><span class='cmr-6'>6</span><span class='cmtt-10x-x-109'>  mv['mean',i] &lt;- mean(anscombe[,i])</span> 
+<a id='x21-123015r7'></a><span class='cmr-6'>7</span><span class='cmtt-10x-x-109'>  mv['variance',i] &lt;- var(anscombe[,i])</span> 
+<a id='x21-123017r8'></a><span class='cmr-6'>8</span><span class='cmtt-10x-x-109'>}</span></pre>
+     <!-- l. 182 --><p class='noindent'>Querying the result and rounding to two significant digits:
+     </p><!-- l. 184 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb202'><a id='x21-123019r1'></a><span class='cmtt-10x-x-109'>&gt; signif(mv,2)</span> 
+<a id='x21-123021r2'></a><span class='cmtt-10x-x-109'>         x1 x2 x3 x4  y1  y2  y3  y4</span> 
+<a id='x21-123023r3'></a><span class='cmtt-10x-x-109'>mean      9  9  9  9 7.5 7.5 7.5 7.5</span> 
+<a id='x21-123025r4'></a><span class='cmtt-10x-x-109'>variance 11 11 11 11 4.1 4.1 4.1 4.1</span></pre>
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>First define a function to generate <span class='mathjax-inline'>\(n\)</span> random numbers and average them:
+     <!-- l. 194 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb203'><a id='x21-123028r1'></a><span class='cmr-6'>1</span><span class='cmtt-10x-x-109'>meanofmeans &lt;- function(n=10,N=100){</span> 
+<a id='x21-123030r2'></a><span class='cmr-6'>2</span><span class='cmtt-10x-x-109'>  m &lt;- rep(0,N)            # initialise</span> 
+<a id='x21-123032r3'></a><span class='cmr-6'>3</span><span class='cmtt-10x-x-109'>  for (i in 1:N){</span> 
+<a id='x21-123034r4'></a><span class='cmr-6'>4</span><span class='cmtt-10x-x-109'>    m[i] &lt;- mean(runif(n)) # populate</span> 
+<a id='x21-123036r5'></a><span class='cmr-6'>5</span><span class='cmtt-10x-x-109'>  }</span> 
+<a id='x21-123038r6'></a><span class='cmr-6'>6</span><span class='cmtt-10x-x-109'>  c(mean(m),sd(m))         # return the results</span> 
+<a id='x21-123040r7'></a><span class='cmr-6'>7</span><span class='cmtt-10x-x-109'>}</span></pre>
+     <!-- l. 204 --><p class='noindent'>An equivalent but faster solution would be to replace the for-loop with:
+     </p><!-- l. 207 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb204'><a id='x21-123042r3'></a><span class='cmr-6'>3</span><span class='cmtt-10x-x-109'>  R &lt;- runif(n*N)</span> 
+<a id='x21-123044r4'></a><span class='cmr-6'>4</span><span class='cmtt-10x-x-109'>  M &lt;- matrix(R,nrow=n,ncol=N)</span> 
+<a id='x21-123046r5'></a><span class='cmr-6'>5</span><span class='cmtt-10x-x-109'>  m &lt;- colMeans(M)</span></pre>
+                                                                                       
+                                                                                       
+     <!-- l. 213 --><p class='noindent'>Now apply the <span class='cmtt-10x-x-109'>meanofmeans </span>function to <span class='mathjax-inline'>\(n=10, 100, 1000\)</span> and <span class='mathjax-inline'>\(10000\)</span>, and store the results in a matrix:
+     </p><!-- l. 216 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb205'><a id='x21-123048r8'></a><span class='cmr-6'>8</span><span class='cmtt-10x-x-109'>n &lt;- c(10,100,1000,10000)       # Initialise</span> 
+<a id='x21-123050r9'></a><span class='cmr-6'>9</span><span class='cmtt-10x-x-109'>mom &lt;- matrix(0,length(n),2)    # the</span> 
+<a id='x21-123052r10'></a><span class='cmr-6'>10</span><span class='cmtt-10x-x-109'>colnames(mom) &lt;- c('mean','sd') # results</span> 
+<a id='x21-123054r11'></a><span class='cmr-6'>11</span><span class='cmtt-10x-x-109'>rownames(mom) &lt;- n              # matrix.</span> 
+<a id='x21-123056r12'></a><span class='cmr-6'>12</span><span class='cmtt-10x-x-109'>for (i in 1:length(n)){         # Fill</span> 
+<a id='x21-123058r13'></a><span class='cmr-6'>13</span><span class='cmtt-10x-x-109'>  mom[i,] &lt;- meanofmeans(n[i])  # the</span> 
+<a id='x21-123060r14'></a><span class='cmr-6'>14</span><span class='cmtt-10x-x-109'>}                               # matrix.</span></pre>
+     <!-- l. 226 --><p class='noindent'>Check the result at the command prompt and verify that the mean converges to 0.5, and the
+     standard deviation gets ever smaller with increasing <span class='mathjax-inline'>\(n\)</span>:
+     </p><!-- l. 230 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb206'><a id='x21-123062r1'></a><span class='cmtt-10x-x-109'>&gt; signif(mom,4)</span> 
+<a id='x21-123064r2'></a><span class='cmtt-10x-x-109'>        mean       sd</span> 
+<a id='x21-123066r3'></a><span class='cmtt-10x-x-109'>10    0.4977 0.092320</span> 
+<a id='x21-123068r4'></a><span class='cmtt-10x-x-109'>100   0.5033 0.025540</span> 
+<a id='x21-123070r5'></a><span class='cmtt-10x-x-109'>1000  0.5003 0.009316</span> 
+<a id='x21-123072r6'></a><span class='cmtt-10x-x-109'>10000 0.5002 0.002923</span></pre>
+     <!-- l. 239 --><p class='noindent'>Again, results may vary slightly between runs. The sample size dependency of the mean of means
+     is further investigated in Section <a href='geostatsch8.html#standard-deviation-vs-standard-error'>8.3<!-- tex4ht:ref: sec:stderr  --></a>.
+     </p></dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>Filling the vector of 500 counts using a for-loop:
+     <!-- l. 245 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb207'><a id='x21-123075r1'></a><span class='cmr-6'>1</span><span class='cmtt-10x-x-109'>N &lt;- 500</span> 
+<a id='x21-123077r2'></a><span class='cmr-6'>2</span><span class='cmtt-10x-x-109'>counts &lt;- rep(0,N)</span> 
+<a id='x21-123079r3'></a><span class='cmr-6'>3</span><span class='cmtt-10x-x-109'>for (i in 1:N){</span> 
+<a id='x21-123081r4'></a><span class='cmr-6'>4</span><span class='cmtt-10x-x-109'>  r &lt;- runif(1000,max=200)</span> 
+<a id='x21-123083r5'></a><span class='cmr-6'>5</span><span class='cmtt-10x-x-109'>  counts[i] &lt;- sum(r &lt; 1)</span> 
+<a id='x21-123085r6'></a><span class='cmr-6'>6</span><span class='cmtt-10x-x-109'>}</span></pre>
+     <!-- l. 254 --><p class='noindent'>Alternatively, we can also solve the problem more quickly without a for-loop:
+     </p><!-- l. 257 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb208'><a id='x21-123087r1'></a><span class='cmr-6'>1</span><span class='cmtt-10x-x-109'>n &lt;- 1000</span> 
+<a id='x21-123089r2'></a><span class='cmr-6'>2</span><span class='cmtt-10x-x-109'>N &lt;- 500</span> 
+<a id='x21-123091r3'></a><span class='cmr-6'>3</span><span class='cmtt-10x-x-109'>r &lt;- runif(n*N,max=200)</span> 
+<a id='x21-123093r4'></a><span class='cmr-6'>4</span><span class='cmtt-10x-x-109'>m &lt;- matrix(r,nrow=n,ncol=N)</span> 
+<a id='x21-123095r5'></a><span class='cmr-6'>5</span><span class='cmtt-10x-x-109'>counts &lt;- colSums(m&lt;1)</span></pre>
+     <!-- l. 265 --><p class='noindent'>You should see that the mean approximately equals the variance:
+     </p><!-- l. 267 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb209'><a id='x21-123097r1'></a><span class='cmtt-10x-x-109'>&gt; mean(counts)</span> 
+<a id='x21-123099r2'></a><span class='cmtt-10x-x-109'>[1] 4.928</span> 
+<a id='x21-123101r3'></a><span class='cmtt-10x-x-109'>&gt; var(counts)</span> 
+<a id='x21-123103r4'></a><span class='cmtt-10x-x-109'>[1] 5.01685</span></pre>
+     <!-- l. 274 --><p class='noindent'>This phenomenon is further explored in Chapter <a href='geostatsch6.html#the-poisson-distribution'>6<!-- tex4ht:ref: ch:poisson  --></a>.
+     </p></dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>Taking the logratio of two matrices of random numbers:
+     <!-- l. 278 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb210'><a id='x21-123106r1'></a><span class='cmr-6'>1</span><span class='cmtt-10x-x-109'>n &lt;- 100</span> 
+<a id='x21-123108r2'></a><span class='cmr-6'>2</span><span class='cmtt-10x-x-109'>N &lt;- 10</span> 
+<a id='x21-123110r3'></a><span class='cmr-6'>3</span><span class='cmtt-10x-x-109'>A &lt;- matrix(runif(n*N),nrow=n,ncol=N)</span> 
+<a id='x21-123112r4'></a><span class='cmr-6'>4</span><span class='cmtt-10x-x-109'>B &lt;- matrix(runif(n*N),nrow=n,ncol=N)</span> 
+<a id='x21-123114r5'></a><span class='cmr-6'>5</span><span class='cmtt-10x-x-109'>boxplot(log(A/B))</span></pre>
+     <!-- l. 286 --><p class='noindent'>You should get ten broadly similar looking box plots.
+</p>
+     </dd></dl>
+   
+                                                                                       
+                                                                                       
+   <h3 class='sectionHead' id='probability3'><span class='titlemark'>19.4   </span> <a id='x21-12400019.4'></a>Probability</h3>
+<!-- l. 294 --><p class='noindent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>An IGSN consists of two parts. The first part consists of one to five letters. There are 26
+     possible one-letter combinations, <span class='mathjax-inline'>\(26^2\)</span> possible two-letter combinations etc. Therefore, the total
+     number of lab identifiers is <span class='mathjax-inline'>\(\sum _{i=1}^526^i=12,356,630\)</span>. The second part consists of four letters (A–Z) or numbers
+     (0–9). The total number of possibilities for these is <span class='mathjax-inline'>\(36^4=1,679,616\)</span>. Therefore, the total number of possible
+     IGSNs is
+     <!-- l. 303 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb211'><a id='x21-124003r1'></a><span class='cmtt-10x-x-109'>&gt; sum(26^{1:5}) * 36^4</span> 
+<a id='x21-124005r2'></a><span class='cmtt-10x-x-109'>[1] 2.075439e+13</span></pre>
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>There are <span class='mathjax-inline'>\(\binom {20}{5}\)</span> choices for the first group, <span class='mathjax-inline'>\(\binom {15}{5}\)</span> for the second, <span class='mathjax-inline'>\(\binom {10}{5}\)</span> for the third and <span class='mathjax-inline'>\(\binom {5}{5}\)</span> for the fourth. However
+     this includes <span class='mathjax-inline'>\(4!\)</span> duplicate groupings, because there are <span class='mathjax-inline'>\(4!\)</span> ways to shuffle the four groups. Hence the
+     total number of combinations is:
+     <!-- l. 314 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb212'><a id='x21-124008r1'></a><span class='cmtt-10x-x-109'>&gt; i &lt;- seq(from=5,to=20,by=5)</span> 
+<a id='x21-124010r2'></a><span class='cmtt-10x-x-109'>&gt; prod(choose(i,5))/factorial(4)</span> 
+<a id='x21-124012r3'></a><span class='cmtt-10x-x-109'>[1] 488864376</span></pre>
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>Let <span class='mathjax-inline'>\(A\)</span>, <span class='mathjax-inline'>\(B\)</span> and <span class='mathjax-inline'>\(C\)</span> stand for andesite, basalt and carbonate, respectively, and let <span class='mathjax-inline'>\(p_A\)</span>, <span class='mathjax-inline'>\(p_B\)</span> and <span class='mathjax-inline'>\(p_C\)</span> be their
+     respective probabilities in the population (i.e. <span class='mathjax-inline'>\(p_A=0.3\)</span>, <span class='mathjax-inline'>\(p_B=0.2\)</span> and <span class='mathjax-inline'>\(p_C=0.5\)</span>). The probability that none of <span class='mathjax-inline'>\(n\)</span> clasts are
+     made of andesite is <span class='mathjax-inline'>\((1-p_A)^n\)</span>. So we might think that the probability of missing at least one clast type is:
+     <div class='mathjax-block'>\[ p(\mbox {no~}A, B \mbox {~or~}C) \overset {?}{=} (1-p_A)^n + (1-p_B)^n + (1-p_C)^n \]</div>
+     <!-- l. 331 --><p class='noindent'>However this would double-count the instances where two clast types are missing. For example, if
+     a sample of <span class='mathjax-inline'>\(n\)</span> clasts does not contain any basalt or carbonate, then this means that it contains
+     only andesite. The probability that this happens is <span class='mathjax-inline'>\(p_A^n\)</span>. Similarly, the probability of missing both
+     andesite and carbonate is <span class='mathjax-inline'>\(p_B^n\)</span>, and the probability of missing both andesite and basalt is <span class='mathjax-inline'>\(p_C^n\)</span>. Removing
+     these double-counted events: </p><div class='mathjax-block'>\[ p(\mbox {no~}A, B \mbox {~or~}C) = (1-p_A)^n + (1-p_B)^n + (1-p_C)^n - p_A^n - p_B^n - p_C^n \]</div>
+     <!-- l. 343 --><p class='noindent'>Implementing this expression in <span class='cmtt-10x-x-109'>R</span>: 
+</p>
+     <pre class='fancyvrb' id='fancyvrb213'><a id='x21-124015r1'></a><span class='cmr-6'>1</span><span class='cmtt-10x-x-109'>ABC &lt;- function(n,pA,pB,pC){</span> 
+<a id='x21-124017r2'></a><span class='cmr-6'>2</span><span class='cmtt-10x-x-109'>  if (n&lt;3){   # samples of fewer than 3 clasts</span> 
+<a id='x21-124019r3'></a><span class='cmr-6'>3</span><span class='cmtt-10x-x-109'>    p &lt;- 1    # are definitely incomplete</span> 
+<a id='x21-124021r4'></a><span class='cmr-6'>4</span><span class='cmtt-10x-x-109'>  } else {</span> 
+<a id='x21-124023r5'></a><span class='cmr-6'>5</span><span class='cmtt-10x-x-109'>    p &lt;- (1-pA)^n + (1-pB)^n + (1-pC)^n - pA^n - pB^n - pC^n</span> 
+<a id='x21-124025r6'></a><span class='cmr-6'>6</span><span class='cmtt-10x-x-109'>  }</span> 
+<a id='x21-124027r7'></a><span class='cmr-6'>7</span><span class='cmtt-10x-x-109'>  return(1-p)</span> 
+<a id='x21-124029r8'></a><span class='cmr-6'>8</span><span class='cmtt-10x-x-109'>}</span></pre>
+     <!-- l. 356 --><p class='noindent'>Evaluating the <span class='cmtt-10x-x-109'>ABC </span>function at the command line for different values of <span class='mathjax-inline'>\(n\)</span>:
+     </p><!-- l. 359 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb214'><a id='x21-124031r1'></a><span class='cmtt-10x-x-109'>&gt; ABC(n=10,pA=0.3,pB=0.2,pC=0.5)</span> 
+<a id='x21-124033r2'></a><span class='cmtt-10x-x-109'>[1] 0.8643843</span> 
+<a id='x21-124035r3'></a><span class='cmtt-10x-x-109'>&gt; ABC(n=20,pA=0.3,pB=0.2,pC=0.5)</span> 
+<a id='x21-124037r4'></a><span class='cmtt-10x-x-109'>[1] 0.9876729</span> 
+<a id='x21-124039r5'></a><span class='cmtt-10x-x-109'>&gt; ABC(n=14,pA=0.3,pB=0.2,pC=0.5)</span> 
+<a id='x21-124041r6'></a><span class='cmtt-10x-x-109'>[1] 0.9492374</span> 
+<a id='x21-124043r7'></a><span class='cmtt-10x-x-109'>&gt; ABC(n=15,pA=0.3,pB=0.2,pC=0.5)</span> 
+<a id='x21-124045r8'></a><span class='cmtt-10x-x-109'>[1] 0.9600681</span></pre>
+     <!-- l. 370 --><p class='noindent'>In conclusion, we need to collect at least 15 clasts to have 95% certainty that all lithologies are
+     represented in our sample.
+                                                                                       
+                                                                                       
+     </p></dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>Using Equation <a href='geostatsch4.html#x6-18007r12'>4.12<!-- tex4ht:ref: eq:totalBayes  --></a>: <div class='mathjax-block'>\[ \begin {split} p(\mbox {Fe}|\mbox {anomaly}) &amp; = \frac {p(\mbox {anomaly}|\mbox {Fe}) p(\mbox {Fe})} {p(\mbox {anomaly}|\mbox {Fe}) p(\mbox {Fe}) + p(\mbox {anomaly}|\mbox {Cr}) p(\mbox {Cr}) + p(\mbox {anomaly}|\mbox {other}) p(\mbox {other})} \\ &amp; = \frac {0.95 \times 0.001} {(0.95 \times 0.001) + (0.98 \times 0.0005) + (0.01 \times 0.9985) } = 0.083 = 8.3\% \\ p(\mbox {Cr}|\mbox {anomaly}) &amp; = \frac {p(\mbox {anomaly}|\mbox {Cr}) p(\mbox {Cr})} {p(\mbox {anomaly}|\mbox {Fe}) p(\mbox {Fe}) + p(\mbox {anomaly}|\mbox {Cr}) p(\mbox {Cr}) + p(\mbox {anomaly}|\mbox {other}) p(\mbox {other})} \\ &amp; = \frac {0.98 \times 0.0005} {(0.95 \times 0.001) + (0.98 \times 0.0005) + (0.01 \times 0.9985) } = 0.043 = 4.3\% \end {split} \]</div>
+     <!-- l. 397 --><p class='noindent'>Hence the probability that the magnetic anomaly is caused by an ore deposit is <span class='mathjax-inline'>\(8.3+4.3=12.6\)</span>%.
+</p>
+     </dd></dl>
+   
+   <h3 class='sectionHead' id='the-binomial-distribution3'><span class='titlemark'>19.5   </span> <a id='x21-12500019.5'></a>The binomial distribution</h3>
+<!-- l. 406 --><p class='noindent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>Let <span class='mathjax-inline'>\(p(A)\)</span> and <span class='mathjax-inline'>\(p(N)\)</span> be the probability of counting an arboreal and non-arboreal pollen, respectively
+     (where <span class='mathjax-inline'>\(p(A)+p(N)=1\)</span>). Then: <div class='mathjax-block'>\[ \frac {p(A)}{p(N)} = 4 = \frac {p(A)}{1-p(A)} \Rightarrow p(A) = \frac {4}{1+4} = 0.8 \]</div>
+     <!-- l. 414 --><p class='noindent'>So if <span class='mathjax-inline'>\(n=20\)</span>, then the most likely outcome is <span class='mathjax-inline'>\(20\times {0.8}=16\)</span> arboreal and <span class='mathjax-inline'>\(20\times {(1-0.8)}=4\)</span> non-arboreal pollen. Using the same
+     calculation, an arboreal/non-arboreal count ratio of 9 would correspond to a probability <span class='mathjax-inline'>\(p(A)=9/10=0.9\)</span>,
+     which would lead to an outcome of <span class='mathjax-inline'>\(20\times {0.9}=18\)</span> arboreal and <span class='mathjax-inline'>\(20\times {(1-0.9)}=2\)</span> non-arboreal pollen. The probability of
+     observing an outcome at least as extreme as this is given by:
+     </p><!-- l. 422 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb215'><a id='x21-125003r1'></a><span class='cmtt-10x-x-109'>&gt; 1-pbinom(q=17,size=20,prob=0.8)</span> 
+<a id='x21-125005r2'></a><span class='cmtt-10x-x-109'>[1] 0.2060847</span></pre>
+     <!-- l. 427 --><p class='noindent'>or, equivalently:
+     </p><!-- l. 429 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb216'><a id='x21-125007r1'></a><span class='cmtt-10x-x-109'>&gt; pbinom(q=17,size=20,prob=0.8,lower.tail=FALSE)</span> 
+<a id='x21-125009r2'></a><span class='cmtt-10x-x-109'>&gt; pbinom(q=2,size=20,prob=0.2)</span></pre>
+     <!-- l. 434 --><p class='noindent'>In conclusion, there is a 20% chance of observing an <span class='mathjax-inline'>\(A/N\)</span> count ratio of greater or equal than 9 when
+     the actual population ratio is 4.
+     </p></dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>To answer the first question, we formulate a two-sided hypothesis:
+     <!-- l. 441 --><p class='noindent'><span class='mathjax-inline'>\(H_0: p(\mbox {female}) = 0.5 = p(\mbox {male})\)</span><br class='newline' /><span class='mathjax-inline'>\(H_{\!A}: p(\mbox {female}) \neq 0.5 \neq p(\mbox {male})\)</span>
+     </p><!-- l. 444 --><p class='noindent'>Then the 2.5 and 97.5 percentiles of the binomial null distribution are given by:
+     </p><!-- l. 447 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb217'><a id='x21-125012r1'></a><span class='cmtt-10x-x-109'>&gt; qbinom(p=c(0.025,0.975),size=50,prob=0.5)</span> 
+<a id='x21-125014r2'></a><span class='cmtt-10x-x-109'>[1] 18 32</span></pre>
+     <!-- l. 452 --><p class='noindent'>So the rejection region is <span class='mathjax-inline'>\(R=\{0,\ldots ,17,33,\ldots ,50\}\)</span>, which does not include the observed outcome of 32 female fossils.
+     Equivalently, using the <span class='cmtt-10x-x-109'>binom.test </span>function:
+     </p><!-- l. 456 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb218'><a id='x21-125016r1'></a><span class='cmtt-10x-x-109'>&gt; h &lt;- binom.test(x=32,n=50,p=0.5,alternative="two.sided")</span> 
+<a id='x21-125018r2'></a><span class='cmtt-10x-x-109'>&gt; h$p.value</span> 
+<a id='x21-125020r3'></a><span class='cmtt-10x-x-109'>[1] 0.06490865</span></pre>
+                                                                                       
+                                                                                       
+     <!-- l. 462 --><p class='noindent'><span class='mathjax-inline'>\(0.06490865&gt;0.05\)</span> and therefore the two-sided hypothesis is not rejected. To answer the second question, we carry
+     out a one-sided hypothesis test:
+     </p><!-- l. 466 --><p class='noindent'><span class='mathjax-inline'>\(H_0: p(\mbox {female}) = 0.5 = p(\mbox {male})\)</span><br class='newline' /><span class='mathjax-inline'>\(H_{\!A}: p(\mbox {female}) &gt; 0.5 &gt; p(\mbox {male})\)</span>
+     </p><!-- l. 469 --><p class='noindent'>whose 95 percentile is given by:
+     </p><!-- l. 471 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb219'><a id='x21-125022r1'></a><span class='cmtt-10x-x-109'>&gt; qbinom(p=0.95,size=50,prob=0.5)</span> 
+<a id='x21-125024r2'></a><span class='cmtt-10x-x-109'>[1] 31</span></pre>
+     <!-- l. 476 --><p class='noindent'>This leads to a rejection region of <span class='mathjax-inline'>\(R=\{32,\ldots ,50\}\)</span>, which includes the outcome of 32 female fossils. Hence the
+     one sided hypothesis is rejected. Equivalently:
+     </p><!-- l. 480 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb220'><a id='x21-125026r1'></a><span class='cmtt-10x-x-109'>&gt; h &lt;- binom.test(x=32,n=50,p=0.5,alternative="greater")</span> 
+<a id='x21-125028r2'></a><span class='cmtt-10x-x-109'>&gt; h$p.value</span> 
+<a id='x21-125030r3'></a><span class='cmtt-10x-x-109'>[1] 0.03245432</span></pre>
+     <!-- l. 486 --><p class='noindent'>which is half of the two-sided p-value and less than 0.05. The one-sided hypothesis is more
+     powerful than the two-sided version, leading to rejection of <span class='mathjax-inline'>\(H_0\)</span>. Thus the one-sided and two-sided
+     hypothesis tests lead to different conclusions for the same dataset. It is important that the test is
+     chosen before the experiment is completed. So you must decide on your scientific question before
+     designing your study. In the dinosaur example, it would be bad practice to decide on a one-sided
+     hypothesis test <span class='cmti-10x-x-109'>after </span>seeing that female fossils are more abundant in the bone bed than male
+     ones.
+     </p></dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>This exercise is all about type-I errors. Using <span class='cmtt-10x-x-109'>rbinom </span>to generate the synthetic data:
+     <!-- l. 499 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb221'><a id='x21-125033r1'></a><span class='cmr-6'>1</span><span class='cmtt-10x-x-109'>type1test &lt;- function(p=0.2,n=50,N=100){</span> 
+<a id='x21-125035r2'></a><span class='cmr-6'>2</span><span class='cmtt-10x-x-109'>  r &lt;- rbinom(n=n,size=N,prob=p)</span> 
+<a id='x21-125037r3'></a><span class='cmr-6'>3</span><span class='cmtt-10x-x-109'>  pval &lt;- rep(0,n)</span> 
+<a id='x21-125039r4'></a><span class='cmr-6'>4</span><span class='cmtt-10x-x-109'>  for (i in 1:n){</span> 
+<a id='x21-125041r5'></a><span class='cmr-6'>5</span><span class='cmtt-10x-x-109'>    h &lt;- binom.test(x=r[i],n=N,p=p)</span> 
+<a id='x21-125043r6'></a><span class='cmr-6'>6</span><span class='cmtt-10x-x-109'>    pval[i] &lt;- h$p.value</span> 
+<a id='x21-125045r7'></a><span class='cmr-6'>7</span><span class='cmtt-10x-x-109'>  }</span> 
+<a id='x21-125047r8'></a><span class='cmr-6'>8</span><span class='cmtt-10x-x-109'>  sum(pval&lt;0.05)</span> 
+<a id='x21-125049r9'></a><span class='cmr-6'>9</span><span class='cmtt-10x-x-109'>}</span></pre>
+     <!-- l. 511 --><p class='noindent'>The function is to be used like this:
+     </p><!-- l. 513 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb222'><a id='x21-125051r1'></a><span class='cmtt-10x-x-109'>&gt; type1test()</span> 
+<a id='x21-125053r2'></a><span class='cmtt-10x-x-109'>[1] 2</span> 
+<a id='x21-125055r3'></a><span class='cmtt-10x-x-109'>&gt; type1test()</span> 
+<a id='x21-125057r4'></a><span class='cmtt-10x-x-109'>[1] 3</span> 
+<a id='x21-125059r5'></a><span class='cmtt-10x-x-109'>&gt; type1test()</span> 
+<a id='x21-125061r6'></a><span class='cmtt-10x-x-109'>[1] 0</span></pre>
+     <!-- l. 522 --><p class='noindent'>You get a different result every time because <span class='cmtt-10x-x-109'>rbinom </span>generates a different set of numbers every
+     time. The number of rejected null hypotheses should hover around 5%. Therefore we would
+     expect that, on average, 2.5 out of every 50 tests should fail.
+     </p></dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'><a id='x21-1250624'></a> The 95% confidence interval for <span class='mathjax-inline'>\(p(A)\)</span> is given by:
+     <!-- l. 530 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb223'><a id='x21-125064r1'></a><span class='cmtt-10x-x-109'>&gt; binom.test(x=12,n=20)$conf.int</span> 
+<a id='x21-125066r2'></a><span class='cmtt-10x-x-109'>[1] 0.3605426 0.8088099</span></pre>
+                                                                                       
+                                                                                       
+     <!-- l. 535 --><p class='noindent'>Note that we are not really using <span class='cmtt-10x-x-109'>binom.test </span>to carry out a hypothesis test. We are only
+     interested in the confidence interval. The lower value of the confidence interval for <span class='mathjax-inline'>\(p(A)=0.3605426\)</span> corresponds
+     to an <span class='mathjax-inline'>\(A/N\)</span>-ratio of </p><div class='mathjax-block'>\[ \frac {p(A)}{p(N)} = \frac {p(A)}{1-p(A)} = \frac {0.3605426}{1-0.3605426} = 0.5638258 \]</div>
+     <!-- l. 544 --><p class='noindent'>A value of <span class='mathjax-inline'>\(p(A)=0.8088099\)</span> corresponds to an <span class='mathjax-inline'>\(A/N\)</span>-ratio of </p><div class='mathjax-block'>\[ \frac {p(A)}{p(N)} = \frac {p(A)}{1-p(A)} = \frac {0.8088099}{1-0.8088099} = 4.230396 \]</div>
+     <!-- l. 550 --><p class='noindent'>Hence the 95% confidence interval for <span class='mathjax-inline'>\(A/N\)</span> is <span class='mathjax-inline'>\([0.5638258,4.230396]\)</span>.
+</p>
+     </dd></dl>
+   
+   <h3 class='sectionHead' id='the-poisson-distribution3'><span class='titlemark'>19.6   </span> <a id='x21-12600019.6'></a>The Poisson distribution</h3>
+<!-- l. 559 --><p class='noindent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>If, on average, one magnitude <span class='mathjax-inline'>\(\geq {9}\)</span> event happens every 13.5 years, then this means that <span class='mathjax-inline'>\(\lambda =1/13.5\)</span>. The
+     chance that exactly two such events happen per year is given by Equation <a href='geostatsch6.html#x8-27005r1'>6.1<!-- tex4ht:ref: eq:poispmf  --></a>: <div class='mathjax-block'>\[ P\left (k=2|\lambda =\frac {1}{13.5}\right ) = \frac {\lambda ^k e^{-\lambda }}{k!} = \frac {\exp \left [-\frac {1}{13.5}\right ]}{13.5^22!} = 0.00255 ~ (0.255\%) \]</div>
+     <!-- l. 569 --><p class='noindent'>In <span class='cmtt-10x-x-109'>R</span>:
+     </p><!-- l. 571 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb224'><a id='x21-126003r1'></a><span class='cmtt-10x-x-109'>&gt; dpois(x=2,lambda=1/13.5)</span> 
+<a id='x21-126005r2'></a><span class='cmtt-10x-x-109'>[1] 0.002547607</span></pre>
+     <!-- l. 576 --><p class='noindent'>The average number of magnitude <span class='mathjax-inline'>\(\geq {9}\)</span> earthquakes per century is <span class='mathjax-inline'>\(\lambda ={100/13.5}\)</span>. The chance that no such
+     earthquake will happen during the next century is: </p><div class='mathjax-block'>\[ P\left (k=0|\lambda =\frac {100}{13.5}\right ) = \exp \left [{-\frac {100}{13.5}}\right ] = 0.000607 ~ (0.0607\%) \]</div>
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>The expected number of fission tracks is <div class='mathjax-block'>\[ (1\times {10}^{6}\mbox {yr}) \times \left (\frac {{8.46}\times {10}^{-17}}{\mbox {atoms}\cdot \mbox {yr}}\right ) \times ({6.022}\times {10}^{11}\mbox {atoms})=50.95 \]</div>
+     <!-- l. 593 --><p class='noindent'>The probability that the crystal contains 50 or fewer fission tracks is:
+     </p><!-- l. 596 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb225'><a id='x21-126008r1'></a><span class='cmtt-10x-x-109'>&gt; L &lt;- 1e6 * 8.46e-17 * 6.022e11</span> 
+<a id='x21-126010r2'></a><span class='cmtt-10x-x-109'>&gt; ppois(q=50,lambda=L)</span> 
+<a id='x21-126012r3'></a><span class='cmtt-10x-x-109'>[1] 0.4843836</span></pre>
+     <!-- l. 602 --><p class='noindent'>The probability that it contains 41 to 60 fission tracks is:
+     </p><!-- l. 604 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb226'><a id='x21-126014r1'></a><span class='cmtt-10x-x-109'>&gt; ppois(q=60,lambda=L) - ppois(q=40,lambda=L)</span> 
+<a id='x21-126016r2'></a><span class='cmtt-10x-x-109'>[1] 0.8393979</span></pre>
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>This problem requires a one-sided hypothesis test:
+     <!-- l. 611 --><p class='noindent'><span class='mathjax-inline'>\(H_0: \lambda =2\)</span><br class='newline' /><span class='mathjax-inline'>\(H_{\!A}: \lambda &lt;2\)</span>
+     </p><!-- l. 614 --><p class='noindent'>In <span class='cmtt-10x-x-109'>R</span>:
+     </p><!-- l. 616 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb227'><a id='x21-126019r1'></a><span class='cmtt-10x-x-109'>&gt; h &lt;- poisson.test(x=12,T=10,r=2,alternative='less')</span> 
+<a id='x21-126021r2'></a><span class='cmtt-10x-x-109'>&gt; h$p.value</span> 
+<a id='x21-126023r3'></a><span class='cmtt-10x-x-109'>[1] 0.03901199</span></pre>
+                                                                                       
+                                                                                       
+     <!-- l. 622 --><p class='noindent'>where <span class='cmtt-10x-x-109'>T </span>is the ‘time base’, corresponding to the number of tonnes. <span class='mathjax-inline'>\(H_0\)</span> is rejected on a 95%
+     confidence level, and so it would be best to cease operations and abandon the mining site.
+     Instead of using the number of diamonds per tonne to define <span class='mathjax-inline'>\(\lambda \)</span>, we can also use the number of
+     diamonds per 10 tonnes:
+     </p><!-- l. 628 --><p class='noindent'><span class='mathjax-inline'>\(H_0: \lambda =20\)</span><br class='newline' /><span class='mathjax-inline'>\(H_{\!A}: \lambda &lt;20\)</span>
+     </p><!-- l. 631 --><p class='noindent'>which allows us to calculate a rejection region:
+     </p><!-- l. 633 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb228'><a id='x21-126025r1'></a><span class='cmtt-10x-x-109'>&gt; qpois(p=0.05,lambda=20)</span> 
+<a id='x21-126027r2'></a><span class='cmtt-10x-x-109'>[1] 13</span></pre>
+     <!-- l. 638 --><p class='noindent'><span class='mathjax-inline'>\(k = 12 \in R = \{0,\ldots ,12\}\)</span>, leading to the rejection of <span class='mathjax-inline'>\(H_0\)</span>. Equivalently:
+     </p><!-- l. 641 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb229'><a id='x21-126029r1'></a><span class='cmtt-10x-x-109'>&gt; poisson.test(x=12,T=1,r=20,alternative='less')$p.value</span> 
+<a id='x21-126031r2'></a><span class='cmtt-10x-x-109'>[1] 0.03901199</span></pre>
+     <!-- l. 646 --><p class='noindent'>which is the same result as before.
+     </p></dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>To construct a 95% confidence interval, we again use <span class='cmtt-10x-x-109'>poisson.test</span>, but have no need to
+     formulate a null hypothesis. This is similar to exercise <a href='#the-binomial-distribution3'>19.5<!-- tex4ht:ref: sec:sol-binomial  --></a>.<a href='#x21-1250624'>4<!-- tex4ht:ref: it:binomtest  --></a>:
+     <!-- l. 653 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb230'><a id='x21-126034r1'></a><span class='cmtt-10x-x-109'>&gt; h &lt;- poisson.test(x=30,T=10)</span> 
+<a id='x21-126036r2'></a><span class='cmtt-10x-x-109'>&gt; h$conf.int</span> 
+<a id='x21-126038r3'></a><span class='cmtt-10x-x-109'>[1] 2.024087 4.282687</span></pre>
+     <!-- l. 659 --><p class='noindent'>The profitability cutoff of 2 diamonds per tonne falls below this confidence interval. So we can
+     conclude that the second site is profitable.
+</p>
+     </dd></dl>
+   
+   <h3 class='sectionHead' id='the-normal-distribution3'><span class='titlemark'>19.7   </span> <a id='x21-12700019.7'></a>The normal distribution</h3>
+<!-- l. 669 --><p class='noindent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>This is an illustration of the central limit theorem. Here is a solution that does not require
+     a for loop:
+     <!-- l. 673 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb231'><a id='x21-127003r1'></a><span class='cmr-6'>1</span><span class='cmtt-10x-x-109'># np = the number of Poisson values per sum</span> 
+<a id='x21-127005r2'></a><span class='cmr-6'>2</span><span class='cmtt-10x-x-109'># ns = the number of sums</span> 
+<a id='x21-127007r3'></a><span class='cmr-6'>3</span><span class='cmtt-10x-x-109'>CLT &lt;- function(np=100,ns=200){</span> 
+<a id='x21-127009r4'></a><span class='cmr-6'>4</span><span class='cmtt-10x-x-109'>  r &lt;- rpois(n=np*ns,lambda=1.2)   # create all random numbers at once</span> 
+<a id='x21-127011r5'></a><span class='cmr-6'>5</span><span class='cmtt-10x-x-109'>  mat &lt;- matrix(r,nrow=np,ncol=ns) # put the values in one big matrix</span> 
+<a id='x21-127013r6'></a><span class='cmr-6'>6</span><span class='cmtt-10x-x-109'>  sums &lt;- colSums(mat)  # take the column sums (instead of a for loop)</span> 
+<a id='x21-127015r7'></a><span class='cmr-6'>7</span><span class='cmtt-10x-x-109'>  hist(sums)            # plot the histogram</span> 
+<a id='x21-127017r8'></a><span class='cmr-6'>8</span><span class='cmtt-10x-x-109'>  mu &lt;- mean(sums)      # compute the mean</span> 
+<a id='x21-127019r9'></a><span class='cmr-6'>9</span><span class='cmtt-10x-x-109'>  sigma &lt;- sd(sums)     # compute the standard deviation</span> 
+<a id='x21-127021r10'></a><span class='cmr-6'>10</span><span class='cmtt-10x-x-109'>  proximal &lt;- sums&gt;(mu-2*sigma) &amp; sums&lt;(mu+2*sigma) # logical vector</span> 
+<a id='x21-127023r11'></a><span class='cmr-6'>11</span><span class='cmtt-10x-x-109'>  return(sum(proximal)/ns)         # returns a value between 0 and 1</span> 
+<a id='x21-127025r12'></a><span class='cmr-6'>12</span><span class='cmtt-10x-x-109'>}</span></pre>
+     <!-- l. 688 --><p class='noindent'>Running this script from the console should return a value of approximately 0.95:
+     </p><!-- l. 691 --><p class='noindent'>
+                                                                                       
+                                                                                       
+</p>
+     <pre class='fancyvrb' id='fancyvrb232'><a id='x21-127027r1'></a><span class='cmtt-10x-x-109'>&gt; CLT()</span> 
+<a id='x21-127029r2'></a><span class='cmtt-10x-x-109'>[1] 0.955</span></pre>
+     <!-- l. 696 --><p class='noindent'>Results will vary slightly due to the randomness of <span class='cmtt-10x-x-109'>rpois</span>.
+     </p></dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>Using Table <a href='geostatsch20.html#upper-quantiles-of-the-standard-normal-distribution-lower-quantiles-are-the-negative-equivalents-of-these-values-for-reasons-of-symmetry'>20.1<!-- tex4ht:ref: tab:normal  --></a>, the 98.5-percentile of a standard normal distribution is 2.17. To reduce the tail
+     that falls below 750 ml to less than 1.5%, we must raise the mean by <span class='mathjax-inline'>\(2.17\times {2} = 4.34\)</span>ml, so that <span class='mathjax-inline'>\(\mu = 754.34\)</span> ml. Using
+     <span class='cmtt-10x-x-109'>R</span>:
+     <!-- l. 703 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb233'><a id='x21-127032r1'></a><span class='cmtt-10x-x-109'>&gt; qnorm(p=0.985,mean=750,sd=2)</span> 
+<a id='x21-127034r2'></a><span class='cmtt-10x-x-109'>[1] 754.3402</span></pre>
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>According to Table <a href='geostatsch20.html#upper-quantiles-of-the-standard-normal-distribution-lower-quantiles-are-the-negative-equivalents-of-these-values-for-reasons-of-symmetry'>20.1<!-- tex4ht:ref: tab:normal  --></a>, the 90-percentile of the women’s distribution is <span class='mathjax-inline'>\(160 + 1.28 \times 7.7 = 169.856\)</span> cm. This is <span class='mathjax-inline'>\((175-169.856)/7.7 \approx 0.67\)</span> standard
+     deviations below the average height of the men. This corresponds to the 25-percentile of the
+     men’s distribution. Using <span class='cmtt-10x-x-109'>R</span>:
+     <!-- l. 714 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb234'><a id='x21-127037r1'></a><span class='cmtt-10x-x-109'>&gt; q90women &lt;- qnorm(p=0.9,mean=160,sd=7.7)</span> 
+<a id='x21-127039r2'></a><span class='cmtt-10x-x-109'>&gt; pnorm(q=q90women,mean=175,sd=7.7)</span> 
+<a id='x21-127041r3'></a><span class='cmtt-10x-x-109'>[1] 0.2525457</span></pre>
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>The mean and variance of the Poisson distribution are both equal to <span class='mathjax-inline'>\(\lambda \)</span>. Provided that <span class='mathjax-inline'>\(\lambda \)</span> is
+     reasonably big (and a value of 64 meets this requirement), we can approximate this distribution
+     with a normal distribution with mean and variance <span class='mathjax-inline'>\(\lambda \)</span>. The expected value of this distribution is 64
+     and its standard deviation is 8. An outcome of <span class='mathjax-inline'>\(k=62\)</span> is 0.25 standard deviations below the
+     mean. Using Table <a href='geostatsch20.html#upper-quantiles-of-the-standard-normal-distribution-lower-quantiles-are-the-negative-equivalents-of-these-values-for-reasons-of-symmetry'>20.1<!-- tex4ht:ref: tab:normal  --></a>, the probability of observing a value of up to 0.25 standard
+     deviations below the mean is 40%. The exact value (given by <span class='cmtt-10x-x-109'>ppois(61,lambda=64)</span>)
+     is 38.5%. Part of this discrepancy is caused by the discrete nature of the Poisson
+     distribution: <span class='mathjax-inline'>\(k&lt;62\)</span> is equivalent to <span class='mathjax-inline'>\(k\leq {61}\)</span>. Evaluating the normal approximation halfway between
+     these two values, at 61.5 (i.e., 0.3125 standard deviations below the mean), gives
+     a probability of 37.7% (<span class='cmtt-10x-x-109'>pnorm(61.5,mean=64,sd=8)</span>), which is closer to the exact
+     value.
+     </dd><dt class='enumerate-enumitem'>
+   5. </dt><dd class='enumerate-enumitem'>Here we need to evaluate the bivariate normal likelihood (equation <a href='geostatsch7.html#x9-34004r7'>7.7<!-- tex4ht:ref: eq:2dgauss  --></a>). Unfortunately, this
+     function is not part of base <span class='cmtt-10x-x-109'>R </span>so we need to implement it ourselves:
+     <!-- l. 741 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb235'><a id='x21-127045r1'></a><span class='cmr-6'>1</span><span class='cmtt-10x-x-109'>dmvnorm &lt;- function(vec,mu=rep(0,2),sigma=diag(2)){</span> 
+<a id='x21-127047r2'></a><span class='cmr-6'>2</span><span class='cmtt-10x-x-109'>  num &lt;- exp(-0.5 * t(vec - mu) %*% solve(sigma) %*% (vec - mu))</span> 
+<a id='x21-127049r3'></a><span class='cmr-6'>3</span><span class='cmtt-10x-x-109'>  den &lt;- 2*pi*sqrt(det(sigma))</span> 
+<a id='x21-127051r4'></a><span class='cmr-6'>4</span><span class='cmtt-10x-x-109'>  return(num/den)</span> 
+<a id='x21-127053r5'></a><span class='cmr-6'>5</span><span class='cmtt-10x-x-109'>}</span></pre>
+     <!-- l. 749 --><p class='noindent'>Using these data to evaluate the bivariate normal densities of <span class='mathjax-inline'>\(X\)</span> and <span class='mathjax-inline'>\(Y\)</span>:
+     </p><!-- l. 752 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb236'><a id='x21-127055r6'></a><span class='cmr-6'>6</span><span class='cmtt-10x-x-109'>muX &lt;- c(1,2)</span> 
+<a id='x21-127057r7'></a><span class='cmr-6'>7</span><span class='cmtt-10x-x-109'>muY &lt;- c(3,4)</span> 
+<a id='x21-127059r8'></a><span class='cmr-6'>8</span><span class='cmtt-10x-x-109'>SigmaX &lt;- matrix(c(1,-1,-1,3),nrow=2,ncol=2)</span> 
+<a id='x21-127061r9'></a><span class='cmr-6'>9</span><span class='cmtt-10x-x-109'>SigmaY &lt;- matrix(c(2,2,2,7),nrow=2,ncol=2)</span> 
+<a id='x21-127063r10'></a><span class='cmr-6'>10</span><span class='cmtt-10x-x-109'>X &lt;- c(2,1)</span> 
+<a id='x21-127065r11'></a><span class='cmr-6'>11</span><span class='cmtt-10x-x-109'>Y &lt;- c(5,7)</span> 
+<a id='x21-127067r12'></a><span class='cmr-6'>12</span><span class='cmtt-10x-x-109'>dX &lt;- dmvnorm(X,mu=muX,sigma=SigmaX)</span> 
+<a id='x21-127069r13'></a><span class='cmr-6'>13</span><span class='cmtt-10x-x-109'>dY &lt;- dmvnorm(Y,mu=muY,sigma=SigmaY)</span></pre>
+                                                                                       
+                                                                                       
+     <!-- l. 763 --><p class='noindent'>which produces the following output:
+     </p><!-- l. 765 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb237'><a id='x21-127071r1'></a><span class='cmtt-10x-x-109'>&gt; dX</span> 
+<a id='x21-127073r2'></a><span class='cmtt-10x-x-109'>           [,1]</span> 
+<a id='x21-127075r3'></a><span class='cmtt-10x-x-109'>[1,] 0.06825868</span> 
+<a id='x21-127077r4'></a><span class='cmtt-10x-x-109'>&gt; dY</span> 
+<a id='x21-127079r5'></a><span class='cmtt-10x-x-109'>           [,1]</span> 
+<a id='x21-127081r6'></a><span class='cmtt-10x-x-109'>[1,] 0.01675314</span></pre>
+     <!-- l. 774 --><p class='noindent'>So outcome <span class='mathjax-inline'>\(X\)</span> is more likely than outcome <span class='mathjax-inline'>\(Y\)</span>.
+</p>
+     </dd></dl>
+   
+   <h3 class='sectionHead' id='error-propagation3'><span class='titlemark'>19.8   </span> <a id='x21-12800019.8'></a>Error propagation</h3>
+<!-- l. 782 --><p class='noindent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>Let <span class='mathjax-inline'>\(x\)</span> be the height difference between points A and B (<span class='mathjax-inline'>\(x=25\pm 0.25\)</span> m), and let <span class='mathjax-inline'>\(y\)</span> be the height difference
+     between B and C (<span class='mathjax-inline'>\(y=50\pm 0.5\)</span> m). Then the height difference between A and C is simply <span class='mathjax-inline'>\(z=x+y=75\)</span> m. To
+     propagate the uncertainty of this estimate, we use Equation <a href='geostatsch8.html#x10-39002r10'>8.10<!-- tex4ht:ref: eq:addition  --></a> with <span class='mathjax-inline'>\(a=0\)</span> and <span class='mathjax-inline'>\(b=c=1\)</span>: <div class='mathjax-block'>\[ s[z]^2 = s[x]^2 + s[y]^2 = 0.25^2 + 0.5^2 = 0.3125 \Rightarrow s[z] = \sqrt {0.3125} = 0.559017 \]</div>
+     <!-- l. 792 --><p class='noindent'>Note that the uncertainty of both <span class='mathjax-inline'>\(x\)</span> and <span class='mathjax-inline'>\(y\)</span> is 1%, but the uncertainty of <span class='mathjax-inline'>\(z\)</span> is only 0.75%.
+     </p></dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>
+          <dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+      (a) </dt><dd class='enumerate-enumitem'>Density is mass divided by volume, hence <span class='mathjax-inline'>\(\mbox {density}(A) = 105/36 = 2.92\)</span> g/cm<sup class='textsuperscript'><span class='cmr-10'>3</span></sup> and <span class='mathjax-inline'>\(\mbox {density}(B) = 30/10 = 3.00\)</span> g/cm<sup class='textsuperscript'><span class='cmr-10'>3</span></sup>.
+          </dd><dt class='enumerate-enumitem'>
+      (b) </dt><dd class='enumerate-enumitem'>The uncertainty is calculated with the formula for a quotient (equation <a href='geostatsch8.html#x10-39008r13'>8.13<!-- tex4ht:ref: eq:division  --></a>): <div class='mathjax-block'>\[ \left (\frac {s[z]}{z}\right )^2 = \left (\frac {s[x]}{x}\right )^2 + \left (\frac {s[y]}{y}\right )^2 \]</div> where
+          <span class='mathjax-inline'>\(z\)</span> is density, <span class='mathjax-inline'>\(x\)</span> is mass and <span class='mathjax-inline'>\(y\)</span> is volume. Thus <div class='mathjax-block'>\[ s[\mbox {density}(A)] = \frac {105}{36}\sqrt {\left (\frac {2}{105}\right )^2+\left (\frac {0.15}{36}\right )^2}=0.057 \mbox {~g/cm}^3 \]</div> and <div class='mathjax-block'>\[ s[\mbox {density}(B)] = \frac {30}{10}\sqrt {\left (\frac {2.5}{30}\right )^2+\left (\frac {0.4}{10}\right )^2} = 0.277\mbox {~g/cm}^3. \]</div>
+          </dd><dt class='enumerate-enumitem'>
+      (c) </dt><dd class='enumerate-enumitem'>The 95% confidence intervals for the two densities are approximately 2<span class='mathjax-inline'>\(\times \)</span> their standard
+          deviations. So for sample A, the 95% confidence interval is 2.92<span class='mathjax-inline'>\(\pm \)</span>0.11 g/cm<sup class='textsuperscript'><span class='cmr-10'>3</span></sup>, and for
+          sample B it is 3.00<span class='mathjax-inline'>\(\pm \)</span>0.55 g/cm<sup class='textsuperscript'><span class='cmr-10'>3</span></sup>.
+          </dd><dt class='enumerate-enumitem'>
+      (d) </dt><dd class='enumerate-enumitem'>The  confidence  interval  for  density(<span class='mathjax-inline'>\(A\)</span>)  overlaps  with  density(B)  and  vice  versa.
+          Therefore, we cannot rule out the possibility that the true densities are equal.</dd></dl>
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>The formula for the size shift does not directly fit into any of the equations of Section <a href='geostatsch8.html#examples'>8.2<!-- tex4ht:ref: sec:errorpropexamples  --></a>.
+     Therefore we have to apply the chain rule: <div class='mathjax-block'>\[ \begin {split} x &amp; = \rho _z-1 = 3.85 \mbox {~and~} y = \rho _q-1 = 1.65 \\ w &amp; = \frac {x}{y} = \frac {3.85}{1.65} = 2.333\\ SS &amp; = a \ln \left (w\right ) = \frac {1}{0.69}\ln (2.33) = 1.228 \end {split} \]</div> Following the same steps for the error propagation: <div class='mathjax-block'>\[ \begin {split} s[x] &amp; = s[\rho _z] = 0.10 \mbox {~and~} s[y] = s[\rho _q] = 0.05 \mbox {~(using Equation~\ref {eq:subtraction})}\\ s[w] &amp; = w\sqrt {\left (\frac {s[x]}{x}\right )^2+\left (\frac {s[y]}{y}\right )^2} = \frac {3.85}{1.65} \sqrt {\left (\frac {0.10}{3.85}\right )^2+\left (\frac {0.05}{1.65}\right )^2} = 0.093 \mbox {~(using Equation~\ref {eq:division})}\\ s[SS] &amp; = a\frac {s[w]}{w} = \frac {1}{0.69}\frac {0.093}{2.333} = 0.058 \mbox {~(using Equation~\ref {eq:logarithms})} \end {split} \]</div>
+     Hence the size shift is <span class='mathjax-inline'>\(SS=1.228\pm {0.058}\)</span>, which can be used to select a set of sieves that separate zircon from
+     quartz.
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>
+          <dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+      (a) </dt><dd class='enumerate-enumitem'>Calculating the means:
+          <!-- l. 858 --><p class='noindent'>
+                                                                                       
+                                                                                       
+</p>
+          <pre class='fancyvrb' id='fancyvrb238'><a id='x21-128011r1'></a><span class='cmr-6'>1</span><span class='cmtt-10x-x-109'>K40 &lt;- c(2093,2105,2055,2099,2030)</span> 
+<a id='x21-128013r2'></a><span class='cmr-6'>2</span><span class='cmtt-10x-x-109'>Ar40 &lt;- c(6.015,6.010,6.030,6.005,6.020,6.018)</span> 
+<a id='x21-128015r3'></a><span class='cmr-6'>3</span><span class='cmtt-10x-x-109'>meanK40 &lt;- mean(K40)</span> 
+<a id='x21-128017r4'></a><span class='cmr-6'>4</span><span class='cmtt-10x-x-109'>meanAr40 &lt;- mean(Ar40)</span></pre>
+          </dd><dt class='enumerate-enumitem'>
+      (b) </dt><dd class='enumerate-enumitem'>The standard errors of the means:
+          <!-- l. 867 --><p class='noindent'>
+</p>
+          <pre class='fancyvrb' id='fancyvrb239'><a id='x21-128020r5'></a><span class='cmr-6'>5</span><span class='cmtt-10x-x-109'>nK40 &lt;- length(K40)</span> 
+<a id='x21-128022r6'></a><span class='cmr-6'>6</span><span class='cmtt-10x-x-109'>nAr40 &lt;- length(Ar40)</span> 
+<a id='x21-128024r7'></a><span class='cmr-6'>7</span><span class='cmtt-10x-x-109'>seK40 &lt;- sd(K40)/sqrt(nK40)</span> 
+<a id='x21-128026r8'></a><span class='cmr-6'>8</span><span class='cmtt-10x-x-109'>seAr40 &lt;- sd(Ar40)/sqrt(nAr40)</span></pre>
+          </dd><dt class='enumerate-enumitem'>
+      (c) </dt><dd class='enumerate-enumitem'>The <span class='mathjax-inline'>\(^{40}\)</span>Ar/<span class='mathjax-inline'>\(^{40}\)</span>K-ratio and its standard error, propagated using Equation <a href='geostatsch8.html#x10-39008r13'>8.13<!-- tex4ht:ref: eq:division  --></a>:
+          <!-- l. 877 --><p class='noindent'>
+</p>
+          <pre class='fancyvrb' id='fancyvrb240'><a id='x21-128029r9'></a><span class='cmr-6'>9</span><span class='cmtt-10x-x-109'>Ar40K40 &lt;- meanAr40/meanK40</span> 
+<a id='x21-128031r10'></a><span class='cmr-6'>10</span><span class='cmtt-10x-x-109'>seAr40K40 &lt;- Ar40K40*sqrt((seAr40/meanAr40)^2+(seK40/meanK40)^2)</span></pre>
+          </dd><dt class='enumerate-enumitem'>
+      (d) </dt><dd class='enumerate-enumitem'>Calculating the K–Ar age:
+          <!-- l. 884 --><p class='noindent'>
+</p>
+          <pre class='fancyvrb' id='fancyvrb241'><a id='x21-128034r11'></a><span class='cmr-6'>11</span><span class='cmtt-10x-x-109'>L &lt;- 5.543e-4 # lambda</span> 
+<a id='x21-128036r12'></a><span class='cmr-6'>12</span><span class='cmtt-10x-x-109'>LLe &lt;- 9.3284 # lambda/lambda_e</span> 
+<a id='x21-128038r13'></a><span class='cmr-6'>13</span><span class='cmtt-10x-x-109'>age &lt;- log(1+LLe*Ar40K40)/L</span></pre>
+          <!-- l. 890 --><p class='noindent'>Propagating its uncertainty requires breaking down the calculation into two steps:
+          </p><div class='mathjax-block'>\[ \begin {split} z &amp; = 1 + \frac {\lambda }{\lambda _e}\left (\frac {^{40}Ar }{^{40}K}\right ) \mbox {~(which can be propagated using Equation~\ref {eq:addition})}\\ \mbox {and~}t &amp; = \frac {1}{\lambda }\ln (z) \mbox {~(which can be propagated using Equation~\ref {eq:logarithms})} \end {split} \]</div>
+          <!-- l. 901 --><p class='noindent'>In <span class='cmtt-10x-x-109'>R</span>:
+          </p><!-- l. 903 --><p class='noindent'>
+</p>
+          <pre class='fancyvrb' id='fancyvrb242'><a id='x21-128040r14'></a><span class='cmr-6'>14</span><span class='cmtt-10x-x-109'>z &lt;- 1+LLe*Ar40K40</span> 
+<a id='x21-128042r15'></a><span class='cmr-6'>15</span><span class='cmtt-10x-x-109'>sez &lt;- LLe*seAr40K40 # using equation 8.10</span> 
+<a id='x21-128044r16'></a><span class='cmr-6'>16</span><span class='cmtt-10x-x-109'>se_age &lt;- sez/(L*z)  # using equation 8.15</span></pre>
+          <!-- l. 909 --><p class='noindent'>Running this script in <span class='cmtt-10x-x-109'>R </span>yields
+          </p><!-- l. 911 --><p class='noindent'>
+</p>
+          <pre class='fancyvrb' id='fancyvrb243'><a id='x21-128046r1'></a><span class='cmtt-10x-x-109'>&gt; age</span> 
+<a id='x21-128048r2'></a><span class='cmtt-10x-x-109'>[1] 48.11483</span> 
+<a id='x21-128050r3'></a><span class='cmtt-10x-x-109'>&gt; se_age</span> 
+<a id='x21-128052r4'></a><span class='cmtt-10x-x-109'>[1] 0.3331236</span></pre>
+          </dd></dl>
+     </dd></dl>
+   
+   <h3 class='sectionHead' id='comparing-distributions3'><span class='titlemark'>19.9   </span> <a id='x21-12900019.9'></a>Comparing distributions</h3>
+<!-- l. 926 --><p class='noindent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>
+          <dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+      (a) </dt><dd class='enumerate-enumitem'>Carrying out a one-sided t-test: <div class='mathjax-block'>\[H_0: \mu = 750.0\]</div> <div class='mathjax-block'>\[H_a: \mu &gt; 750.0\]</div> Compute a one-sided t-statistic: <div class='mathjax-block'>\[\bar {x} = \frac {750.1 + 750.4 + 749.9 + 750.3 + 750.3}{5} = 750.2\]</div> <div class='mathjax-block'>\[s[x] = \sqrt {\frac {(-0.1)^2 + 0.2^2 + (-0.3)^2 + 0.1^2 + 0.1^2}{5-1}} = 0.2\]</div> <div class='mathjax-block'>\[t = \frac {750.2-750.0}{0.2/\sqrt {5}} = 2.236\]</div> <span class='mathjax-inline'>\(t\)</span> was drawn from a
+          t-distribution with 4 degrees of freedom, with <span class='mathjax-inline'>\(\alpha = 0.05\)</span>. Using Table <a href='geostatsch20.html#upper-quantiles-of-the-tdistribution-with-df-degrees-of-freedom-lower-quantiles-are-the-negative-equivalents-of-these-values-for-reasons-of-symmetry'>20.2<!-- tex4ht:ref: tab:t  --></a>, the rejection region:
+          <span class='mathjax-inline'>\(R = \{t&gt;2.13\}\)</span>. <span class='mathjax-inline'>\(2.236 \in R\)</span>, therefore, <span class='mathjax-inline'>\(H_0\)</span> is rejected and we conclude that the mean volume exceeds 750 ml.
+                                                                                       
+                                                                                       
+          </dd><dt class='enumerate-enumitem'>
+      (b) </dt><dd class='enumerate-enumitem'>Switching to a two-sided t-test: <div class='mathjax-block'>\[H_0: \mu = 750.0\]</div> <div class='mathjax-block'>\[H_a: \mu \neq 750.0\]</div> The t-statistic is the same as before (<span class='mathjax-inline'>\(t = 2.236\)</span>). However,
+          the two-sided rejection region is <span class='mathjax-inline'>\(R = \{t&lt;-2.78,t&gt;2.78\}\)</span>. <span class='mathjax-inline'>\(2.236 \notin R\)</span>, therefore, <span class='mathjax-inline'>\(H_0\)</span> is not rejected and the mean volume
+          may yet equal 750 ml.
+          </dd><dt class='enumerate-enumitem'>
+      (c) </dt><dd class='enumerate-enumitem'>Using Equation <a href='geostatsch9.html#x11-45001r6'>9.6<!-- tex4ht:ref: eq:tci  --></a> and the t-statistic: <div class='mathjax-block'>\[ \mu \in \bar {x} \pm t_{df,\alpha /2}\frac {s[x]}{\sqrt {n}} \]</div> <div class='mathjax-block'>\[ \mu \in \left \{ 750.2 \pm 2.78 \frac {0.2}{\sqrt {5}} \right \} = \left \{ 750.2 \pm 0.25 \right \} \]</div> This interval overlaps with <span class='mathjax-inline'>\(\mu =750.0\)</span>, reflecting the
+          conclusion drawn from the two-sided hypothesis test of Exercise <a href='geostatsch18.html#comparing-distributions2'>18.9<!-- tex4ht:ref: sec:ex-comparingdistributions  --></a>.<a href='geostatsch18.html#x20-1120011'>1<!-- tex4ht:ref: it:wine-t  --></a>.<a href='geostatsch18.html#x20-1120032'>1b<!-- tex4ht:ref: it:two-sided  --></a>.
+          </dd></dl>
+     <!-- l. 964 --><p class='noindent'>Repeating the same exercise using <span class='cmtt-10x-x-109'>R</span>:
+     </p><!-- l. 966 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb244'><a id='x21-129006r1'></a><span class='cmtt-10x-x-109'>&gt; wine &lt;- c(750.1,750.4,749.9,750.3,750.3)</span> 
+<a id='x21-129008r2'></a><span class='cmtt-10x-x-109'>&gt; t.test(wine,mu=750,alternative='greater')$p.value</span> 
+<a id='x21-129010r3'></a><span class='cmtt-10x-x-109'>[1] 0.04450467</span> 
+<a id='x21-129012r4'></a><span class='cmtt-10x-x-109'>&gt; t.test(wine,mu=750)$p.value</span> 
+<a id='x21-129014r5'></a><span class='cmtt-10x-x-109'>[1] 0.08900934</span> 
+<a id='x21-129016r6'></a><span class='cmtt-10x-x-109'>&gt; t.test(wine)$conf.int</span> 
+<a id='x21-129018r7'></a><span class='cmtt-10x-x-109'>[1] 749.9517 750.4483</span></pre>
+     <!-- l. 976 --><p class='noindent'>Bonus note: it is also possible to construct a <span class='cmti-10x-x-109'>one-sided </span>confidence interval: </p><div class='mathjax-block'>\[ \mu \in \biggl [\bar {x} + t_{df,\alpha }\frac {s[x]}{\sqrt {n}}, \infty \biggr ) \]</div> <div class='mathjax-block'>\[ \mu \in \biggl [750.2 - 2.13 \frac {0.2}{\sqrt {5}}, \infty \biggr ) = \biggl [750.01, \infty \biggr ) \]</div> which does not
+     overlap with 750.0 and is, therefore, compatible with the outcome of the one-sided hypothesis
+     test. In <span class='cmtt-10x-x-109'>R</span>: 
+     <pre class='fancyvrb' id='fancyvrb245'><a id='x21-129020r1'></a><span class='cmtt-10x-x-109'>&gt; t.test(wine,alternative='greater')$conf.int</span> 
+<a id='x21-129022r2'></a><span class='cmtt-10x-x-109'>[1] 750.0093      Inf</span></pre>
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>This exercise is most concisely solved using <span class='cmtt-10x-x-109'>R</span>’s <span class='cmtt-10x-x-109'>chisq.test </span>function. First we amalgamate the
+     data columns with the fewest counts. Then we apply a two-sample chi-square test to this new
+     table:
+     <!-- l. 998 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb246'><a id='x21-129025r1'></a><span class='cmr-6'>1</span><span class='cmtt-10x-x-109'>abundant &lt;- forams[,c('quinqueloba','pachyderma','incompta',</span> 
+<a id='x21-129027r2'></a><span class='cmr-6'>2</span><span class='cmtt-10x-x-109'>                      'glutinata','bulloides')]</span> 
+<a id='x21-129029r3'></a><span class='cmr-6'>3</span><span class='cmtt-10x-x-109'>other &lt;- rowSums(forams[,c('uvula','scitula')])</span> 
+<a id='x21-129031r4'></a><span class='cmr-6'>4</span><span class='cmtt-10x-x-109'>dat &lt;- cbind(abundant,other)</span> 
+<a id='x21-129033r5'></a><span class='cmr-6'>5</span><span class='cmtt-10x-x-109'>h &lt;- chisq.test(dat)</span></pre>
+     <!-- l. 1006 --><p class='noindent'>where <span class='cmtt-10x-x-109'>cbind </span>binds two columns together into a matrix (you could also do this with the <span class='cmtt-10x-x-109'>matrix</span>
+     function). Probing the outcome of these calculations:
+     </p><!-- l. 1010 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb247'><a id='x21-129035r1'></a><span class='cmtt-10x-x-109'>&gt; h$p.value</span> 
+<a id='x21-129037r2'></a><span class='cmtt-10x-x-109'>[1] 0.7977184</span></pre>
+     <!-- l. 1015 --><p class='noindent'>Hence there is insufficient evidence to prove that the two samples reflect different
+     ecosystems.
+     </p></dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>First, we take the mean of the data:
+     <div class='mathjax-block'>\[ \bar {x} = \frac {20 + 28 + 16 + 12 + 24}{5} = 20 \]</div> This gives us the expected count for each bin. Next, we carry out a hypothesis test:
+     <!-- l. 1026 --><p class='noindent'><span class='mathjax-inline'>\(H_0\)</span>: the bin counts follow a uniform distribution
+     </p><!-- l. 1028 --><p class='noindent'><span class='mathjax-inline'>\(H_a\)</span>: the bin counts do not follow a uniform distribution
+     </p><!-- l. 1030 --><p class='noindent'>The test statistic is calculated using Equation <a href='geostatsch9.html#x11-46001r7'>9.7<!-- tex4ht:ref: eq:chi2  --></a> of the notes: </p><div class='mathjax-block'>\[ \chi ^2 = \frac {(20-20)^2}{20} + \frac {(28-20)^2}{20} + \frac {(16-20)^2}{20} + \frac {(12-20)^2}{20} + \frac {(24-20)^2}{20} = 8 \]</div> Under <span class='mathjax-inline'>\(H_0\)</span>, <span class='mathjax-inline'>\(\chi ^2\)</span> follows a Chi-square
+     distribution with 4 degrees of freedom. Using <span class='mathjax-inline'>\(\alpha =0.05\)</span> and Table <a href='geostatsch20.html#quantiles-of-the-chisquare-distribution-with-df-degrees-of-freedom'>20.3<!-- tex4ht:ref: tab:chi2  --></a> the rejection region for <span class='mathjax-inline'>\(\chi ^2\)</span> is <div class='mathjax-block'>\[ R = \left \{\chi ^2&gt;9.49\right \} \]</div> <span class='mathjax-inline'>\(\chi ^2 \notin R\)</span>,
+     therefore <span class='mathjax-inline'>\(H_0\)</span> is not rejected and we cannot rule out the possibility that the data were drawn from a
+     uniform distribution. Using <span class='cmtt-10x-x-109'>R</span>:
+     <!-- l. 1045 --><p class='noindent'>
+                                                                                       
+                                                                                       
+</p>
+     <pre class='fancyvrb' id='fancyvrb248'><a id='x21-129040r1'></a><span class='cmtt-10x-x-109'>&gt; chisq.test(x=c(20,28,16,12,24))</span> 
+<a id='x21-129042r2'></a><span class='cmtt-10x-x-109'>...</span> 
+<a id='x21-129044r3'></a><span class='cmtt-10x-x-109'>X-squared = 8, df = 4, p-value = 0.09158</span></pre>
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>We are comparing the following hypotheses:
+     <!-- l. 1053 --><p class='noindent'><span class='mathjax-inline'>\(H_0\)</span>: the two distributions have the same median
+     </p><!-- l. 1055 --><p class='noindent'><span class='mathjax-inline'>\(H_a\)</span>: the two distributions have different medians
+     </p><!-- l. 1057 --><p class='noindent'>The test statistic is the Wilcoxon rank-sum. The dataset contains <span class='mathjax-inline'>\(n_1=7\)</span> natural and <span class='mathjax-inline'>\(n_2=8\)</span> synthetic
+     diamonds. The sum of the ranks for the natural diamonds is <span class='mathjax-inline'>\(w = 1 + 3 + 4 + 8 + 9 + 10 + 11 = 46\)</span>. This is a two-sided test, so we
+     must evaluate the null distribution at <span class='mathjax-inline'>\(\alpha =0.025\)</span>. Using Table <a href='geostatsch20.html#lower-percentiles-upper-bounds-of-the-rejection-region-for-ie-the-largest-values-w-for-which-pw-w-of-wilcoxon-ranksum-distributions-for-different-sample-sizes-n-column-labels-and-n-row-labels-where-n-n'>20.4<!-- tex4ht:ref: tab:w0.025  --></a>, the rejection region is <span class='mathjax-inline'>\(R=\{w\leq {38}\}\)</span>. <span class='mathjax-inline'>\(46\notin {R}\)</span>, so we cannot
+     reject the null hypothesis. There is no discernable quality difference between the two diamond
+     varieties. Using <span class='cmtt-10x-x-109'>R</span>:
+     </p><!-- l. 1066 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb249'><a id='x21-129047r1'></a><span class='cmtt-10x-x-109'>&gt; diamonds &lt;- c('N','S','N','N','S','S','S','N',</span> 
+<a id='x21-129049r2'></a><span class='cmtt-10x-x-109'>                'N','N','N','S','S','S','S')</span> 
+<a id='x21-129051r3'></a><span class='cmtt-10x-x-109'>&gt; wilcox.test(x=which('N'==diamonds),</span> 
+<a id='x21-129053r4'></a><span class='cmtt-10x-x-109'>              y=which('S'==diamonds))</span> 
+<a id='x21-129055r5'></a><span class='cmtt-10x-x-109'>...</span> 
+<a id='x21-129057r6'></a><span class='cmtt-10x-x-109'>W = 18, p-value = 0.281</span></pre>
+     <!-- l. 1075 --><p class='noindent'>Note that the test statistic (<span class='cmtt-10x-x-109'>W = 18</span>) does <span class='cmti-10x-x-109'>not </span>equal the manually calculated value (<span class='mathjax-inline'>\(w = 46\)</span>). This
+     discrepancy is explained in the documentation:
+     </p><!-- l. 1079 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb250'><a id='x21-129059r1'></a><span class='cmtt-10x-x-109'>&gt; ?wilcox.test</span> 
+<a id='x21-129061r2'></a><span class='cmtt-10x-x-109'>...</span> 
+<a id='x21-129063r3'></a><span class='cmtt-10x-x-109'>The literature is not unanimous about the definitions of the</span> 
+<a id='x21-129065r4'></a><span class='cmtt-10x-x-109'>Wilcoxon rank sum and Mann-Whitney tests.  The two most common</span> 
+<a id='x21-129067r5'></a><span class='cmtt-10x-x-109'>definitions correspond to the sum of the ranks of the first sample</span> 
+<a id='x21-129069r6'></a><span class='cmtt-10x-x-109'>with the minimum value (m(m+1)/2 for a first sample of size m)</span> 
+<a id='x21-129071r7'></a><span class='cmtt-10x-x-109'>subtracted or not: R subtracts.  It seems Wilcoxon's original</span> 
+<a id='x21-129073r8'></a><span class='cmtt-10x-x-109'>paper used the unadjusted sum of the ranks but subsequent tables</span> 
+<a id='x21-129075r9'></a><span class='cmtt-10x-x-109'>subtracted the minimum.</span></pre>
+     <!-- l. 1091 --><p class='noindent'>For the diamond example, <span class='mathjax-inline'>\(m=7\)</span>, so that <span class='mathjax-inline'>\(18 + m(m+1)/2 = 46\)</span>, which equals the manually calculated rank-sum.
+     </p></dd><dt class='enumerate-enumitem'>
+   5. </dt><dd class='enumerate-enumitem'>Comparing the t-test and Wilcoxon test:
+     <!-- l. 1096 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb251'><a id='x21-129078r1'></a><span class='cmr-6'>1</span><span class='cmtt-10x-x-109'>A &lt;- seq(from=0,to=8,by=2)</span> 
+<a id='x21-129080r2'></a><span class='cmr-6'>2</span><span class='cmtt-10x-x-109'>B &lt;- seq(from=3,to=15,by=2)</span> 
+<a id='x21-129082r3'></a><span class='cmr-6'>3</span><span class='cmtt-10x-x-109'>ht &lt;- t.test(A,B)</span> 
+<a id='x21-129084r4'></a><span class='cmr-6'>4</span><span class='cmtt-10x-x-109'>hw &lt;- wilcox.test(A,B)</span></pre>
+     <!-- l. 1103 --><p class='noindent'>which produces the following outcomes:
+     </p><!-- l. 1105 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb252'><a id='x21-129086r1'></a><span class='cmtt-10x-x-109'>&gt; ht$p.value</span> 
+<a id='x21-129088r2'></a><span class='cmtt-10x-x-109'>[1] 0.04325446</span> 
+<a id='x21-129090r3'></a><span class='cmtt-10x-x-109'>&gt; hw$p.value</span> 
+<a id='x21-129092r4'></a><span class='cmtt-10x-x-109'>[1] 0.07323232</span></pre>
+     <!-- l. 1112 --><p class='noindent'>The null hypothesis is rejected by the t-test but not by the Wilcoxon test. This is representative
+     of a general tendency for non-parametric hypothesis tests to be less powerful than their
+     parametric counterparts.
+     </p></dd><dt class='enumerate-enumitem'>
+   6. </dt><dd class='enumerate-enumitem'><a id='x21-1290936'></a> There are 13 samples in the <span class='cmtt-10x-x-109'>DZ</span>, whose Kolmogorov-Smirnov statistics can be evaluated in a
+     double for loop.
+     <!-- l. 1121 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb253'><a id='x21-129095r1'></a><span class='cmr-6'>1</span><span class='cmtt-10x-x-109'>ns &lt;- length(DZ)            # number of samples</span> 
+<a id='x21-129097r2'></a><span class='cmr-6'>2</span><span class='cmtt-10x-x-109'>maxKS &lt;- 0                  # initialise the least similar K-S value</span> 
+<a id='x21-129099r3'></a><span class='cmr-6'>3</span><span class='cmtt-10x-x-109'>minKS &lt;- 1                  # initialise the most similar K-S value</span> 
+<a id='x21-129101r4'></a><span class='cmr-6'>4</span><span class='cmtt-10x-x-109'>for (i in 1:(ns-1)){        # loop through the rows</span> 
+<a id='x21-129103r5'></a><span class='cmr-6'>5</span><span class='cmtt-10x-x-109'>  for (j in (i+1):ns){      # loop through the columns</span> 
+<a id='x21-129105r6'></a><span class='cmr-6'>6</span><span class='cmtt-10x-x-109'>    KS &lt;- ks.test(DZ[[i]],DZ[[j]])$statistic</span> 
+<a id='x21-129107r7'></a><span class='cmr-6'>7</span><span class='cmtt-10x-x-109'>    if (KS &lt; minKS){</span> 
+<a id='x21-129109r8'></a><span class='cmr-6'>8</span><span class='cmtt-10x-x-109'>      minKS &lt;- KS           # update the most similar K-S values</span> 
+<a id='x21-129111r9'></a><span class='cmr-6'>9</span><span class='cmtt-10x-x-109'>      mostsimilar &lt;- c(i,j)</span> 
+<a id='x21-129113r10'></a><span class='cmr-6'>10</span><span class='cmtt-10x-x-109'>    }</span> 
+<a id='x21-129115r11'></a><span class='cmr-6'>11</span><span class='cmtt-10x-x-109'>    if (KS &gt; maxKS){</span> 
+<a id='x21-129117r12'></a><span class='cmr-6'>12</span><span class='cmtt-10x-x-109'>      maxKS &lt;- KS           # update the least similar K-S values</span> 
+<a id='x21-129119r13'></a><span class='cmr-6'>13</span><span class='cmtt-10x-x-109'>      leastsimilar &lt;- c(i,j)</span> 
+<a id='x21-129121r14'></a><span class='cmr-6'>14</span><span class='cmtt-10x-x-109'>    }</span> 
+<a id='x21-129123r15'></a><span class='cmr-6'>15</span><span class='cmtt-10x-x-109'>  }</span> 
+<a id='x21-129125r16'></a><span class='cmr-6'>16</span><span class='cmtt-10x-x-109'>}</span></pre>
+                                                                                       
+                                                                                       
+     <!-- l. 1140 --><p class='noindent'>Plotting the most similar and least similar pairs as Q-Q plots:
+     </p><!-- l. 1142 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb254'><a id='x21-129127r17'></a><span class='cmr-6'>17</span><span class='cmtt-10x-x-109'>op &lt;- par(mfrow=c(1,2))         # set up a two panel plot</span> 
+<a id='x21-129129r18'></a><span class='cmr-6'>18</span><span class='cmtt-10x-x-109'>snames &lt;- names(DZ)             # get the list of sample names</span> 
+<a id='x21-129131r19'></a><span class='cmr-6'>19</span><span class='cmtt-10x-x-109'>ms1 &lt;- snames[mostsimilar[1]]   # first sample name in similar pair</span> 
+<a id='x21-129133r20'></a><span class='cmr-6'>20</span><span class='cmtt-10x-x-109'>ms2 &lt;- snames[mostsimilar[2]]   # second sample name in similar pair</span> 
+<a id='x21-129135r21'></a><span class='cmr-6'>21</span><span class='cmtt-10x-x-109'>ls1 &lt;- snames[leastsimilar[1]]  # first sample name in dissimilar pair</span> 
+<a id='x21-129137r22'></a><span class='cmr-6'>22</span><span class='cmtt-10x-x-109'>ls2 &lt;- snames[leastsimilar[2]]  # second sample name in dissimilar pair</span> 
+<a id='x21-129139r23'></a><span class='cmr-6'>23</span><span class='cmtt-10x-x-109'>qqplot(DZ[[ms1]],DZ[[ms2]],xlab=ms1,ylab=ms2,main=minKS)</span> 
+<a id='x21-129141r24'></a><span class='cmr-6'>24</span><span class='cmtt-10x-x-109'>qqplot(DZ[[ls1]],DZ[[ls2]],xlab=ls1,ylab=ls2,main=maxKS)</span> 
+<a id='x21-129143r25'></a><span class='cmr-6'>25</span><span class='cmtt-10x-x-109'>par(op)</span></pre>
+     <!-- l. 1154 --><p class='noindent'>The most similar samples are T and Y, whose K-S distance is 0.07; the least similar samples are
+     L and 8, whose K-S distance is 0.63.
+</p>
+     </dd></dl>
+   
+   <h3 class='sectionHead' id='regression3'><span class='titlemark'>19.10   </span> <a id='x21-13000019.10'></a>Regression</h3>
+<!-- l. 1163 --><p class='noindent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>Inspecting the correlation matrix
+     <!-- l. 1166 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb255'><a id='x21-130003r1'></a><span class='cmtt-10x-x-109'>&gt; cor(trees)</span> 
+<a id='x21-130005r2'></a><span class='cmtt-10x-x-109'>           Girth    Height    Volume</span> 
+<a id='x21-130007r3'></a><span class='cmtt-10x-x-109'>Girth  1.0000000 0.5192801 0.9671194</span> 
+<a id='x21-130009r4'></a><span class='cmtt-10x-x-109'>Height 0.5192801 1.0000000 0.5982497</span> 
+<a id='x21-130011r5'></a><span class='cmtt-10x-x-109'>Volume 0.9671194 0.5982497 1.0000000</span></pre>
+     <!-- l. 1174 --><p class='noindent'>shows that, among all three possible pairs of variables, <span class='cmtt-10x-x-109'>Girth </span>and <span class='cmtt-10x-x-109'>Volume </span>are most
+     strongly correlated. Fitting a straight line through the data, and showing on a scatter
+     plot:
+     </p><!-- l. 1179 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb256'><a id='x21-130013r1'></a><span class='cmr-6'>1</span><span class='cmtt-10x-x-109'>fit &lt;- lm(Girth~Volume,data=trees)</span> 
+<a id='x21-130015r2'></a><span class='cmr-6'>2</span><span class='cmtt-10x-x-109'>plot(Girth~Volume,data=trees)</span> 
+<a id='x21-130017r3'></a><span class='cmr-6'>3</span><span class='cmtt-10x-x-109'>abline(fit)</span></pre>
+     <!-- l. 1185 --><p class='noindent'>Note how the <span class='cmtt-10x-x-109'>plot </span>function also accepts formula notation. This is equivalent to:
+     </p><!-- l. 1188 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb257'><a id='x21-130019r2'></a><span class='cmr-6'>2</span><span class='cmtt-10x-x-109'>plot(x=trees$Volume,y=trees$Girth,xlab='Volume',ylab='Girth')</span></pre>
+     <!-- l. 1192 --><p class='noindent'>The slope and intercept are:
+     </p><!-- l. 1194 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb258'><a id='x21-130021r1'></a><span class='cmtt-10x-x-109'>&gt; fit$coef</span> 
+<a id='x21-130023r2'></a><span class='cmtt-10x-x-109'>(Intercept)      Volume</span> 
+<a id='x21-130025r3'></a><span class='cmtt-10x-x-109'>  7.6778570   0.1846321</span></pre>
+     <!-- l. 1200 --><p class='noindent'>Hence Girth = 7.6778570 + 0.1846321 <span class='mathjax-inline'>\(\times \)</span> Volume.
+     </p></dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>Predicting the world population for the year 2020:
+     <!-- l. 1204 --><p class='noindent'>
+                                                                                       
+                                                                                       
+</p>
+     <pre class='fancyvrb' id='fancyvrb259'><a id='x21-130028r1'></a><span class='cmr-6'>1</span><span class='cmtt-10x-x-109'>recent &lt;- worldpop[worldpop$year&gt;=1960,]</span> 
+<a id='x21-130030r2'></a><span class='cmr-6'>2</span><span class='cmtt-10x-x-109'>fit &lt;- lm(population~year,data=recent)</span> 
+<a id='x21-130032r3'></a><span class='cmr-6'>3</span><span class='cmtt-10x-x-109'>pred &lt;- predict(fit,newdata=data.frame(year=2020),interval='prediction')</span></pre>
+     <!-- l. 1210 --><p class='noindent'>which gives the following result:
+     </p><!-- l. 1212 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb260'><a id='x21-130034r1'></a><span class='cmtt-10x-x-109'>&gt; pred</span> 
+<a id='x21-130036r2'></a><span class='cmtt-10x-x-109'>       fit      lwr      upr</span> 
+<a id='x21-130038r3'></a><span class='cmtt-10x-x-109'>1 7703.923 7579.205 7828.642</span></pre>
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>Using the left hand side of Equation <a href='geostatsch10.html#x12-55012r21'>10.21<!-- tex4ht:ref: eq:spuriousxzyzindepxyz  --></a>: <div class='mathjax-block'>\[ \noindent \rho _{X,Y} \approx \frac { \left [\frac {\sigma _z}{\mu _z}\right ]^2 }{ \sqrt {\left [\frac {\sigma _y}{\mu _y}\right ]^2 + \left [\frac {\sigma _z}{\mu _z}\right ]^2} \sqrt {\left [\frac {\sigma _x}{\mu _x}\right ]^2 + \left [\frac {\sigma _z}{\mu _z}\right ]^2} } = \frac { 0.1^2 }{ \sqrt {0.01^2 + 0.1^2}\sqrt {0.05^2 + 0.1^2} } = 0.89 \]</div>
+     <!-- l. 1239 --><p class='noindent'>Comparing with a numerical simulation:
+     </p><!-- l. 1241 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb261'><a id='x21-130041r1'></a><span class='cmr-6'>1</span><span class='cmtt-10x-x-109'>n &lt;- 100</span> 
+<a id='x21-130043r2'></a><span class='cmr-6'>2</span><span class='cmtt-10x-x-109'>x &lt;- rnorm(n,mean=100,sd=5)</span> 
+<a id='x21-130045r3'></a><span class='cmr-6'>3</span><span class='cmtt-10x-x-109'>y &lt;- rnorm(n,mean=100,sd=1)</span> 
+<a id='x21-130047r4'></a><span class='cmr-6'>4</span><span class='cmtt-10x-x-109'>z &lt;- rnorm(n,mean=100,sd=10)</span> 
+<a id='x21-130049r5'></a><span class='cmr-6'>5</span><span class='cmtt-10x-x-109'>X &lt;- x/z</span> 
+<a id='x21-130051r6'></a><span class='cmr-6'>6</span><span class='cmtt-10x-x-109'>Y &lt;- y/z</span></pre>
+     <!-- l. 1250 --><p class='noindent'>Then query the spurious correlation coefficient:
+     </p><!-- l. 1252 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb262'><a id='x21-130053r1'></a><span class='cmtt-10x-x-109'>&gt; cor(X,Y)</span> 
+<a id='x21-130055r2'></a><span class='cmtt-10x-x-109'>[1] 0.891362</span></pre>
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>Preparing the data:
+     <!-- l. 1259 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb263'><a id='x21-130058r1'></a><span class='cmr-6'>1</span><span class='cmtt-10x-x-109'>xy &lt;- data.frame(x=c(10,20,28),sx=rep(1,3),</span> 
+<a id='x21-130060r2'></a><span class='cmr-6'>2</span><span class='cmtt-10x-x-109'>                 y=c(20,30,42),sy=rep(1,3),</span> 
+<a id='x21-130062r3'></a><span class='cmr-6'>3</span><span class='cmtt-10x-x-109'>                 rXY=c(0.9,0.9,-0.9))</span></pre>
+     <!-- l. 1265 --><p class='noindent'>where the last column contains the error correlation coefficients, which is what <span class='cmtt-10x-x-109'>york </span>expects.
+     Because <span class='mathjax-inline'>\(s[x_i]=s[y_i]=1\)</span>, these are equal to the covariances given in the exercise.
+     </p><!-- l. 1270 --><p class='noindent'>Fitting the two models:
+     </p><!-- l. 1272 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb264'><a id='x21-130064r4'></a><span class='cmr-6'>4</span><span class='cmtt-10x-x-109'>lmfit &lt;- lm(y ~ x, data=xy)</span> 
+<a id='x21-130066r5'></a><span class='cmr-6'>5</span><span class='cmtt-10x-x-109'>yorkfit &lt;- york(xy)</span></pre>
+     <!-- l. 1277 --><p class='noindent'>Querying the results:
+     </p><!-- l. 1279 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb265'><a id='x21-130068r1'></a><span class='cmtt-10x-x-109'>&gt; lmfit$coef</span> 
+<a id='x21-130070r2'></a><span class='cmtt-10x-x-109'>(Intercept)           x</span> 
+<a id='x21-130072r3'></a><span class='cmtt-10x-x-109'>   7.213115    1.213115</span> 
+<a id='x21-130074r4'></a><span class='cmtt-10x-x-109'>&gt; yorkfit$coef</span> 
+<a id='x21-130076r5'></a><span class='cmtt-10x-x-109'>intercept     slope</span> 
+<a id='x21-130078r6'></a><span class='cmtt-10x-x-109'> 9.300252  1.052391</span></pre>
+     </dd></dl>
+   
+                                                                                       
+                                                                                       
+   <h3 class='sectionHead' id='fractals-and-chaos3'><span class='titlemark'>19.11   </span> <a id='x21-13100019.11'></a>Fractals and chaos</h3>
+<!-- l. 1294 --><p class='noindent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>The solution to this exercise is very similar to Section <a href='geostatsch17.html#fractals-and-chaos1'>17.11<!-- tex4ht:ref: sec:R-fractals  --></a>.<a href='geostatsch17.html#x19-970011'>1<!-- tex4ht:ref: it:finland  --></a>. Using the <span class='cmtt-10x-x-109'>sizefrequency()</span>
+     function in the <span class='cmtt-10x-x-109'>geostats </span>package:
+     <!-- l. 1299 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb266'><a id='x21-131003r1'></a><span class='cmtt-10x-x-109'>&gt; sf &lt;- sizefrequency(rivers)</span> 
+<a id='x21-131005r2'></a><span class='cmtt-10x-x-109'>&gt; plot(sf,log='xy')</span></pre>
+     <!-- l. 1304 --><p class='noindent'>Fitting a line through the data
+     </p><!-- l. 1306 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb267'><a id='x21-131007r1'></a><span class='cmtt-10x-x-109'>&gt; fit &lt;- lm(log(frequency)~log(size),data=sf)</span> 
+<a id='x21-131009r2'></a><span class='cmtt-10x-x-109'>&gt; lines(sf$size,exp(predict(fit)))</span></pre>
+     <!-- l. 1311 --><p class='noindent'>The straight line fit is not great, indicating that short rivers have been under-counted in this
+     dataset.
+     </p></dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>Let us first have a look at the <span class='cmtt-10x-x-109'>fractures </span>dataset:
+     <!-- l. 1316 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb268'><a id='x21-131012r1'></a><span class='cmtt-10x-x-109'>&gt; image(fractures)</span></pre>
+     <!-- l. 1320 --><p class='noindent'>Counting the number of <span class='mathjax-inline'>\(4\times {4}\)</span> and <span class='mathjax-inline'>\(8\times {8}\)</span> boxes:
+     </p><!-- l. 1322 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb269'><a id='x21-131014r1'></a><span class='cmtt-10x-x-109'>&gt; boxcount(fractures,size=4)</span> 
+<a id='x21-131016r2'></a><span class='cmtt-10x-x-109'>[1] 5706</span> 
+<a id='x21-131018r3'></a><span class='cmtt-10x-x-109'>&gt; boxcount(fractures,size=8)</span> 
+<a id='x21-131020r4'></a><span class='cmtt-10x-x-109'>[1] 2639</span></pre>
+     <!-- l. 1329 --><p class='noindent'>Using <span class='cmtt-10x-x-109'>geostats</span>’ <span class='cmtt-10x-x-109'>fractaldim() </span>function:
+     </p><!-- l. 1331 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb270'><a id='x21-131022r1'></a><span class='cmtt-10x-x-109'>&gt; fit &lt;- fractaldim(fractures)</span> 
+<a id='x21-131024r2'></a><span class='cmtt-10x-x-109'>&gt; fit$coef[2]</span> 
+<a id='x21-131026r3'></a><span class='cmtt-10x-x-109'>log(size)</span> 
+<a id='x21-131028r4'></a><span class='cmtt-10x-x-109'>-1.536769</span></pre>
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>Extract the last 50 years worth of data from the <span class='cmtt-10x-x-109'>declustered </span>database:
+     <!-- l. 1341 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb271'><a id='x21-131031r1'></a><span class='cmr-6'>1</span><span class='cmtt-10x-x-109'>ny &lt;- 50                           # number of years</span> 
+<a id='x21-131033r2'></a><span class='cmr-6'>2</span><span class='cmtt-10x-x-109'>lastyear &lt;- max(declustered$year)  # 2016</span> 
+<a id='x21-131035r3'></a><span class='cmr-6'>3</span><span class='cmtt-10x-x-109'>firstyear &lt;- lastyear-ny           # 1966</span> 
+<a id='x21-131037r4'></a><span class='cmr-6'>4</span><span class='cmtt-10x-x-109'>recent &lt;- (declustered$year&gt;firstyear) &amp; (declustered$year&lt;=lastyear)</span> 
+<a id='x21-131039r5'></a><span class='cmr-6'>5</span><span class='cmtt-10x-x-109'>dat &lt;- declustered$mag[recent]     # magnitudes of recent earthquakes</span></pre>
+     <!-- l. 1349 --><p class='noindent'>We use the Gutenberg-Richter law to estimate the number of magnitude <span class='mathjax-inline'>\(\geq {6}\)</span> earthquakes:
+     </p><!-- l. 1352 --><p class='noindent'>
+                                                                                       
+                                                                                       
+</p>
+     <pre class='fancyvrb' id='fancyvrb272'><a id='x21-131041r6'></a><span class='cmr-6'>6</span><span class='cmtt-10x-x-109'>nq &lt;- length(dat)           # the number of earthquakes</span> 
+<a id='x21-131043r7'></a><span class='cmr-6'>7</span><span class='cmtt-10x-x-109'>fit &lt;- gutenberg(dat)       # size - (log)frequency distribution</span> 
+<a id='x21-131045r8'></a><span class='cmr-6'>8</span><span class='cmtt-10x-x-109'>lf6 &lt;- predict(fit,newdata=data.frame(mag=6))</span></pre>
+     <!-- l. 1358 --><p class='noindent'>Giving a value for <span class='mathjax-inline'>\(\log _{10}[N/N_\circ ]\)</span> of
+     </p><!-- l. 1360 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb273'><a id='x21-131047r1'></a><span class='cmtt-10x-x-109'>&gt; lf6</span> 
+<a id='x21-131049r2'></a><span class='cmtt-10x-x-109'>        1</span> 
+<a id='x21-131051r3'></a><span class='cmtt-10x-x-109'>-2.705345</span></pre>
+     <!-- l. 1366 --><p class='noindent'>Hence the expected number of magnitude <span class='mathjax-inline'>\(\geq {6}\)</span> earthquakes per year is:
+     </p><!-- l. 1369 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb274'><a id='x21-131053r9'></a><span class='cmr-6'>9</span><span class='cmtt-10x-x-109'>f6 &lt;- (10^lf6)*nq/ny</span></pre>
+     <!-- l. 1373 --><p class='noindent'>which is 0.92. The actual number of earthquakes will vary around this number, following a
+     Poisson distribution (Chapter <a href='geostatsch6.html#the-poisson-distribution'>6<!-- tex4ht:ref: ch:poisson  --></a>) with <span class='mathjax-inline'>\(\lambda =0.92\)</span>. The probability of observing at least one such event next
+     year is given by
+     </p><!-- l. 1378 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb275'><a id='x21-131055r1'></a><span class='cmtt-10x-x-109'>&gt; ppois(q=0,lambda=f6,lower.tail=FALSE)</span> 
+<a id='x21-131057r2'></a><span class='cmtt-10x-x-109'>[1] 0.6014946</span></pre>
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>Plotting 9 experiments in a <span class='mathjax-inline'>\({3}\times {3}\)</span> grid:
+     <!-- l. 1385 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb276'><a id='x21-131060r1'></a><span class='cmr-6'>1</span><span class='cmtt-10x-x-109'>op &lt;- par(mfrow=c(3,3),mar=rep(0,4)) # initialise the plot</span> 
+<a id='x21-131062r2'></a><span class='cmr-6'>2</span><span class='cmtt-10x-x-109'>pendulum()                           # default settings</span> 
+<a id='x21-131064r3'></a><span class='cmr-6'>3</span><span class='cmtt-10x-x-109'>pendulum(startpos=c(-1.9,2))         # tiny change in starting position</span> 
+<a id='x21-131066r4'></a><span class='cmr-6'>4</span><span class='cmtt-10x-x-109'>pendulum(startpos=c(2,2))            # start in the upper right corner</span> 
+<a id='x21-131068r5'></a><span class='cmr-6'>5</span><span class='cmtt-10x-x-109'>pendulum(startvel=c(0.5,0))          # start with a horizontal push</span> 
+<a id='x21-131070r6'></a><span class='cmr-6'>6</span><span class='cmtt-10x-x-109'>pendulum(startvel=c(1,0))            # a stronger push</span> 
+<a id='x21-131072r7'></a><span class='cmr-6'>7</span><span class='cmtt-10x-x-109'>pendulum(startvel=c(0,-1))           # push down</span> 
+<a id='x21-131074r8'></a><span class='cmr-6'>8</span><span class='cmtt-10x-x-109'>pendulum(src=matrix(c(1,-1,0,0),ncol=2))             # two magnets</span> 
+<a id='x21-131076r9'></a><span class='cmr-6'>9</span><span class='cmtt-10x-x-109'>pendulum(src=matrix(c(1,-1,0,0,0,-1),ncol=2))        # three magnets</span> 
+<a id='x21-131078r10'></a><span class='cmr-6'>10</span><span class='cmtt-10x-x-109'>pendulum(src=matrix(c(1,1,-1,-1,1,-1,1,-1),ncol=2))  # four magnets</span> 
+<a id='x21-131080r11'></a><span class='cmr-6'>11</span><span class='cmtt-10x-x-109'>par(op)                              # restore the parameters</span></pre>
+     </dd></dl>
+   
+   <h3 class='sectionHead' id='unsupervised-learning3'><span class='titlemark'>19.12   </span> <a id='x21-13200019.12'></a>Unsupervised learning</h3>
+<!-- l. 1405 --><p class='noindent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>Removing the <span class='cmtt-10x-x-109'>Species </span>column from the <span class='cmtt-10x-x-109'>iris </span>dataset and feeding the unclassified data
+     into <span class='cmtt-10x-x-109'>R</span>’s <span class='cmtt-10x-x-109'>prcomp </span>function:
+     <!-- l. 1409 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb277'><a id='x21-132003r1'></a><span class='cmr-6'>1</span><span class='cmtt-10x-x-109'>pc &lt;- prcomp(iris[,-5])</span> 
+<a id='x21-132005r2'></a><span class='cmr-6'>2</span><span class='cmtt-10x-x-109'>biplot(pc)</span></pre>
+     <!-- l. 1414 --><p class='noindent'>Which produces the following biplot:
+                                                                                       
+                                                                                       
+     </p><!-- l. 1416 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/PCAiris.svg' style='width:32.9%' />                         </div> <div class='minipage' id='pca-biplot-for-the-iris-data-this-diagram-indicates-there-are-two-groups-of-flowers-that-with-distinct-petal-width-and-length-measurements-pc-within-these-two-groups-additional-variability-is-caused-by-the-sepal-width-and-length-pc-the-vector-loadings-of-the-petal-width-and-length-point-in-the-same-direction-which-means-that-these-two-variables-are-correlated-with-each-other-the-vector-loading-of-the-sepal-width-is-perpendicular-to-that-of-the-petal-measurements-which-means-that-the-sepal-and-petal-dimensions-vary-independently-'><a id='x21-132006r1'></a>
+<figcaption class='caption'><span class='id'>Figure 19.1: </span><span class='content'>PCA biplot for the <span class='cmtt-10x-x-109'>iris </span>data. This diagram
+indicates there are two groups of flowers that with distinct
+petal width and length measurements (PC1). Within these
+two groups, additional variability is caused by the sepal
+width and length (PC2). The vector loadings of the petal
+width and length point in the same direction, which means
+that these two variables are correlated with each other. The
+vector loading of the sepal width is perpendicular to that
+of the petal measurements, which means that the sepal and
+petal dimensions vary independently.
+</span></figcaption><!-- tex4ht:label?: x21-132006r1  -->                                                                            </div>
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>Classical MDS analysis of the <span class='cmtt-10x-x-109'>iris </span>data:
+     <!-- l. 1435 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb278'><a id='x21-132009r1'></a><span class='cmr-6'>1</span><span class='cmtt-10x-x-109'>d &lt;- dist(iris[,-5])</span> 
+<a id='x21-132011r2'></a><span class='cmr-6'>2</span><span class='cmtt-10x-x-109'>mds &lt;- cmdscale(d)</span> 
+<a id='x21-132013r3'></a><span class='cmr-6'>3</span><span class='cmtt-10x-x-109'>plot(mds,type='n')</span> 
+<a id='x21-132015r4'></a><span class='cmr-6'>4</span><span class='cmtt-10x-x-109'>text(mds)</span></pre>
+     <!-- l. 1442 --><p class='noindent'>which produces essentially the same output as Figure <a href='#pca-biplot-for-the-iris-data-this-diagram-indicates-there-are-two-groups-of-flowers-that-with-distinct-petal-width-and-length-measurements-pc-within-these-two-groups-additional-variability-is-caused-by-the-sepal-width-and-length-pc-the-vector-loadings-of-the-petal-width-and-length-point-in-the-same-direction-which-means-that-these-two-variables-are-correlated-with-each-other-the-vector-loading-of-the-sepal-width-is-perpendicular-to-that-of-the-petal-measurements-which-means-that-the-sepal-and-petal-dimensions-vary-independently-'>19.1<!-- tex4ht:ref: fig:PCAiris  --></a> but without the arrows.
+     </p></dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>Repeating the code from Section <a href='geostatsch17.html#unsupervised-learning1'>17.12<!-- tex4ht:ref: sec:R-unsupervised  --></a>.<a href='geostatsch17.html#x19-980495'>5<!-- tex4ht:ref: it:R-kmeans  --></a> for different numbers of clusters:
+     <!-- l. 1449 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb279'><a id='x21-132018r1'></a><span class='cmr-6'>1</span><span class='cmtt-10x-x-109'>K &lt;- 10            # maximum number of clusters to evaluate</span> 
+<a id='x21-132020r2'></a><span class='cmr-6'>2</span><span class='cmtt-10x-x-109'>ss &lt;- rep(0,K)     # initialise the vector with the sums of squares</span> 
+<a id='x21-132022r3'></a><span class='cmr-6'>3</span><span class='cmtt-10x-x-109'>for (k in 1:K){    # loop through all the k values</span> 
+<a id='x21-132024r4'></a><span class='cmr-6'>4</span><span class='cmtt-10x-x-109'>  fit &lt;- kmeans(iris[,-5],centers=k) # fit the k means</span> 
+<a id='x21-132026r5'></a><span class='cmr-6'>5</span><span class='cmtt-10x-x-109'>  ss[k] &lt;- fit$tot.withinss          # extract the sum of squares</span> 
+<a id='x21-132028r6'></a><span class='cmr-6'>6</span><span class='cmtt-10x-x-109'>}</span> 
+<a id='x21-132030r7'></a><span class='cmr-6'>7</span><span class='cmtt-10x-x-109'>plot(x=1:K,y=ss,type='b')            # plot as both lines and points</span></pre>
+     <!-- l. 1459 --><p class='noindent'></p><div class='minipage'><img alt='PIC' class='graphics' src='../figures/elbow.svg' style='width:32.9%' />                                    </div> <div class='minipage' id='evaluating-the-withincluster-sumofsquares-ss-of-the-kmeans-algorithm-for-different-numbers-of-clusters-the-ssmisfit-drops-off-very-quickly-before-making-an-elbow-at-k-clusters-hence-we-cannot-justify-more-than-clusters-'><a id='x21-132031r2'></a>
+<figcaption class='caption'><span class='id'>Figure 19.2: </span><span class='content'>Evaluating the within-cluster sum-of-squares
+(<span class='mathjax-inline'>\(ss\)</span>)  of  the  k-means  algorithm  for  different  numbers  of
+clusters. The <span class='mathjax-inline'>\(ss\)</span>-misfit drops off very quickly before making
+an ‘elbow’ at <span class='mathjax-inline'>\(k=3\)</span> clusters. Hence we cannot justify more than
+3 clusters.
+</span></figcaption><!-- tex4ht:label?: x21-132031r2  -->                                                                            </div>
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>Using the <span class='cmtt-10x-x-109'>ksdist </span>function as instructed:
+     <!-- l. 1472 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb280'><a id='x21-132034r1'></a><span class='cmr-6'>1</span><span class='cmtt-10x-x-109'>d &lt;- ksdist(DZ)</span> 
+<a id='x21-132036r2'></a><span class='cmr-6'>2</span><span class='cmtt-10x-x-109'>tree &lt;- hclust(d)</span> 
+<a id='x21-132038r3'></a><span class='cmr-6'>3</span><span class='cmtt-10x-x-109'>plot(tree)</span></pre>
+     <!-- l. 1478 --><p class='noindent'>This produces the following tree:
+     </p><!-- l. 1480 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/DZtree.svg' style='width:32.9%' />                         </div> <div class='minipage' id='hierarchical-clustering-tree-for-the-detrital-zircon-data-the-tree-conveys-the-same-information-as-the-mds-configuration-of-figureref-figdzmds-there-are-two-main-clusters-t-and-y-are-the-two-most-similar-samples-whilst-l-and-are-the-two-most-dissimilar-samples'><a id='x21-132039r3'></a>
+<figcaption class='caption'><span class='id'>Figure 19.3:  </span><span class='content'>Hierarchical  clustering  tree  for  the  detrital
+zircon  data.  The  tree  conveys  the  same  information  as
+the MDS configuration of Figure <a href='geostatsch12.html#mds-configuration-of-the-detrital-zircon-upb-data-samples-that-have-similar-age-distributions-such-as-y-and-t-are-characterised-by-low-ks-statistics-eg-dyt-and-plot-close-together-samples-that-have-greatly-differing-age-distributions-such-as-l-and-are-characterised-by-high-ks-statistics-eg-dl-and-plot-far-apart-on-the-mds-map-'>12.8<!-- tex4ht:ref: fig:DZmds  --></a>: there are two main
+clusters; T and Y are the two most similar samples; whilst
+L and 8 are the two most dissimilar samples.
+</span></figcaption><!-- tex4ht:label?: x21-132039r3  -->                                                                            </div>
+     </dd></dl>
+                                                                                       
+                                                                                       
+   
+   <h3 class='sectionHead' id='supervised-learning3'><span class='titlemark'>19.13   </span> <a id='x21-13300019.13'></a>Supervised learning</h3>
+<!-- l. 1498 --><p class='noindent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'><a id='x21-1330011'></a> Build an LDA model for the <span class='cmtt-10x-x-109'>training </span>data:
+     <!-- l. 1502 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb281'><a id='x21-133003r1'></a><span class='cmr-6'>1</span><span class='cmtt-10x-x-109'>library(MASS)</span> 
+<a id='x21-133005r2'></a><span class='cmr-6'>2</span><span class='cmtt-10x-x-109'>ld &lt;- lda(affinity ~ ., data=training)</span></pre>
+     <!-- l. 1507 --><p class='noindent'>Predict the tectonic affinity of the <span class='cmtt-10x-x-109'>training </span>data:
+     </p><!-- l. 1509 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb282'><a id='x21-133007r3'></a><span class='cmr-6'>3</span><span class='cmtt-10x-x-109'>pr &lt;- predict(ld)</span></pre>
+     <!-- l. 1513 --><p class='noindent'>which is equivalent to:
+     </p><!-- l. 1515 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb283'><a id='x21-133009r3'></a><span class='cmr-6'>3</span><span class='cmtt-10x-x-109'>pr &lt;- predict(ld,newdata=training[,-1])</span></pre>
+     <!-- l. 1519 --><p class='noindent'>Count the number of misclassified <span class='cmtt-10x-x-109'>training </span>data:
+     </p><!-- l. 1521 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb284'><a id='x21-133011r1'></a><span class='cmtt-10x-x-109'>&gt; sum(pr$class != training$affinity)</span> 
+<a id='x21-133013r2'></a><span class='cmtt-10x-x-109'>[1] 59</span></pre>
+     <!-- l. 1526 --><p class='noindent'>So 59 of the 646 training samples were misclassified (9%).
+     </p></dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'><a id='x21-1330142'></a> Classifying <span class='cmtt-10x-x-109'>geostats</span>’ <span class='cmtt-10x-x-109'>test </span>data with the <span class='cmtt-10x-x-109'>ld </span>model developed in answer <a href='#x21-1330011'>1<!-- tex4ht:ref: it:sol-LDA-training  --></a>:
+     <!-- l. 1532 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb285'><a id='x21-133016r4'></a><span class='cmr-6'>4</span><span class='cmtt-10x-x-109'>pr.test &lt;- predict(ld,newdata=test[,-1])</span></pre>
+     <!-- l. 1536 --><p class='noindent'>Count the number of misclassified <span class='cmtt-10x-x-109'>test </span>data:
+     </p><!-- l. 1538 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb286'><a id='x21-133018r1'></a><span class='cmtt-10x-x-109'>&gt; sum(pr.test$class != test$affinity)</span> 
+<a id='x21-133020r2'></a><span class='cmtt-10x-x-109'>[1] 29</span></pre>
+     <!-- l. 1543 --><p class='noindent'>So 29 out of 147 of the <span class='cmtt-10x-x-109'>test </span>data were misclassified (20%). Unsurprisingly, this is higher than
+     the misclassification rate of the <span class='cmtt-10x-x-109'>training </span>data. Inspecting the results in some more
+     detail:
+     </p><!-- l. 1547 --><p class='noindent'>
+                                                                                       
+                                                                                       
+</p>
+     <pre class='fancyvrb' id='fancyvrb287'><a id='x21-133022r1'></a><span class='cmtt-10x-x-109'>&gt; table(pr.test$class,test$affinity)</span> 
+<a id='x21-133024r2'></a><span class='cmtt-10x-x-109'>       IAB MORB OIB</span> 
+<a id='x21-133026r3'></a><span class='cmtt-10x-x-109'>  IAB   49    2   1</span> 
+<a id='x21-133028r4'></a><span class='cmtt-10x-x-109'>  MORB  11   16   6</span> 
+<a id='x21-133030r5'></a><span class='cmtt-10x-x-109'>  OIB    4    5  53</span></pre>
+     <!-- l. 1555 --><p class='noindent'>This shows that the misclassification rates differ between the three tectonic affinities: 15
+     out of 64 IABs (23%), 7 out of 23 MORBs (30%), and 7 out of 60 OIBs (12%) were
+     misclassified.
+     </p></dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>Repeating the code of exercise <a href='#x21-1330011'>1<!-- tex4ht:ref: it:sol-LDA-training  --></a> but replacing <span class='cmtt-10x-x-109'>MASS </span>with <span class='cmtt-10x-x-109'>rpart </span>and <span class='cmtt-10x-x-109'>lda </span>with <span class='cmtt-10x-x-109'>rpart</span>:
+     <!-- l. 1563 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb288'><a id='x21-133033r1'></a><span class='cmr-6'>1</span><span class='cmtt-10x-x-109'>library(rpart)</span> 
+<a id='x21-133035r2'></a><span class='cmr-6'>2</span><span class='cmtt-10x-x-109'>tree &lt;- rpart(affinity ~ ., data=training)</span></pre>
+     <!-- l. 1568 --><p class='noindent'>Predict the tectonic affinity of the <span class='cmtt-10x-x-109'>training </span>data:
+     </p><!-- l. 1570 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb289'><a id='x21-133037r3'></a><span class='cmr-6'>3</span><span class='cmtt-10x-x-109'>pr &lt;- predict(tree,type='class')</span></pre>
+     <!-- l. 1574 --><p class='noindent'>Count the number of misclassified <span class='cmtt-10x-x-109'>training </span>samples:
+     </p><!-- l. 1576 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb290'><a id='x21-133039r1'></a><span class='cmtt-10x-x-109'>&gt; sum(pr != training$affinity)</span> 
+<a id='x21-133041r2'></a><span class='cmtt-10x-x-109'>[1] 42</span></pre>
+     <!-- l. 1581 --><p class='noindent'>So 42 of the 646 training samples were misclassified.
+     </p></dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>Repeating the code of exercise <a href='#x21-1330142'>2<!-- tex4ht:ref: it:sol-LDA-test  --></a> but replacing <span class='cmtt-10x-x-109'>MASS </span>with <span class='cmtt-10x-x-109'>rpart </span>and <span class='cmtt-10x-x-109'>lda </span>with <span class='cmtt-10x-x-109'>rpart</span>.
+     <!-- l. 1587 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb291'><a id='x21-133044r4'></a><span class='cmr-6'>4</span><span class='cmtt-10x-x-109'>pr.test &lt;- predict(tree,newdata=test[,-1],type='class')</span></pre>
+     <!-- l. 1591 --><p class='noindent'>Count the number of misclassified <span class='cmtt-10x-x-109'>test </span>data:
+     </p><!-- l. 1593 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb292'><a id='x21-133046r1'></a><span class='cmtt-10x-x-109'>&gt; sum(pr.test != test$affinity)</span> 
+<a id='x21-133048r2'></a><span class='cmtt-10x-x-109'>[1] 28</span></pre>
+     <!-- l. 1598 --><p class='noindent'>So 28 out of 147 of the <span class='cmtt-10x-x-109'>test </span>data were misclassified (19%). Again, this is higher than the
+     misclassification rate of the <span class='cmtt-10x-x-109'>training </span>data, but slightly lower than the misclassification rate of
+     the <span class='cmtt-10x-x-109'>test </span>data by LDA.
+</p>
+     </dd></dl>
+   
+                                                                                       
+                                                                                       
+   <h3 class='sectionHead' id='compositional-data3'><span class='titlemark'>19.14   </span> <a id='x21-13400019.14'></a>Compositional data</h3>
+<!-- l. 1609 --><p class='noindent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>
+          <dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+      (a) </dt><dd class='enumerate-enumitem'><a id='x21-1340021'></a> Calculate the arithmetic mean fuel consumption, in miles per gallon:
+          <!-- l. 1614 --><p class='noindent'>
+</p>
+          <pre class='fancyvrb' id='fancyvrb293'><a id='x21-134004r1'></a><span class='cmtt-10x-x-109'>&gt; avg.mpg &lt;- mean(mtcars[,'mpg'])</span> 
+<a id='x21-134006r2'></a><span class='cmtt-10x-x-109'>&gt; avg.mpg</span> 
+<a id='x21-134008r3'></a><span class='cmtt-10x-x-109'>[1] 20.09062</span></pre>
+          </dd><dt class='enumerate-enumitem'>
+      (b) </dt><dd class='enumerate-enumitem'><a id='x21-1340092'></a> Convert the data to litres/100km:
+          <!-- l. 1622 --><p class='noindent'>
+</p>
+          <pre class='fancyvrb' id='fancyvrb294'><a id='x21-134011r1'></a><span class='cmtt-10x-x-109'>&gt; l100k &lt;- 235.21/mtcars[,'mpg']</span></pre>
+          </dd><dt class='enumerate-enumitem'>
+      (c) </dt><dd class='enumerate-enumitem'><a id='x21-1340123'></a> Average the litres/100km:
+          <!-- l. 1628 --><p class='noindent'>
+</p>
+          <pre class='fancyvrb' id='fancyvrb295'><a id='x21-134014r1'></a><span class='cmtt-10x-x-109'>&gt; avg.l100k &lt;- mean(l100k)</span> 
+<a id='x21-134016r2'></a><span class='cmtt-10x-x-109'>&gt; avg.l100k</span> 
+<a id='x21-134018r3'></a><span class='cmtt-10x-x-109'>[1] 12.75479</span></pre>
+          </dd><dt class='enumerate-enumitem'>
+      (d) </dt><dd class='enumerate-enumitem'><a id='x21-1340194'></a> Convert the arithmetic mean number of miles per gallon (from step <a href='#x21-1340021'>1a<!-- tex4ht:ref: it:sol-mpg1  --></a>) to units of
+          litre/100km.
+          <!-- l. 1637 --><p class='noindent'>
+</p>
+          <pre class='fancyvrb' id='fancyvrb296'><a id='x21-134021r1'></a><span class='cmtt-10x-x-109'>&gt; avg.l100k.from.mpg &lt;- 235.21/avg.mpg</span> 
+<a id='x21-134023r2'></a><span class='cmtt-10x-x-109'>&gt; avg.l100k.from.mpg</span> 
+<a id='x21-134025r3'></a><span class='cmtt-10x-x-109'>[1] 11.70745</span></pre>
+          <!-- l. 1643 --><p class='noindent'>which is <span class='cmti-10x-x-109'>not </span>equal to the 12.75479 litres/100km obtained under step <a href='#x21-1340123'>1c<!-- tex4ht:ref: it:sol-mpg3  --></a>. The difference is
+          nearly 10%.
+          </p></dd><dt class='enumerate-enumitem'>
+      (e) </dt><dd class='enumerate-enumitem'><a id='x21-1340265'></a> Compute the geometric mean fuel consumption in mpg and litres/100km, and convert the
+          geometric mean mpg value to litres/100km:
+          <!-- l. 1650 --><p class='noindent'>
+</p>
+          <pre class='fancyvrb' id='fancyvrb297'><a id='x21-134028r1'></a><span class='cmtt-10x-x-109'>&gt; geomean.mpg &lt;- exp(mean(log(mtcars[,'mpg'])))</span> 
+<a id='x21-134030r2'></a><span class='cmtt-10x-x-109'>&gt; geomean.l100k &lt;- exp(mean(log(l100k)))</span> 
+<a id='x21-134032r3'></a><span class='cmtt-10x-x-109'>&gt; geomean.l100k.from.mpg &lt;- 235.21/geomean.mpg</span> 
+<a id='x21-134034r4'></a><span class='cmtt-10x-x-109'>&gt; c(geomean.l100k,geomean.l100k.from.mpg)</span> 
+<a id='x21-134036r5'></a><span class='cmtt-10x-x-109'>[1] 12.21866 12.21866</span></pre>
+          <!-- l. 1658 --><p class='noindent'>which is an altogether more sensible result than that obtained under step <a href='#x21-1340194'>1d<!-- tex4ht:ref: it:sol-mpg4  --></a>.
+</p>
+          </dd></dl>
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'><a id='x21-1340372'></a> Using <span class='cmtt-10x-x-109'>geostats</span>’ <span class='cmtt-10x-x-109'>test </span>data, plot the CaO–K<sub class='textsubscript'><span class='cmr-10'>2</span></sub>O–Na<sub class='textsubscript'><span class='cmr-10'>2</span></sub>O subcomposition on a ternary diagram as
+     filled grey circles:
+     <!-- l. 1668 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb298'><a id='x21-134039r1'></a><span class='cmr-6'>1</span><span class='cmtt-10x-x-109'>alkali &lt;- test[,c('CaO','K2O','Na2O')]</span> 
+<a id='x21-134041r2'></a><span class='cmr-6'>2</span><span class='cmtt-10x-x-109'>ternary(alkali,pch=16,col='grey50')</span></pre>
+                                                                                       
+                                                                                       
+     <!-- l. 1673 --><p class='noindent'>Adding the arithmetic mean as a white filled circle:
+     </p><!-- l. 1675 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb299'><a id='x21-134043r3'></a><span class='cmr-6'>3</span><span class='cmtt-10x-x-109'>arithmetic.mean &lt;- colMeans(alkali)</span> 
+<a id='x21-134045r4'></a><span class='cmr-6'>4</span><span class='cmtt-10x-x-109'>ternary(arithmetic.mean,add=TRUE,type='p',pch=21,bg='white')</span></pre>
+     <!-- l. 1680 --><p class='noindent'>Adding the logratio mean as a white filled square:
+     </p><!-- l. 1682 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb300'><a id='x21-134047r5'></a><span class='cmr-6'>5</span><span class='cmtt-10x-x-109'>logratio.mean &lt;- colMeans(alr(alkali))</span> 
+<a id='x21-134049r6'></a><span class='cmr-6'>6</span><span class='cmtt-10x-x-109'>compositional.mean &lt;- alr(logratio.mean,inverse=TRUE)</span> 
+<a id='x21-134051r7'></a><span class='cmr-6'>7</span><span class='cmtt-10x-x-109'>ternary(compositional.mean,add=TRUE,type='p',pch=22,bg='white')</span></pre>
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>PCA is an unsupervised learning technique. So we don’t need to know the tectonic affinities,
+     which are stored in the first column of the <span class='cmtt-10x-x-109'>test </span>data. Hence we split the <span class='cmtt-10x-x-109'>data </span>into two parts: the
+     affinities and the data itself. The data is used for the PCA, and the affinities are used as labels to
+     help us interpret the biplot:
+     <!-- l. 1695 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb301'><a id='x21-134054r1'></a><span class='cmr-6'>1</span><span class='cmtt-10x-x-109'>aff &lt;- test[,1]      # tectonic affinities</span> 
+<a id='x21-134056r2'></a><span class='cmr-6'>2</span><span class='cmtt-10x-x-109'>dat &lt;- test[,-1]     # geochemical data</span> 
+<a id='x21-134058r3'></a><span class='cmr-6'>3</span><span class='cmtt-10x-x-109'>lrdat &lt;- clr(dat)</span> 
+<a id='x21-134060r4'></a><span class='cmr-6'>4</span><span class='cmtt-10x-x-109'>pc &lt;- prcomp(lrdat)</span> 
+<a id='x21-134062r5'></a><span class='cmr-6'>5</span><span class='cmtt-10x-x-109'>biplot(pc,col=c('grey50','black'),xlabs=aff)</span></pre>
+     <!-- l. 1703 --><p class='noindent'></p><div class='minipage'><img alt='PIC' class='graphics' src='../figures/testPCA.svg' style='width:47%' />                                                     </div> <div class='minipage' id='pca-biplot-of-the-oceanic-basalt-compositions-the-data-roughly-fall-into-three-clusters-corresponding-to-oib-morb-and-iab-oibs-are-relatively-rich-in-k-o-and-poor-in-cao-morbs-are-rich-in-mgo-and-tio-and-iabs-are-rich-in-mno-and-poor-in-tio-k-o-and-cao-are-anticorrelated-and-so-are-tio-and-mno-the-variability-in-mnotio-is-independent-of-the-variability-in-mgok-o-the-outliers-on-the-ternary-diagram-of-exerciseref-itsolternarytest-are-oibs-that-are-particularly-poor-in-cao'><a id='x21-134063r4'></a>
+<figcaption class='caption'><span class='id'>Figure 19.4: </span><span class='content'>PCA biplot of the oceanic basalt
+compositions. The data roughly fall into three
+clusters, corresponding to OIB, MORB and
+IAB.  OIBs  are  relatively  rich  in  K<sub class='textsubscript'><span class='cmr-10'>2</span></sub>O  and
+poor in CaO; MORBs are rich in MgO and
+TiO<sub class='textsubscript'><span class='cmr-10'>2</span></sub>; and IABs are rich in MnO and poor
+in TiO<sub class='textsubscript'><span class='cmr-10'>2</span></sub>. K<sub class='textsubscript'><span class='cmr-10'>2</span></sub>O and CaO are anti-correlated,
+and so are TiO<sub class='textsubscript'><span class='cmr-10'>2</span></sub> and MnO. The variability in
+MnO/TiO<sub class='textsubscript'><span class='cmr-10'>2</span></sub> is independent of the variability
+in MgO/K<sub class='textsubscript'><span class='cmr-10'>2</span></sub>O. The ‘outliers’ on the ternary
+diagram  of  exercise <a href='#x21-1340372'>2<!-- tex4ht:ref: it:sol-ternary-test  --></a>  are  OIBs  that  are
+particularly poor in CaO.
+</span></figcaption><!-- tex4ht:label?: x21-134063r4  -->                                                           </div>
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>Compositional LDA of the training data:
+     <!-- l. 1723 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb302'><a id='x21-134066r1'></a><span class='cmr-6'>1</span><span class='cmtt-10x-x-109'>ld &lt;- lda(x=alr(training[,-1]),grouping=training[,1])</span> 
+<a id='x21-134068r2'></a><span class='cmr-6'>2</span><span class='cmtt-10x-x-109'>pr.training &lt;- predict(ld)</span></pre>
+     <!-- l. 1728 --><p class='noindent'>Compositional LDA of the test data:
+     </p><!-- l. 1730 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb303'><a id='x21-134070r3'></a><span class='cmr-6'>3</span><span class='cmtt-10x-x-109'>pr.test &lt;- predict(ld,newdata=alr(test[,-1]))</span></pre>
+     <!-- l. 1734 --><p class='noindent'>Compare the fitted results with the true affinities:
+     </p><!-- l. 1736 --><p class='noindent'>
+                                                                                       
+                                                                                       
+</p>
+     <pre class='fancyvrb' id='fancyvrb304'><a id='x21-134072r1'></a><span class='cmtt-10x-x-109'>&gt; sum(pr.training$class != training$affinity)</span> 
+<a id='x21-134074r2'></a><span class='cmtt-10x-x-109'>[1] 48</span> 
+<a id='x21-134076r3'></a><span class='cmtt-10x-x-109'>&gt; sum(pr.test$class != test$affinity)</span> 
+<a id='x21-134078r4'></a><span class='cmtt-10x-x-109'>[1] 18</span></pre>
+     <!-- l. 1743 --><p class='noindent'>In contrast with the previous LDA results of Section <a href='#supervised-learning3'>19.13<!-- tex4ht:ref: sec:sol-supervised  --></a>.<a href='#x21-1330011'>1<!-- tex4ht:ref: it:sol-LDA-training  --></a>–<a href='#x21-1330142'>2<!-- tex4ht:ref: it:sol-LDA-test  --></a>, the logratio transformation has
+     reduced the number of misclassified samples from 59 to 48 for the training data, and from 29 to
+     18 for the test data.
+</p>
+     </dd></dl>
+   
+   <h3 class='sectionHead' id='directional-data3'><span class='titlemark'>19.15   </span> <a id='x21-13500019.15'></a>Directional data</h3>
+<!-- l. 1755 --><p class='noindent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>Store the data into two variables:
+     <!-- l. 1758 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb305'><a id='x21-135003r1'></a><span class='cmr-6'>1</span><span class='cmtt-10x-x-109'>A &lt;- c(50,55,40,60,45)</span> 
+<a id='x21-135005r2'></a><span class='cmr-6'>2</span><span class='cmtt-10x-x-109'>B &lt;- c(350,10,5,358)</span></pre>
+     <!-- l. 1763 --><p class='noindent'>Then the difference of the vector means is given by
+     </p><!-- l. 1765 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb306'><a id='x21-135007r1'></a><span class='cmtt-10x-x-109'>&gt; meanangle(A,degrees=TRUE) - meanangle(B,degrees=TRUE)</span> 
+<a id='x21-135009r2'></a><span class='cmtt-10x-x-109'>[1] 49.24496</span></pre>
+     <!-- l. 1770 --><p class='noindent'>(for comparison, the difference of the arithmetic means is <span class='mathjax-inline'>\(-131^\circ \)</span>)
+     </p></dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>Load the earthquake data and extract the latitude and longitude values:
+     <!-- l. 1776 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb307'><a id='x21-135012r1'></a><span class='cmr-6'>1</span><span class='cmtt-10x-x-109'>lon &lt;- earthquakes$lon</span> 
+<a id='x21-135014r2'></a><span class='cmr-6'>2</span><span class='cmtt-10x-x-109'>lat &lt;- earthquakes$lat</span></pre>
+     <!-- l. 1781 --><p class='noindent'>Select the plottable longitudes and show on a Schmidt net:
+     </p><!-- l. 1783 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb308'><a id='x21-135016r3'></a><span class='cmr-6'>3</span><span class='cmtt-10x-x-109'>good &lt;- (lon&gt;-90 &amp; lon&lt;90)</span> 
+<a id='x21-135018r4'></a><span class='cmr-6'>4</span><span class='cmtt-10x-x-109'>stereonet(trd=lon[good],plg=lat[good],option=3,degrees=TRUE,wulff=FALSE)</span></pre>
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>Store the data into two data frames:
+     <!-- l. 1790 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb309'><a id='x21-135021r1'></a><span class='cmr-6'>1</span><span class='cmtt-10x-x-109'>F1 &lt;- data.frame(strike=c(200,195,210,205),dip=c(70,68,71,67))</span> 
+<a id='x21-135023r2'></a><span class='cmr-6'>2</span><span class='cmtt-10x-x-109'>F2 &lt;- data.frame(strike=c(20,25,18,17,16),dip=c(10,12,9,14,11))</span></pre>
+                                                                                       
+                                                                                       
+     <!-- l. 1795 --><p class='noindent'>Plot the two sets of fault measurements on a single Wulff diagram (in different colours to allow
+     distinction):
+     </p><!-- l. 1798 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb310'><a id='x21-135025r3'></a><span class='cmr-6'>3</span><span class='cmtt-10x-x-109'>stereonet(trd=F1$strike,plg=F1$dip,option=2,degrees=TRUE)</span> 
+<a id='x21-135027r4'></a><span class='cmr-6'>4</span><span class='cmtt-10x-x-109'>stereonet(trd=F2$strike,plg=F2$dip,option=2,degrees=TRUE,</span> 
+<a id='x21-135029r5'></a><span class='cmr-6'>5</span><span class='cmtt-10x-x-109'>          add=TRUE,col='grey')</span></pre>
+     <!-- l. 1804 --><p class='noindent'>Calculate the mean strike and dip:
+     </p><!-- l. 1806 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb311'><a id='x21-135031r6'></a><span class='cmr-6'>6</span><span class='cmtt-10x-x-109'>mF1 &lt;- meanangle(trd=F1$strike,plg=F1$dip,option=2,degrees=TRUE)</span> 
+<a id='x21-135033r7'></a><span class='cmr-6'>7</span><span class='cmtt-10x-x-109'>mF2 &lt;- meanangle(trd=F2$strike,plg=F2$dip,option=2,degrees=TRUE)</span></pre>
+     <!-- l. 1811 --><p class='noindent'>Add these values to the existing stereoplot:
+     </p><!-- l. 1813 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb312'><a id='x21-135035r8'></a><span class='cmr-6'>8</span><span class='cmtt-10x-x-109'>stereonet(trd=mF1[1],plg=mF1[2],option=2,degrees=TRUE,add=TRUE,pch=15)</span> 
+<a id='x21-135037r9'></a><span class='cmr-6'>9</span><span class='cmtt-10x-x-109'>stereonet(trd=mF2[1],plg=mF2[2],option=2,degrees=TRUE,add=TRUE,pch=15,</span> 
+<a id='x21-135039r10'></a><span class='cmr-6'>10</span><span class='cmtt-10x-x-109'>          col='grey')</span></pre>
+     <!-- l. 1819 --><p class='noindent'>Querying the mean vectors at the console:
+     </p><!-- l. 1821 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb313'><a id='x21-135041r1'></a><span class='cmtt-10x-x-109'>&gt; mF1</span> 
+<a id='x21-135043r2'></a><span class='cmtt-10x-x-109'>          [,1]     [,2]</span> 
+<a id='x21-135045r3'></a><span class='cmtt-10x-x-109'>[1,] -157.6718 69.08943</span> 
+<a id='x21-135047r4'></a><span class='cmtt-10x-x-109'>&gt; mF2</span> 
+<a id='x21-135049r5'></a><span class='cmtt-10x-x-109'>         [,1]     [,2]</span> 
+<a id='x21-135051r6'></a><span class='cmtt-10x-x-109'>[1,] 19.19848 11.21677</span></pre>
+     <!-- l. 1830 --><p class='noindent'>The difference between the strikes and dips is -176.9<span class='mathjax-inline'>\(^\circ \)</span> and 57.9<span class='mathjax-inline'>\(^\circ \)</span>, respectively.
+     </p></dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>The same <span class='cmtt-10x-x-109'>Rbar </span>function that was used for the circular data in Section <a href='geostatsch17.html#directional-data1'>17.15<!-- tex4ht:ref: sec:R-directional  --></a>.<a href='geostatsch17.html#x19-1010102'>2<!-- tex4ht:ref: it:Rbar  --></a> can also be used
+     to calculating the concentration parameter (<span class='mathjax-inline'>\(\bar {R}\)</span>) of spherical data. For the <span class='cmtt-10x-x-109'>palaeomag</span>
+     data:
+     <!-- l. 1838 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb314'><a id='x21-135054r1'></a><span class='cmtt-10x-x-109'>&gt; Rbar(trd=palaeomag$decl,plg=palaeomag$incl,option=1,degrees=TRUE)</span> 
+<a id='x21-135056r2'></a><span class='cmtt-10x-x-109'>[1] 0.9927666</span></pre>
+     <!-- l. 1843 --><p class='noindent'>and for the <span class='cmtt-10x-x-109'>fault </span>data:
+     </p><!-- l. 1845 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb315'><a id='x21-135058r1'></a><span class='cmtt-10x-x-109'>&gt; Rbar(trd=fault$strike,plg=fault$dip,option=2,degrees=TRUE)</span> 
+<a id='x21-135060r2'></a><span class='cmtt-10x-x-109'>[1] 0.9970092</span></pre>
+     <!-- l. 1850 --><p class='noindent'>Because the latter value is higher than the former, we conclude that the fault orientation data
+     are more strongly concentrated than the palaeomagnetic data.
+</p>
+     </dd></dl>
+   
+                                                                                       
+                                                                                       
+   <h3 class='sectionHead' id='spatial-data3'><span class='titlemark'>19.16   </span> <a id='x21-13600019.16'></a>Spatial data</h3>
+<!-- l. 1860 --><p class='noindent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'><a id='x21-1360011'></a> Load the <span class='cmtt-10x-x-109'>hills </span>dataset and storing the three columns in separate variables for brevity:
+     <!-- l. 1864 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb316'><a id='x21-136003r1'></a><span class='cmr-6'>1</span><span class='cmtt-10x-x-109'>X &lt;- hills$X</span> 
+<a id='x21-136005r2'></a><span class='cmr-6'>2</span><span class='cmtt-10x-x-109'>Y &lt;- hills$Y</span> 
+<a id='x21-136007r3'></a><span class='cmr-6'>3</span><span class='cmtt-10x-x-109'>Z &lt;- hills$Z</span></pre>
+     <!-- l. 1870 --><p class='noindent'>Fit the three semivariogram models:
+     </p><!-- l. 1872 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb317'><a id='x21-136009r4'></a><span class='cmr-6'>4</span><span class='cmtt-10x-x-109'>op &lt;- par(mfrow=c(1,3))</span> 
+<a id='x21-136011r5'></a><span class='cmr-6'>5</span><span class='cmtt-10x-x-109'>expmodel &lt;- semivariogram(x=X,y=Y,z=Z,plot=TRUE,model='exponential')</span> 
+<a id='x21-136013r6'></a><span class='cmr-6'>6</span><span class='cmtt-10x-x-109'>normodel &lt;- semivariogram(x=X,y=Y,z=Z,plot=TRUE,model='gaussian')</span> 
+<a id='x21-136015r7'></a><span class='cmr-6'>7</span><span class='cmtt-10x-x-109'>sphmodel &lt;- semivariogram(x=X,y=Y,z=Z,plot=TRUE,model='spherical')</span> 
+<a id='x21-136017r8'></a><span class='cmr-6'>8</span><span class='cmtt-10x-x-109'>par(op)</span></pre>
+     <!-- l. 1880 --><p class='noindent'>Visual inspection of the resulting plots indicates that the Gaussian model fits the empirical
+     semivariogram best, which is not surprising given that the <span class='cmtt-10x-x-109'>hills </span>dataset consists of a bivariate
+     Gaussian mixture.
+     </p><!-- l. 1885 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/hills.svg' style='width:94%' />                                                                              </div>
+     <div class='minipage' id='a-exponential-b-gaussian-and-c-spherical-semivariogram-fits-to-the-hills-data'><a id='x21-136018r5'></a>
+<figcaption class='caption'><span class='id'>Figure 19.5: </span><span class='content'>a) exponential; b) Gaussian; and c) spherical semivariogram fits to the <span class='cmtt-10x-x-109'>hills</span>
+data.
+</span></figcaption><!-- tex4ht:label?: x21-136018r5  -->                                                                                                                     </div>
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>Kriging interpolation of <span class='mathjax-inline'>\(\{x=0,y=0\}\)</span> using the <span class='cmtt-10x-x-109'>normodel </span>semivariogram model from step <a href='#x21-1360011'>1<!-- tex4ht:ref: it:normodel  --></a>:
+     <!-- l. 1896 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb318'><a id='x21-136021r1'></a><span class='cmtt-10x-x-109'>&gt; kriging(x=X,y=Y,z=Z,xi=0,yi=0,svm=normodel)</span> 
+<a id='x21-136023r2'></a><span class='cmtt-10x-x-109'>[1] 538.144</span></pre>
+     <!-- l. 1901 --><p class='noindent'>and the standard error:
+     </p><!-- l. 1903 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb319'><a id='x21-136025r1'></a><span class='cmtt-10x-x-109'>&gt; v &lt;- kriging(x=X,y=Y,z=Z,xi=0,yi=0,svm=normodel,err=TRUE)</span> 
+<a id='x21-136027r2'></a><span class='cmtt-10x-x-109'>&gt; sqrt(v)</span> 
+<a id='x21-136029r3'></a><span class='cmtt-10x-x-109'>[1] 6.431347</span></pre>
+     <!-- l. 1909 --><p class='noindent'>Hence the elevation estimate at <span class='mathjax-inline'>\(\{x=0,y=0\}\)</span> is <span class='mathjax-inline'>\(538 \pm 6\)</span> m.
+     </p></dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>Following the numerical recipe of Section <a href='geostatsch17.html#spatial-data1'>17.16<!-- tex4ht:ref: sec:R-spatial  --></a>.<a href='geostatsch17.html#x19-1020304'>4<!-- tex4ht:ref: it:R-meuse-contour  --></a>:
+     <!-- l. 1914 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb320'><a id='x21-136032r5'></a><span class='cmr-6'>5</span><span class='cmtt-10x-x-109'>xi &lt;- seq(from=min(X),to=max(X),length.out=30)</span> 
+<a id='x21-136034r6'></a><span class='cmr-6'>6</span><span class='cmtt-10x-x-109'>yi &lt;- seq(from=min(Y),to=max(Y),length.out=30)</span> 
+<a id='x21-136036r7'></a><span class='cmr-6'>7</span><span class='cmtt-10x-x-109'>zi &lt;- kriging(x=X,y=Y,z=Z,xi=xi,yi=yi,svm=normodel,grid=TRUE)</span> 
+<a id='x21-136038r8'></a><span class='cmr-6'>8</span><span class='cmtt-10x-x-109'>colourplot(x=xi,y=yi,z=zi,colspec=grey.colors)</span></pre>
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>Fitting spherical and exponential semivariogram models to the Meuse data:
+     <!-- l. 1924 --><p class='noindent'>
+                                                                                       
+                                                                                       
+</p>
+     <pre class='fancyvrb' id='fancyvrb321'><a id='x21-136041r1'></a><span class='cmr-6'>1</span><span class='cmtt-10x-x-109'>X &lt;- meuse$x</span> 
+<a id='x21-136043r2'></a><span class='cmr-6'>2</span><span class='cmtt-10x-x-109'>Y &lt;- meuse$y</span> 
+<a id='x21-136045r3'></a><span class='cmr-6'>3</span><span class='cmtt-10x-x-109'>Z &lt;- log(meuse$zinc)</span> 
+<a id='x21-136047r4'></a><span class='cmr-6'>4</span><span class='cmtt-10x-x-109'>sphmodel &lt;- semivariogram(x=X,y=Y,z=Z,plot=FALSE,model='spherical')</span> 
+<a id='x21-136049r5'></a><span class='cmr-6'>5</span><span class='cmtt-10x-x-109'>expmodel &lt;- semivariogram(x=X,y=Y,z=Z,plot=FALSE,model='exponential')</span></pre>
+     <!-- l. 1932 --><p class='noindent'>Estimating the log[Zn] values along an <span class='mathjax-inline'>\((x,y)\)</span>-grid:
+     </p><!-- l. 1934 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb322'><a id='x21-136051r6'></a><span class='cmr-6'>6</span><span class='cmtt-10x-x-109'>xi &lt;- seq(from=min(X),to=max(X),length.out=50)</span> 
+<a id='x21-136053r7'></a><span class='cmr-6'>7</span><span class='cmtt-10x-x-109'>yi &lt;- seq(from=min(Y),to=max(Y),length.out=50)</span> 
+<a id='x21-136055r8'></a><span class='cmr-6'>8</span><span class='cmtt-10x-x-109'>zsph &lt;- kriging(x=X,y=Y,z=Z,xi=xi,yi=yi,grid=TRUE,svm=sphmodel)</span> 
+<a id='x21-136057r9'></a><span class='cmr-6'>9</span><span class='cmtt-10x-x-109'>zexp &lt;- kriging(x=X,y=Y,z=Z,xi=xi,yi=yi,grid=TRUE,svm=expmodel)</span> 
+<a id='x21-136059r10'></a><span class='cmr-6'>10</span><span class='cmtt-10x-x-109'>colourplot(x=xi,y=yi,z=zsph,plot.title=title('spherical'))</span> 
+<a id='x21-136061r11'></a><span class='cmr-6'>11</span><span class='cmtt-10x-x-109'>colourplot(x=xi,y=yi,z=zexp,plot.title=title('exponential'))</span></pre>
+     <!-- l. 1943 --><p class='noindent'>The largest disagreements are found in sparsely sampled parts of the map:
+     </p><!-- l. 1946 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb323'><a id='x21-136063r10'></a><span class='cmr-6'>10</span><span class='cmtt-10x-x-109'>colourplot(X=X,Y=Y,x=xi,y=yi,z=exp(zsph-zexp),colspec=grey.colors,</span> 
+<a id='x21-136065r11'></a><span class='cmr-6'>11</span><span class='cmtt-10x-x-109'>           key.title=title(expression('Zn'[sph]*'/Zn'[exp]),xpd=NA))</span></pre>
+     <!-- l. 1951 --><p class='noindent'>which exponentiates the log-contrasts to yield the ratio of the Zn-concentrations estimated using
+     the spherical and exponential semivariogram models.
+     </p><!-- l. 1955 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/sphvsexp.svg' style='width:56.4%' />                                             </div> <div class='minipage' id='logcontrast-between-two-kriging-interpolations-for-the-meuse-data-using-the-spherical-and-exponential-semivariogram-models-the-measurements-locations-are-marked-by-white-circles-the-smallest-discrepancies-are-found-in-densely-sampled-areas-in-more-sparsely-sampled-parts-of-the-contour-plot-and-especially-near-the-edges-the-disagreement-between-the-spherical-and-exponential-models-increases-to-up-to-'><a id='x21-136066r6'></a>
+<figcaption class='caption'><span class='id'>Figure 19.6:  </span><span class='content'>Log-contrast  between
+two  kriging  interpolations  for  the
+Meuse data, using the spherical and
+exponential semivariogram models.
+The  155  measurements  locations
+are  marked  by  white  circles.  The
+smallest discrepancies (<span class='mathjax-inline'>\(&lt;10\%\)</span>) are found
+in densely sampled areas. In more
+sparsely   sampled   parts   of   the
+contour plot, and especially near the
+edges, the disagreement between the
+spherical  and  exponential  models
+increases to up to <span class='mathjax-inline'>\(35\%\)</span>.
+</span></figcaption><!-- tex4ht:label?: x21-136066r6  -->                                               </div>
+     </dd></dl>
+                                                                                       
+                                                                                       
+   <!-- l. 1 --><div class='crosslinks'><p class='noindent'>[<a href='geostatsch20.html'>next</a>] [<a href='geostatsch18.html'>prev</a>] [<a href='geostatsch18.html#tailgeostatsch18.html'>prev-tail</a>] [<a href='geostatsch19.html'>front</a>] [<a href='index.html#geostatsch19.html'>up</a>] </p></div>
+<!-- l. 1 --><p class='indent'>   <a id='tailgeostatsch19.html'></a>  </p> 
+</body> 
+</html>

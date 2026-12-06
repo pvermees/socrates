@@ -1,0 +1,491 @@
+<!DOCTYPE html> 
+<html lang='en-US' xml:lang='en-US'> 
+<head><title>12 Unsupervised learning</title> 
+<meta charset='utf-8' /> 
+<meta content='TeX4ht (https://tug.org/tex4ht/)' name='generator' /> 
+<meta content='width=device-width,initial-scale=1' name='viewport' /> 
+<link href='geostats.css' rel='stylesheet' type='text/css' /> 
+<meta content='geostats.tex' name='src' /> 
+<script>window.MathJax = { tex: { packages: {"[+]": ["tagformat"]}, tags: "ams", tagformat: { number: function (n) { var chapter = parseInt(document.title); return isNaN(chapter) ? String(n) : chapter + "." + n; } }, macros: { gap: "\\hspace{4pt}", tgap: "\\hspace{1pt}" } } }</script> 
+<script async='async' id='MathJax-script' src='https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js' type='text/javascript'></script>  
+</head><body>
+   <!-- l. 1 --><div class='crosslinks'><p class='noindent'>[<a href='geostatsch13.html'>next</a>] [<a href='geostatsch11.html'>prev</a>] [<a href='geostatsch11.html#tailgeostatsch11.html'>prev-tail</a>] [<a href='#tailgeostatsch12.html'>tail</a>] [<a href='index.html#geostatsch12.html'>up</a>] </p></div>
+   <h2 class='chapterHead' id='unsupervised-learning'><span class='titlemark'>Chapter 12</span><br /><a id='x14-6200012'></a>Unsupervised learning</h2>
+<!-- l. 4 --><p class='noindent'>The simple plots of chapter <a href='geostatsch2.html#plotting-data'>2<!-- tex4ht:ref: ch:plotting  --></a> are useful for visualising simple datasets of one or two dimensions.
+However many Earth Science datasets span multiple dimensions. For example, a geochemist may have
+measured the concentration of 20 elements in 50 samples; or a palaeoecologist may have counted the
+relative abundances of 15 species at 30 sites. This chapter will introduce some tools that can help us
+see some structure in such ‘big’ datasets without any prior knowledge of clusters, groupings or trends.
+This is called unsupervised learning, as opposed to the supervised learning algorithms that will be
+introduced in Chapter <a href='geostatsch13.html#supervised-learning'>13<!-- tex4ht:ref: ch:supervised  --></a>.
+   
+</p>
+   <h3 class='sectionHead' id='principal-component-analysis'><span class='titlemark'>12.1   </span> <a id='x14-6300012.1'></a>Principal Component Analysis</h3>
+<!-- l. 18 --><p class='noindent'>Principal Component Analysis (PCA) is an exploratory data analysis method that takes a high
+dimensional dataset as input and produces a lower (typically two-) dimensional ‘projection’ as
+output. PCA is closely related to Multidimensional Scaling (MDS), which is introduced in
+Section <a href='#multidimensional-scaling'>12.2<!-- tex4ht:ref: sec:MDS  --></a>. To explain the mathematical mechanism behind PCA, let us begin with a simple toy
+example. Consider the following bivariate (<span class='mathjax-inline'>\(a\)</span> and <span class='mathjax-inline'>\(b\)</span>) dataset of three (1, 2 and 3) samples:
+</p><div class='mathjax-env mathjax-equation'>\begin{equation} X = {\begin {array}{@{}c@{}c@{}}&amp;\begin {array}{cc}\overset {\textstyle \hphantom {\begin {matrix}a\\0\\17\\19\end {matrix}}}{a}&amp;\overset {\textstyle \hphantom {\begin {matrix}b\\9\\0\\6\end {matrix}}}{b}\end {array}\\\begin {array}{c}\overset {\textstyle \hphantom {}}{1}\vphantom {091}\\2\vphantom {1702}\\3\vphantom {1963}\end {array}&amp;\left [\begin {array}{cc}\overset {\textstyle \hphantom {\begin {matrix}a\\0\\17\\19\end {matrix}}}{0}\vphantom {091}&amp;\overset {\textstyle \hphantom {\begin {matrix}b\\9\\0\\6\end {matrix}}}{9}\\17\vphantom {1702}&amp;0\\19\vphantom {1963}&amp;6\end {array}\right ]\end {array}} \label {eq:X} \end{equation}</div><p><a id='x14-63001r1'></a>
+<!-- l. 30 --></p><p class='indent'>   Displaying these three points on a scatter diagram reveals that two of the three samples plot close
+together while the third one plots further away:
+</p><!-- l. 34 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/PCA2Ddata.svg' style='width:25%' />                  </div> <div class='minipage' id='three-bivariate-data-points-that-can-be-visualised-on-a-twodimensional-scatter-plot-there-is-no-need-to-use-unsupervised-learning-in-this-case-but-we-will-use-this-simple-dataset-as-a-toy-example-to-understand-how-principal-component-analysis-works-'><a id='x14-63002r1'></a>
+<figcaption class='caption'><span class='id'>Figure 12.1: </span><span class='content'>Three bivariate data points that can be visualised on a
+two-dimensional  scatter  plot.  There  is  no  need  to  use  unsupervised
+learning in this case. But we will use this simple dataset as a toy example
+to understand how Principal Component Analysis works.
+</span></figcaption><!-- tex4ht:label?: x14-63002r1  -->                                                                                              </div>
+<!-- l. 46 --><p class='indent'>   Imagine that you live in a one-dimensional world and cannot see the spatial distribution of the
+three points represented by <span class='mathjax-inline'>\(X\)</span>. Then PCA allows us to visualise the two-dimensional data as a
+one-dimensional array of numbers. PCA involves the following steps
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>Decompose <span class='mathjax-inline'>\(X\)</span> into a mean vector <span class='mathjax-inline'>\(M\)</span> and a <span class='cmti-10x-x-109'>centred </span>data matrix <span class='mathjax-inline'>\(Y\)</span>: <div class='mathjax-env mathjax-equation'>\begin{equation} X = 1_{3,1} M + Y = \left [ \begin {array}{c} 1 \\ 1 \\ 1 \end {array} \right ] \left [ \begin {array}{cc} 12 &amp; 5 \end {array} \right ] + \left [ \begin {array}{cc} -12 &amp; 4 \cr 5 &amp; -5 \cr 7 &amp; 1 \end {array} \right ] \label {eq:XMY} \end{equation}</div><a id='x14-63004r2'></a>
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>Compute the covariance matrix <span class='mathjax-inline'>\(\Sigma \)</span> of <span class='mathjax-inline'>\(X\)</span>: <div class='mathjax-env mathjax-equation'>\begin{equation} \Sigma = \left [ \begin {array}{cc} 109 &amp; -33 \\ -33 &amp; 21 \end {array} \right ] \end{equation}</div><a id='x14-63006r3'></a>
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>Subject <span class='mathjax-inline'>\(\Sigma \)</span> to an <span class='cmti-10x-x-109'>eigendecomposition</span><span class='footnote-mark'><a href='#fn1x209' id='fn1x209-bk'><sup class='textsuperscript'>1</sup></a></span><a id='x14-63008f1'></a>,
+     i.e. rewrite it as the product of three matrices: <div class='mathjax-env mathjax-equation'>\begin{equation} \Sigma = Q \, \Lambda \, Q^{-1} = \left [ \begin {array}{cc} 0.95 &amp; 0.32 \\ -0.32 &amp; 0.95 \end {array} \right ] \left [ \begin {array}{cc} 120 &amp; 0 \\ 0 &amp; 10 \end {array} \right ] \left [ \begin {array}{cc} 0.95 &amp; -0.32 \\ 0.32 &amp; 0.95 \end {array} \right ] \label {eq:eigen} \end{equation}</div><a id='x14-63010r4'></a>
+     <!-- l. 115 --><p class='noindent'>where the diagonal elements of <span class='mathjax-inline'>\(\Lambda \)</span> are called the <span class='cmti-10x-x-109'>eigenvalues</span>, and the columns of <span class='mathjax-inline'>\(Q\)</span> are the
+     <span class='cmti-10x-x-109'>eigenvectors</span>, which are also referred to as the <span class='cmti-10x-x-109'>loadings </span>in the context of PCA.
+     </p></dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>Define the <span class='cmti-10x-x-109'>principal components </span>(<span class='mathjax-inline'>\(P\)</span>) or <span class='cmti-10x-x-109'>scores </span>as: <div class='mathjax-env mathjax-equation'>\begin{equation} P = Y \, Q = \left [ \begin {array}{cc} -12.6 &amp; 0 \\ 6.3 &amp; -3.2 \\ 6.3 &amp; 3.2 \end {array} \right ] \label {eq:P} \end{equation}</div><a id='x14-63012r5'></a>
+     </dd></dl>
+<!-- l. 136 --><p class='indent'>   The first column of <span class='mathjax-inline'>\(Q\)</span> defines the direction of maximum variance of the bivariate dataset <span class='mathjax-inline'>\(X\)</span> (direction
+of the line labelled PC1 in Figure <a href='#pca-decomposition-of-figureref-figpcaddata-the-data-x-are-shown-as-numbers-m-as-a-square-and-m-q-as-a-cross-the-first-principal-direction-running-from-the-upper-left-to-the-lower-right-has-been-stretched-by-a-factor-of-wrt-the-second-principal-direction-which-runs-perpendicular-to-it-'>12.2<!-- tex4ht:ref: fig:PCA2D1  --></a>). It separates sample 1 from samples 2 and 3. Projecting the
+data onto this direction yields a new set of numbers, corresponding to the first column of <span class='mathjax-inline'>\(P\)</span> (PC1 in
+                                                                                       
+                                                                                       
+Figure <a href='#projection-of-the-three-data-points-on-the-two-principal-directions-yields-two-principal-components-p-in-equationref-eqp-representing-onedimensional-representations-of-the-twodimensional-data-'>12.3<!-- tex4ht:ref: fig:PCA2D2  --></a>). The variance of these new coordinates is 120, i.e. the first eigenvalue of <span class='mathjax-inline'>\(\Lambda \)</span>. The second
+column of <span class='mathjax-inline'>\(Q\)</span> defines a direction that is orthogonal (perpendicular) to that defined by the first column
+(direction of the line labelled PC2 in Figure <a href='#pca-decomposition-of-figureref-figpcaddata-the-data-x-are-shown-as-numbers-m-as-a-square-and-m-q-as-a-cross-the-first-principal-direction-running-from-the-upper-left-to-the-lower-right-has-been-stretched-by-a-factor-of-wrt-the-second-principal-direction-which-runs-perpendicular-to-it-'>12.2<!-- tex4ht:ref: fig:PCA2D1  --></a>). This direction accounts for the remaining variance
+of the dataset, separating samples 2 and 3. Projecting the three samples on the second principal
+direction yields a second set of principal components, corresponding to the second column of <span class='mathjax-inline'>\(P\)</span>
+(PC2 in Figure <a href='#projection-of-the-three-data-points-on-the-two-principal-directions-yields-two-principal-components-p-in-equationref-eqp-representing-onedimensional-representations-of-the-twodimensional-data-'>12.3<!-- tex4ht:ref: fig:PCA2D2  --></a>). The variance of these numbers is 10, i.e. the second eigenvalue of
+<span class='mathjax-inline'>\(\Lambda \)</span>.
+</p><!-- l. 152 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/PCA2D1.svg' style='width:27%' />                    </div> <div class='minipage' id='pca-decomposition-of-figureref-figpcaddata-the-data-x-are-shown-as-numbers-m-as-a-square-and-m-q-as-a-cross-the-first-principal-direction-running-from-the-upper-left-to-the-lower-right-has-been-stretched-by-a-factor-of-wrt-the-second-principal-direction-which-runs-perpendicular-to-it-'><a id='x14-63013r2'></a>
+<figcaption class='caption'><span class='id'>Figure 12.2: </span><span class='content'>PCA decomposition of Figure <a href='#three-bivariate-data-points-that-can-be-visualised-on-a-twodimensional-scatter-plot-there-is-no-need-to-use-unsupervised-learning-in-this-case-but-we-will-use-this-simple-dataset-as-a-toy-example-to-understand-how-principal-component-analysis-works-'>12.1<!-- tex4ht:ref: fig:PCA2Ddata  --></a>. The data <span class='mathjax-inline'>\(X\)</span> are shown
+as numbers, <span class='mathjax-inline'>\(M\)</span> as a square, and <span class='mathjax-inline'>\(1_{2,1}M \pm Q \sqrt {\Lambda }\)</span> as a cross. The first principal direction
+(running from the upper left to the lower right) has been stretched by a
+factor of <span class='mathjax-inline'>\(\sqrt {\Lambda _1/\Lambda _2} = 3.5\)</span> w.r.t the second principal direction, which runs perpendicular
+to it.
+</span></figcaption><!-- tex4ht:label?: x14-63013r2  -->                                                                                           </div>
+<!-- l. 166 --><p class='indent'>   The first column of <span class='mathjax-inline'>\(P\)</span> yields the desired one-dimensional simplification of the data:
+</p><!-- l. 169 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/PCA2D2.svg' style='width:27%' />                    </div> <div class='minipage' id='projection-of-the-three-data-points-on-the-two-principal-directions-yields-two-principal-components-p-in-equationref-eqp-representing-onedimensional-representations-of-the-twodimensional-data-'><a id='x14-63014r3'></a>
+<figcaption class='caption'><span class='id'>Figure 12.3: </span><span class='content'>Projection of the three data points on the two principal
+directions  yields  two  principal  components  (<span class='mathjax-inline'>\(P\)</span>  in  Equation <a href='#x14-63012r5'>12.5<!-- tex4ht:ref: eq:P  --></a>),
+representing one-dimensional representations of the two-dimensional
+data.
+</span></figcaption><!-- tex4ht:label?: x14-63014r3  -->                                                                                           </div>
+<!-- l. 180 --><p class='indent'>   Using the eigenvalues <span class='mathjax-inline'>\(\Lambda \)</span> in Equation <a href='#x14-63010r4'>12.4<!-- tex4ht:ref: eq:eigen  --></a>, it can be shown that the first principal component (PC1)
+captures <span class='mathjax-inline'>\(120/(120+10)=92\%\)</span> of the variance in the dataset, and the second principal component (PC2) accounts for the
+remaining <span class='mathjax-inline'>\(10/(120+10)=8\%\)</span> of the variance. So relatively little information is lost by discarding PC2. Then PC1 tells us
+that, to a first approximation, sample 1 is very different from samples 2 and 3, which are identical to
+each other. PC2 captures the remaining information, which shows that samples 2 and 3 are, in fact,
+not exactly identical. In the second principal component, sample 1 falls in between samples <span class='mathjax-inline'>\(2\)</span> and
+<span class='mathjax-inline'>\(3\)</span>.
+</p><!-- l. 192 --><p class='indent'>   The scores <span class='mathjax-inline'>\(P\)</span> and loadings <span class='mathjax-inline'>\(Q\)</span> contain information about the samples (1, 2 and 3) and the variables (<span class='mathjax-inline'>\(a\)</span>
+and <span class='mathjax-inline'>\(b\)</span>), respectively. We can graphically combine all this information in a <span class='cmbx-10x-x-109'>biplot</span>:
+</p><!-- l. 196 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/PCA2D3.svg' style='width:30%' />                      </div> <div class='minipage' id='a-biplot-of-both-principal-components-along-with-the-loadings-of-the-two-variables-shown-as-arrows-the-first-principal-component-shows-that-the-most-important-difference-is-that-between-samples-and-which-are-rich-in-a-and-sample-which-is-poor-in-a-the-second-principal-component-captures-the-remaining-variance-with-samples-and-being-richer-in-b-than-sample-the-bottomleft-and-topright-axes-represent-the-scores-and-loadings-respectively-after-shrinking-the-former-and-expanding-the-latter-by-a-factor-of-n-where-n-is-the-number-of-samples-'><a id='x14-63015r4'></a>
+<figcaption class='caption'><span class='id'>Figure 12.4:  </span><span class='content'>A  biplot  of  both  principal  components  along  with
+the  loadings  of  the  two  variables  shown  as  arrows.  The  first
+principal component shows that the most important difference is
+that between samples 2 and 3 (which are rich in <span class='mathjax-inline'>\(a\)</span>) and sample 1
+(which is poor in <span class='mathjax-inline'>\(a\)</span>). The second principal component captures the
+remaining variance, with samples 1 and 3 being richer in <span class='mathjax-inline'>\(b\)</span> than
+sample 2. The bottom-left and top-right axes represent the scores
+and loadings, respectively, after shrinking the former and expanding
+the latter by a factor of <span class='mathjax-inline'>\(\sqrt {n\Lambda }\)</span>, where <span class='mathjax-inline'>\(n=3\)</span> is the number of samples.
+</span></figcaption><!-- tex4ht:label?: x14-63015r4  -->                                                                                       </div>
+<!-- l. 213 --><p class='indent'>   Although the two-dimensional example is useful for illustrative purposes, the true value of PCA
+obviously lies in higher dimensional situations. As a second example, let us consider one of <span class='cmtt-10x-x-109'>R</span>’s built-in
+datasets:
+                                                                                       
+                                                                                       
+</p><!-- l. 219 --><p class='noindent'></p><div class='minipage'>
+<div class='tabular'> <table class='tabular' id='TBL-57'><colgroup id='TBL-57-1g'><col id='TBL-57-1' /></colgroup><colgroup id='TBL-57-2g'><col id='TBL-57-2' /><col id='TBL-57-3' /><col id='TBL-57-4' /><col id='TBL-57-5' /></colgroup><tr id='TBL-57-1-' style='vertical-align:baseline;'><td class='td11' id='TBL-57-1-1' style='white-space:nowrap; text-align:left;'>          </td><td class='td10' id='TBL-57-1-2' style='white-space:nowrap; text-align:center;'> Murder  </td><td class='td00' id='TBL-57-1-3' style='white-space:nowrap; text-align:center;'>Assault  </td><td class='td00' id='TBL-57-1-4' style='white-space:nowrap; text-align:center;'>Rape  </td><td class='td00' id='TBL-57-1-5' style='white-space:nowrap; text-align:center;'>UrbanPop </td>
+</tr><tr class='hline'><td></td><td></td><td></td><td></td><td></td></tr><tr id='TBL-57-2-' style='vertical-align:baseline;'><td class='td11' id='TBL-57-2-1' style='white-space:nowrap; text-align:left;'> Alabama   </td><td class='td10' id='TBL-57-2-2' style='white-space:nowrap; text-align:center;'>  13.2    </td><td class='td00' id='TBL-57-2-3' style='white-space:nowrap; text-align:center;'>  236     </td><td class='td00' id='TBL-57-2-4' style='white-space:nowrap; text-align:center;'> 21.2   </td><td class='td00' id='TBL-57-2-5' style='white-space:nowrap; text-align:center;'>   58      </td></tr><tr id='TBL-57-3-' style='vertical-align:baseline;'><td class='td11' id='TBL-57-3-1' style='white-space:nowrap; text-align:left;'> Alaska </td><td class='td10' id='TBL-57-3-2' style='white-space:nowrap; text-align:center;'> 10.0   </td><td class='td00' id='TBL-57-3-3' style='white-space:nowrap; text-align:center;'> 263   </td><td class='td00' id='TBL-57-3-4' style='white-space:nowrap; text-align:center;'> 44.5   </td><td class='td00' id='TBL-57-3-5' style='white-space:nowrap; text-align:center;'> 48  </td>
+</tr><tr id='TBL-57-4-' style='vertical-align:baseline;'><td class='td11' id='TBL-57-4-1' style='white-space:nowrap; text-align:left;'> Arizona     </td><td class='td10' id='TBL-57-4-2' style='white-space:nowrap; text-align:center;'>   8.1     </td><td class='td00' id='TBL-57-4-3' style='white-space:nowrap; text-align:center;'>  294     </td><td class='td00' id='TBL-57-4-4' style='white-space:nowrap; text-align:center;'> 31.0   </td><td class='td00' id='TBL-57-4-5' style='white-space:nowrap; text-align:center;'>   80      </td></tr><tr id='TBL-57-5-' style='vertical-align:baseline;'><td class='td11' id='TBL-57-5-1' style='white-space:nowrap; text-align:left;'> Arkansas </td><td class='td10' id='TBL-57-5-2' style='white-space:nowrap; text-align:center;'> 8.8   </td><td class='td00' id='TBL-57-5-3' style='white-space:nowrap; text-align:center;'> 190   </td><td class='td00' id='TBL-57-5-4' style='white-space:nowrap; text-align:center;'> 19.5   </td><td class='td00' id='TBL-57-5-5' style='white-space:nowrap; text-align:center;'> 50  </td>
+</tr><tr id='TBL-57-6-' style='vertical-align:baseline;'><td class='td11' id='TBL-57-6-1' style='white-space:nowrap; text-align:left;'> California  </td><td class='td10' id='TBL-57-6-2' style='white-space:nowrap; text-align:center;'>   9.0     </td><td class='td00' id='TBL-57-6-3' style='white-space:nowrap; text-align:center;'>  276     </td><td class='td00' id='TBL-57-6-4' style='white-space:nowrap; text-align:center;'> 40.6   </td><td class='td00' id='TBL-57-6-5' style='white-space:nowrap; text-align:center;'>   91      </td>
+</tr><tr id='TBL-57-7-' style='vertical-align:baseline;'><td class='td11' id='TBL-57-7-1' style='white-space:nowrap; text-align:left;'> Colorado   </td><td class='td10' id='TBL-57-7-2' style='white-space:nowrap; text-align:center;'>   7.9     </td><td class='td00' id='TBL-57-7-3' style='white-space:nowrap; text-align:center;'>  204     </td><td class='td00' id='TBL-57-7-4' style='white-space:nowrap; text-align:center;'> 38.7   </td><td class='td00' id='TBL-57-7-5' style='white-space:nowrap; text-align:center;'>   78      </td>
+</tr><tr id='TBL-57-8-' style='vertical-align:baseline;'><td class='td11' id='TBL-57-8-1' style='white-space:nowrap; text-align:left;'> <span class='mathjax-inline'>\(\vdots \)</span>         </td><td class='td10' id='TBL-57-8-2' style='white-space:nowrap; text-align:center;'>    <span class='mathjax-inline'>\(\vdots \)</span>     </td><td class='td00' id='TBL-57-8-3' style='white-space:nowrap; text-align:center;'>   <span class='mathjax-inline'>\(\vdots \)</span>     </td><td class='td00' id='TBL-57-8-4' style='white-space:nowrap; text-align:center;'>  <span class='mathjax-inline'>\(\vdots \)</span>    </td><td class='td00' id='TBL-57-8-5' style='white-space:nowrap; text-align:center;'>    <span class='mathjax-inline'>\(\vdots \)</span>     </td>
+</tr><tr id='TBL-57-9-' style='vertical-align:baseline;'><td class='td11' id='TBL-57-9-1' style='white-space:nowrap; text-align:left;'> Wisconsin  </td><td class='td10' id='TBL-57-9-2' style='white-space:nowrap; text-align:center;'>   2.6     </td><td class='td00' id='TBL-57-9-3' style='white-space:nowrap; text-align:center;'>  53     </td><td class='td00' id='TBL-57-9-4' style='white-space:nowrap; text-align:center;'> 10.8   </td><td class='td00' id='TBL-57-9-5' style='white-space:nowrap; text-align:center;'>   66      </td>
+</tr><tr id='TBL-57-10-' style='vertical-align:baseline;'><td class='td11' id='TBL-57-10-1' style='white-space:nowrap; text-align:left;'> Wyoming  </td><td class='td10' id='TBL-57-10-2' style='white-space:nowrap; text-align:center;'>   6.8     </td><td class='td00' id='TBL-57-10-3' style='white-space:nowrap; text-align:center;'>  161     </td><td class='td00' id='TBL-57-10-4' style='white-space:nowrap; text-align:center;'> 15.6   </td><td class='td00' id='TBL-57-10-5' style='white-space:nowrap; text-align:center;'>   60      </td></tr></table></div></div><div class='minipage' id='usarrests-is-a-dataset-that-is-built-into-the-r-programming-environment-it-contains-crime-statistics-in-arrests-per-residents-for-murder-assault-and-rape-in-each-of-the-us-states-in-also-given-is-the-percentage-of-the-population-living-in-urban-areas-thus-usarrests-is-a-fourcolumn-table-that-cannot-readily-be-visualised-on-a-twodimensional-surface'><a id='x14-63016r1'></a>
+<figcaption class='caption'><span class='id'>Table 12.1: </span><span class='content'><span class='cmtt-10x-x-109'>USArrests </span>is a dataset that is
+built into the <span class='cmtt-10x-x-109'>R </span>programming environment.
+It  contains  crime  statistics  (in  arrests
+per 100,000 residents) for murder, assault
+and  rape  in  each  of  the  50  US  states
+in  1973.  Also  given  is  the  percentage
+of  the  population  living  in  urban  areas.
+Thus,  <span class='cmtt-10x-x-109'>USArrests </span>is  a  four-column  table
+that  cannot  readily  be  visualised  on  a
+two-dimensional surface.
+</span></figcaption><!-- tex4ht:label?: x14-63016r1  -->                                       </div>
+<!-- l. 245 --><p class='indent'>   Before applying PCA to Table <a href='#usarrests-is-a-dataset-that-is-built-into-the-r-programming-environment-it-contains-crime-statistics-in-arrests-per-residents-for-murder-assault-and-rape-in-each-of-the-us-states-in-also-given-is-the-percentage-of-the-population-living-in-urban-areas-thus-usarrests-is-a-fourcolumn-table-that-cannot-readily-be-visualised-on-a-twodimensional-surface'>12.1<!-- tex4ht:ref: tab:USArrests  --></a>, it is useful to scale the variables to have the same variance.
+This ensures that they are given equal weight in the analysis. Applying PCA to the scaled data yields
+four principal components, the first two of which represent 62% and 25% of the total variance,
+respectively. Visualising the PCA results as a biplot:
+</p><!-- l. 252 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/USArrests.svg' style='width:50%' />                                        </div> <div class='minipage' id='pca-biplot-of-american-crime-statistics-the-grey-labels-mark-the-different-states-whereas-the-black-vectors-mark-the-crimes-and-the-percentage-of-the-population-that-lives-in-urban-areas-states-that-have-a-lot-of-crime-plot-on-the-left-hand-side-of-the-diagram-states-with-little-crime-plot-towards-the-right-heavily-urbanised-states-plot-at-the-top-of-the-diagram-rural-states-plot-near-the-bottom-'><a id='x14-63017r5'></a>
+<figcaption class='caption'><span class='id'>Figure 12.5:  </span><span class='content'>PCA  biplot  of  American  crime
+statistics.  The  grey  labels  mark  the  different
+states,  whereas  the  black  vectors  mark  the
+crimes and the percentage of the population that
+lives in urban areas. States that have a lot of
+crime plot on the left hand side of the diagram,
+states with little crime plot towards the right.
+Heavily urbanised states plot at the top of the
+diagram, rural states plot near the bottom.
+</span></figcaption><!-- tex4ht:label?: x14-63017r5  -->                                                              </div>
+<!-- l. 266 --><p class='indent'>   States that plot close together (such as West Virginia &amp; Vermont, or Arizona &amp; New York, etc.)
+have similar crime and urbanisation statistics. States that plot at opposite ends of the diagram (such
+as North Dakota &amp; Florida, or Mississippi &amp; California) have contrasting crime and/or urbanisation
+statistics. The vectors for murder, assault and rape all point in approximately the same direction,
+towards the left hand side of the diagram. This tells us that the crimes are all correlated with each
+other. So states that have a lot of assaults (such as Florida), also have a lot of rape and murder. States
+that plot on the right hand side of the diagram (such as North Dakota), have low crime statistics in all
+categories. The vector with the urban population (<span class='cmtt-10x-x-109'>UrbanPop</span>) is perpendicular to the crime
+vectors. This tells us that crime and degree of urbanisation are not correlated in the United
+States.
+   
+</p>
+   <h3 class='sectionHead' id='multidimensional-scaling'><span class='titlemark'>12.2   </span> <a id='x14-6400012.2'></a>Multidimensional Scaling</h3>
+<!-- l. 284 --><p class='noindent'>Multidimensional Scaling (MDS) is a multivariate <span class='cmbx-10x-x-109'>ordination </span>technique that is similar in many ways
+to PCA. MDS aims to extract two (or higher) dimensional ‘maps’ from tables of pairwise distances
+between objects. Let us illustrate the method with the synthetic dataset of Equation <a href='#x14-63001r1'>12.1<!-- tex4ht:ref: eq:X  --></a>. Using the
+Euclidean distance (<span class='mathjax-inline'>\(d[i,j]\)</span>, where <span class='mathjax-inline'>\(1\leq \{i,j\}\leq {3}\)</span>): </p><div class='mathjax-env mathjax-equation'>\begin{equation} d[i,j] = \sqrt {(a[i]-a[j])^2 + (b[i]-b[j])^2} \label {eq:euclidean} \end{equation}</div><p><a id='x14-64001r6'></a>
+<!-- l. 295 --></p><p class='noindent'>we can populate a <span class='mathjax-inline'>\({3}\times {3}\)</span> table of distances: </p><div class='mathjax-env mathjax-equation'>\begin{equation} d = {\begin {array}{@{}c@{}c@{}}&amp;\begin {array}{ccc}\overset {\textstyle \hphantom {\begin {matrix}1\\0\\19.2\\19.2\end {matrix}}}{1}&amp;\overset {\textstyle \hphantom {\begin {matrix}2\\19.2\\0\\6.3\end {matrix}}}{2}&amp;\overset {\textstyle \hphantom {\begin {matrix}3\\19.2\\6.3\\0\end {matrix}}}{3}\end {array}\\\begin {array}{c}\overset {\textstyle \hphantom {}}{1}\vphantom {019.219.21}\\2\vphantom {19.206.32}\\3\vphantom {19.26.303}\end {array}&amp;\left [\begin {array}{ccc}\overset {\textstyle \hphantom {\begin {matrix}1\\0\\19.2\\19.2\end {matrix}}}{0}\vphantom {019.219.21}&amp;\overset {\textstyle \hphantom {\begin {matrix}2\\19.2\\0\\6.3\end {matrix}}}{19.2}&amp;\overset {\textstyle \hphantom {\begin {matrix}3\\19.2\\6.3\\0\end {matrix}}}{19.2}\\19.2\vphantom {19.206.32}&amp;0&amp;6.3\\19.2\vphantom {19.26.303}&amp;6.3&amp;0\end {array}\right ]\end {array}} \label {eq:d} \end{equation}</div><p><a id='x14-64002r7'></a>
+<!-- l. 301 --></p><p class='indent'>   Table <a href='#x14-64002r7'>12.7<!-- tex4ht:ref: eq:d  --></a> has the following properties:
+                                                                                       
+                                                                                       
+</p><!-- l. 304 --><p class='indent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'><span class='cmbx-10x-x-109'>symmetry</span>: <span class='mathjax-inline'>\(d[i,j]=d[j,i]\)</span>; for example, the distance from sample 1 to 3 equals the distance from
+     sample 3 to 1.
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'><span class='cmbx-10x-x-109'>non-negativity</span>: <span class='mathjax-inline'>\(d[i,j]\geq {0}\)</span> and <span class='mathjax-inline'>\(d[i,j]=0\)</span> if <span class='mathjax-inline'>\(i=j\)</span>; for example, the distance between sample 2 and itself is zero.
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'><span class='cmbx-10x-x-109'>triangle inequality</span>: <span class='mathjax-inline'>\(d[i,j]+d[j,k]\geq {d[i,k]}\)</span>; for example, the sum of the distance from sample 2 to 1 and the
+     distance from sample 2 to 3 is 19.2 + 6.3 = 25.5, which is greater than the distance from
+     sample 1 to 3 (19.2).</dd></dl>
+<!-- l. 314 --><p class='indent'>   Given a table of this form, MDS reconstructs the original set of plot coordinates: </p><div class='mathjax-env mathjax-equation'>\begin{equation} m = {\begin {array}{@{}c@{}c@{}}&amp;\begin {array}{cc}\overset {\textstyle \hphantom {\begin {matrix}x\\12.6\\-6.3\\-6.3\end {matrix}}}{x}&amp;\overset {\textstyle \hphantom {\begin {matrix}y\\0\\-3.2\\3.2\end {matrix}}}{y}\end {array}\\\begin {array}{c}\overset {\textstyle \hphantom {}}{1}\vphantom {12.601}\\2\vphantom {-6.3-3.22}\\3\vphantom {-6.33.23}\end {array}&amp;\left [\begin {array}{cc}\overset {\textstyle \hphantom {\begin {matrix}x\\12.6\\-6.3\\-6.3\end {matrix}}}{12.6}\vphantom {12.601}&amp;\overset {\textstyle \hphantom {\begin {matrix}y\\0\\-3.2\\3.2\end {matrix}}}{0}\\-6.3\vphantom {-6.3-3.22}&amp;-3.2\\-6.3\vphantom {-6.33.23}&amp;3.2\end {array}\right ]\end {array}} \label {eq:m} \end{equation}</div><p><a id='x14-64006r8'></a>
+<!-- l. 321 --></p><p class='indent'>   Note that Equation <a href='#x14-64006r8'>12.8<!-- tex4ht:ref: eq:m  --></a> is identical to Equation <a href='#x14-63012r5'>12.5<!-- tex4ht:ref: eq:P  --></a> apart from the sign of the <span class='mathjax-inline'>\(x\)</span>-column. So in
+this example MDS is essentially identical to PCA. The only difference is that MDS takes a table of
+distances as input, whereas PCA uses the raw data. This makes MDS more flexible than PCA. As a
+second (non-trivial) example, consider the following table of pairwise distances between European
+cities:
+</p>
+<div class='center' id='table-of-road-distances-in-km-between-european-cities-the-full-dataset-comprises-cities'>
+<!-- l. 329 --><p class='noindent'>
+</p>
+<div class='tabular'> <table class='tabular' id='TBL-58'><colgroup id='TBL-58-1g'><col id='TBL-58-1' /></colgroup><colgroup id='TBL-58-2g'><col id='TBL-58-2' /><col id='TBL-58-3' /><col id='TBL-58-4' /><col id='TBL-58-5' /><col id='TBL-58-6' /><col id='TBL-58-7' /><col id='TBL-58-8' /></colgroup><tr id='TBL-58-1-' style='vertical-align:baseline;'><td class='td11' id='TBL-58-1-1' style='white-space:nowrap; text-align:center;'>          </td><td class='td11' id='TBL-58-1-2' style='white-space:nowrap; text-align:center;'> Athens  </td><td class='td11' id='TBL-58-1-3' style='white-space:nowrap; text-align:center;'> Barcelona  </td><td class='td11' id='TBL-58-1-4' style='white-space:nowrap; text-align:center;'> Brussels  </td><td class='td11' id='TBL-58-1-5' style='white-space:nowrap; text-align:center;'> <span class='mathjax-inline'>\(\ldots \)</span> </td><td class='td11' id='TBL-58-1-6' style='white-space:nowrap; text-align:center;'> Rome  </td><td class='td11' id='TBL-58-1-7' style='white-space:nowrap; text-align:center;'> Stockholm  </td><td class='td11' id='TBL-58-1-8' style='white-space:nowrap; text-align:center;'> Vienna  </td></tr><tr class='hline'><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr id='TBL-58-2-' style='vertical-align:baseline;'><td class='td11' id='TBL-58-2-1' style='white-space:nowrap; text-align:center;'> Athens </td><td class='td11' id='TBL-58-2-2' style='white-space:nowrap; text-align:center;'> 0 </td><td class='td11' id='TBL-58-2-3' style='white-space:nowrap; text-align:center;'> 3313 </td><td class='td11' id='TBL-58-2-4' style='white-space:nowrap; text-align:center;'> 2963 </td><td class='td11' id='TBL-58-2-5' style='white-space:nowrap; text-align:center;'> <span class='mathjax-inline'>\(\ldots \)</span> </td><td class='td11' id='TBL-58-2-6' style='white-space:nowrap; text-align:center;'> 817 </td><td class='td11' id='TBL-58-2-7' style='white-space:nowrap; text-align:center;'> 3927 </td><td class='td11' id='TBL-58-2-8' style='white-space:nowrap; text-align:center;'> 1991</td>
+</tr><tr id='TBL-58-3-' style='vertical-align:baseline;'><td class='td11' id='TBL-58-3-1' style='white-space:nowrap; text-align:center;'> Barcelona  </td><td class='td11' id='TBL-58-3-2' style='white-space:nowrap; text-align:center;'>  3313   </td><td class='td11' id='TBL-58-3-3' style='white-space:nowrap; text-align:center;'>     0       </td><td class='td11' id='TBL-58-3-4' style='white-space:nowrap; text-align:center;'>   1318    </td><td class='td11' id='TBL-58-3-5' style='white-space:nowrap; text-align:center;'> <span class='mathjax-inline'>\(\ldots \)</span> </td><td class='td11' id='TBL-58-3-6' style='white-space:nowrap; text-align:center;'>  1460  </td><td class='td11' id='TBL-58-3-7' style='white-space:nowrap; text-align:center;'>    2868      </td><td class='td11' id='TBL-58-3-8' style='white-space:nowrap; text-align:center;'>  1802   </td></tr><tr id='TBL-58-4-' style='vertical-align:baseline;'><td class='td11' id='TBL-58-4-1' style='white-space:nowrap; text-align:center;'> Brussels </td><td class='td11' id='TBL-58-4-2' style='white-space:nowrap; text-align:center;'> 2963 </td><td class='td11' id='TBL-58-4-3' style='white-space:nowrap; text-align:center;'> 1318 </td><td class='td11' id='TBL-58-4-4' style='white-space:nowrap; text-align:center;'> 0 </td><td class='td11' id='TBL-58-4-5' style='white-space:nowrap; text-align:center;'> <span class='mathjax-inline'>\(\ldots \)</span> </td><td class='td11' id='TBL-58-4-6' style='white-space:nowrap; text-align:center;'> 1511 </td><td class='td11' id='TBL-58-4-7' style='white-space:nowrap; text-align:center;'> 1616 </td><td class='td11' id='TBL-58-4-8' style='white-space:nowrap; text-align:center;'> 1175</td>
+</tr><tr id='TBL-58-5-' style='vertical-align:baseline;'><td class='td11' id='TBL-58-5-1' style='white-space:nowrap; text-align:center;'>     <span class='mathjax-inline'>\(\vdots \)</span>     </td><td class='td11' id='TBL-58-5-2' style='white-space:nowrap; text-align:center;'>    <span class='mathjax-inline'>\(\vdots \)</span>    </td><td class='td11' id='TBL-58-5-3' style='white-space:nowrap; text-align:center;'>     <span class='mathjax-inline'>\(\vdots \)</span>     </td><td class='td11' id='TBL-58-5-4' style='white-space:nowrap; text-align:center;'>    <span class='mathjax-inline'>\(\vdots \)</span>    </td><td class='td11' id='TBL-58-5-5' style='white-space:nowrap; text-align:center;'> <span class='mathjax-inline'>\(\ddots \)</span> </td><td class='td11' id='TBL-58-5-6' style='white-space:nowrap; text-align:center;'>   <span class='mathjax-inline'>\(\vdots \)</span>   </td><td class='td11' id='TBL-58-5-7' style='white-space:nowrap; text-align:center;'>     <span class='mathjax-inline'>\(\vdots \)</span>     </td><td class='td11' id='TBL-58-5-8' style='white-space:nowrap; text-align:center;'>    <span class='mathjax-inline'>\(\vdots \)</span>    </td>
+</tr><tr id='TBL-58-6-' style='vertical-align:baseline;'><td class='td11' id='TBL-58-6-1' style='white-space:nowrap; text-align:center;'>   Rome     </td><td class='td11' id='TBL-58-6-2' style='white-space:nowrap; text-align:center;'>   817    </td><td class='td11' id='TBL-58-6-3' style='white-space:nowrap; text-align:center;'>   1460     </td><td class='td11' id='TBL-58-6-4' style='white-space:nowrap; text-align:center;'>   1511    </td><td class='td11' id='TBL-58-6-5' style='white-space:nowrap; text-align:center;'> <span class='mathjax-inline'>\(\ldots \)</span> </td><td class='td11' id='TBL-58-6-6' style='white-space:nowrap; text-align:center;'>   0     </td><td class='td11' id='TBL-58-6-7' style='white-space:nowrap; text-align:center;'>    2707      </td><td class='td11' id='TBL-58-6-8' style='white-space:nowrap; text-align:center;'>  1209   </td>
+</tr><tr id='TBL-58-7-' style='vertical-align:baseline;'><td class='td11' id='TBL-58-7-1' style='white-space:nowrap; text-align:center;'> Stockholm  </td><td class='td11' id='TBL-58-7-2' style='white-space:nowrap; text-align:center;'>  3927   </td><td class='td11' id='TBL-58-7-3' style='white-space:nowrap; text-align:center;'>   2868     </td><td class='td11' id='TBL-58-7-4' style='white-space:nowrap; text-align:center;'>   1616    </td><td class='td11' id='TBL-58-7-5' style='white-space:nowrap; text-align:center;'> <span class='mathjax-inline'>\(\ldots \)</span> </td><td class='td11' id='TBL-58-7-6' style='white-space:nowrap; text-align:center;'>  2707  </td><td class='td11' id='TBL-58-7-7' style='white-space:nowrap; text-align:center;'>     0        </td><td class='td11' id='TBL-58-7-8' style='white-space:nowrap; text-align:center;'>  2105   </td>
+</tr><tr id='TBL-58-8-' style='vertical-align:baseline;'><td class='td11' id='TBL-58-8-1' style='white-space:nowrap; text-align:center;'>  Vienna    </td><td class='td11' id='TBL-58-8-2' style='white-space:nowrap; text-align:center;'>  1991   </td><td class='td11' id='TBL-58-8-3' style='white-space:nowrap; text-align:center;'>   1802     </td><td class='td11' id='TBL-58-8-4' style='white-space:nowrap; text-align:center;'>   1175    </td><td class='td11' id='TBL-58-8-5' style='white-space:nowrap; text-align:center;'> <span class='mathjax-inline'>\(\ldots \)</span> </td><td class='td11' id='TBL-58-8-6' style='white-space:nowrap; text-align:center;'>  1209  </td><td class='td11' id='TBL-58-8-7' style='white-space:nowrap; text-align:center;'>    2105      </td><td class='td11' id='TBL-58-8-8' style='white-space:nowrap; text-align:center;'>    0      </td></tr></table></div>
+<a id='x14-64007r2'></a>
+<figcaption class='caption'><span class='id'>Table 12.2: </span><span class='content'>Table of road distances (in km) between European cities. The full dataset comprises
+21 cities.
+</span></figcaption><!-- tex4ht:label?: x14-64007r2  -->
+</div>
+<!-- l. 346 --><p class='indent'>   Plugging this table into an MDS algorithm produces the following output:
+</p><!-- l. 349 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/eurodist.svg' style='width:40%' />                               </div> <div class='minipage' id='mds-configuration-of-the-european-city-distance-data-tableref-tabeurodist-cities-such-as-lyon-and-geneva-that-are-close-together-in-the-real-world-plot-close-together-on-the-mds-configuration-and-cities-such-as-stockholm-and-athens-that-are-far-apart-in-the-real-world-plot-on-opposite-ends-of-the-mds-configuration-whilst-the-mds-configuration-preserves-the-distances-it-does-not-preserve-the-orientation-of-the-cities-in-this-figure-the-yaxis-has-been-flipped-and-the-city-locations-are-rotated-in-a-clockwise-sense-compared-to-the-real-map-of-europe-'><a id='x14-64008r6'></a>
+<figcaption class='caption'><span class='id'>Figure 12.6:  </span><span class='content'>MDS  configuration  of  the  European  city
+distance  data  (Table <a href='#table-of-road-distances-in-km-between-european-cities-the-full-dataset-comprises-cities'>12.2<!-- tex4ht:ref: tab:eurodist  --></a>).  Cities  (such  as  Lyon  and
+Geneva) that are close together in the real world plot close
+together on the MDS configuration. And cities (such as
+Stockholm and Athens) that are far apart in the real world
+plot on opposite ends of the MDS configuration. Whilst
+the MDS configuration preserves the distances, it does not
+preserve the orientation of the cities. In this figure, the
+y-axis has been flipped, and the city locations are rotated
+<span class='mathjax-inline'>\(\sim \)\(15^\circ \)</span> in a clockwise sense compared to the real map of Europe.
+</span></figcaption><!-- tex4ht:label?: x14-64008r6  -->                                                                           </div>
+<!-- l. 366 --><p class='indent'>   We can measure the distances between the cities on the MDS map (in cm, inches or any other unit)
+and plot them against the input distances (in km) from Table <a href='#table-of-road-distances-in-km-between-european-cities-the-full-dataset-comprises-cities'>12.2<!-- tex4ht:ref: tab:eurodist  --></a>. This produces a so-called
+<span class='cmbx-10x-x-109'>Shepard plot</span>:
+                                                                                       
+                                                                                       
+</p><!-- l. 371 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/Shepard.svg' style='width:30%' />                      </div> <div class='minipage' id='the-shepard-plot-of-the-european-city-distances-shows-a-good-agreement-between-the-true-input-distances-from-tableref-tabeurodist-xaxis-and-the-fitted-distances-measured-on-the-mds-configuration-of-figureref-figeurodist-yaxis-there-are-cities-in-the-dataset-resulting-in-pairwise-distances-hence-there-are-data-points-on-this-scatter-plot-most-of-the-scatter-of-the-data-around-the-best-fit-line-is-caused-by-the-fact-that-the-input-data-are-road-distances-which-do-not-perfectly-agree-with-the-straight-line-map-distances-'><a id='x14-64009r7'></a>
+<figcaption class='caption'><span class='id'>Figure 12.7:  </span><span class='content'>The  Shepard  plot  of  the  European  city  distances
+shows a good agreement between the true input distances from
+Table <a href='#table-of-road-distances-in-km-between-european-cities-the-full-dataset-comprises-cities'>12.2<!-- tex4ht:ref: tab:eurodist  --></a> (x-axis) and the fitted distances measured on the MDS
+configuration of Figure <a href='#mds-configuration-of-the-european-city-distance-data-tableref-tabeurodist-cities-such-as-lyon-and-geneva-that-are-close-together-in-the-real-world-plot-close-together-on-the-mds-configuration-and-cities-such-as-stockholm-and-athens-that-are-far-apart-in-the-real-world-plot-on-opposite-ends-of-the-mds-configuration-whilst-the-mds-configuration-preserves-the-distances-it-does-not-preserve-the-orientation-of-the-cities-in-this-figure-the-yaxis-has-been-flipped-and-the-city-locations-are-rotated-in-a-clockwise-sense-compared-to-the-real-map-of-europe-'>12.6<!-- tex4ht:ref: fig:eurodist  --></a> (y-axis). There are 21 cities in the
+dataset, resulting in <span class='mathjax-inline'>\(21\times {20}/2=210\)</span> pairwise distances. Hence there are 210 data
+points on this scatter plot. Most of the scatter of the data around
+the best fit line is caused by the fact that the input data are <span class='cmti-10x-x-109'>road
+distances</span>, which do not perfectly agree with the straight line map
+distances.
+</span></figcaption><!-- tex4ht:label?: x14-64009r7  -->                                                                                       </div>
+<!-- l. 388 --><p class='indent'>   The scatter of the fitted data relative to the true distances can be quantified as the <span class='cmbx-10x-x-109'>Stress</span>:
+</p><div class='mathjax-env mathjax-equation'>\begin{equation} S = \sqrt {\frac {\sum _{i=1}^{n}\sum _{j=i+1}^{n}(f(d[i,j])-\delta [i,j])^2} {\sum _{i=1}^{n}\sum _{j=i+1}^{n}\delta [i,j]^2}} \label {eq:stress} \end{equation}</div><p><a id='x14-64010r9'></a>
+<!-- l. 396 --></p><p class='noindent'>where <span class='mathjax-inline'>\(d[i,j]\)</span> is the input distance between objects <span class='mathjax-inline'>\(i\)</span> and <span class='mathjax-inline'>\(j\)</span> (e.g., the Euclidean distance of Equation <a href='#x14-64001r6'>12.6<!-- tex4ht:ref: eq:euclidean  --></a>), <span class='mathjax-inline'>\(\delta [i,j]\)</span> is
+the fitted distance measured on the MDS configuration, and <span class='mathjax-inline'>\(f\)</span> is a monotonic transformation that
+essentially maps <span class='mathjax-inline'>\(d[i,j]\)</span> to the same scale as <span class='mathjax-inline'>\(\delta [i,j]\)</span>. The European city distance dataset is characterised by a Stress
+values of 7.5%, which corresponds to a ‘good’ fit:
+</p>
+<div class='center' id='rule-of-thumb-for-interpreting-the-goodness-of-fit-of-an-mds-configuration'>
+<!-- l. 404 --><p class='noindent'>
+</p>
+<div class='tabular'> <table class='tabular' id='TBL-59'><colgroup id='TBL-59-1g'><col id='TBL-59-1' /></colgroup><colgroup id='TBL-59-2g'><col id='TBL-59-2' /><col id='TBL-59-3' /><col id='TBL-59-4' /><col id='TBL-59-5' /><col id='TBL-59-6' /></colgroup><tr id='TBL-59-1-' style='vertical-align:baseline;'><td class='td11' id='TBL-59-1-1' style='white-space:nowrap; text-align:center;'> fit  </td><td class='td11' id='TBL-59-1-2' style='white-space:nowrap; text-align:center;'> poor  </td><td class='td11' id='TBL-59-1-3' style='white-space:nowrap; text-align:center;'> fair  </td><td class='td11' id='TBL-59-1-4' style='white-space:nowrap; text-align:center;'> good  </td><td class='td11' id='TBL-59-1-5' style='white-space:nowrap; text-align:center;'> excellent  </td><td class='td11' id='TBL-59-1-6' style='white-space:nowrap; text-align:center;'> perfect  </td>
+</tr><tr id='TBL-59-2-' style='vertical-align:baseline;'><td class='td11' id='TBL-59-2-1' style='white-space:nowrap; text-align:center;'>  S   </td><td class='td11' id='TBL-59-2-2' style='white-space:nowrap; text-align:center;'>  0.2   </td><td class='td11' id='TBL-59-2-3' style='white-space:nowrap; text-align:center;'> 0.1  </td><td class='td11' id='TBL-59-2-4' style='white-space:nowrap; text-align:center;'> 0.05  </td><td class='td11' id='TBL-59-2-5' style='white-space:nowrap; text-align:center;'>  0.025    </td><td class='td11' id='TBL-59-2-6' style='white-space:nowrap; text-align:center;'>   0     </td></tr></table>                               </div>
+<a id='x14-64011r3'></a>
+<figcaption class='caption'><span class='id'>Table 12.3: </span><span class='content'>Rule of thumb for interpreting the goodness of fit of an MDS configuration.
+</span></figcaption><!-- tex4ht:label?: x14-64011r3  -->
+</div>
+<!-- l. 414 --><p class='indent'>   So far we have only discussed the graphical output of MDS, but we have not yet explained how this
+output is produced. It turns out that there are several ways to do so. In its simplest form (<span class='cmbx-10x-x-109'>classical
+MDS</span>), the method consists of a simple sequence of matrix operations that are similar to
+the PCA algorithm outlined in Equations <a href='#x14-63004r2'>12.2<!-- tex4ht:ref: eq:XMY  --></a> – <a href='#x14-63012r5'>12.5<!-- tex4ht:ref: eq:P  --></a>. An alternative and more widely
+used approach (<span class='cmbx-10x-x-109'>nonmetric MDS</span>) uses an iterative gradient search algorithm to minimise
+Equation <a href='#x14-64010r9'>12.9<!-- tex4ht:ref: eq:stress  --></a>.
+</p><!-- l. 423 --><p class='indent'>   Nonmetric MDS is more flexible than classical MDS because it accommodates unconventional
+‘dissimilarity’ measures that do not necessarily have to behave like conventional distances. So instead
+of physical distances expressed in kilometres or miles, we can also use MDS to interpret differences in
+chemical concentration, density, degree of correlation, and many other numerical quantities. Consider,
+for example, the detrital zircon U–Pb geochronology data of Section <a href='geostatsch9.html#nonparametric-tests'>9.8<!-- tex4ht:ref: sec:nonparametric  --></a>. Figure <a href='geostatsch9.html#the-twosample-kolmogorovsmirnov-statistic-is-the-maximum-vertical-distance-between-two-ecdfs-this-example-compares-the-cumulative-distributions-of-detrital-zircon-upb-ages-from-the-yellow-river-with-detrital-zircon-upb-ages-from-a-sand-dune-in-the-adjacent-mu-us-desert-the-ksdistance-is-'>9.12<!-- tex4ht:ref: fig:KS  --></a> showed that we
+can express the ‘dissimilarity’ between two U–Pb age spectra using the Kolmogorov-Smirnov
+(K-S) statistic. Repeating this exercise for a collection of 13 samples yields a <span class='mathjax-inline'>\(13\times {13}\)</span> matrix of K-S
+values:
+</p>
+   <div class='mathjax-env mathjax-equation'>\begin{equation} d = {\begin {array}{@{}c@{}c@{}}&amp;\begin {array}{ccccccccccccc}\overset {\textstyle \hphantom {\begin {matrix}1\\0\\14\\33\\27\\18\\14\\15\\22\\48\\32\\42\\37\\40\end {matrix}}}{1}&amp;\overset {\textstyle \hphantom {\begin {matrix}2\\14\\0\\36\\33\\16\\14\\15\\24\\46\\32\\47\\42\\43\end {matrix}}}{2}&amp;\overset {\textstyle \hphantom {\begin {matrix}3\\33\\36\\0\\19\\24\\44\\47\\55\\17\\10\\13\\12\\8\end {matrix}}}{3}&amp;\overset {\textstyle \hphantom {\begin {matrix}4\\27\\33\\19\\0\\20\\38\\41\\48\\28\\14\\21\\17\\16\end {matrix}}}{4}&amp;\overset {\textstyle \hphantom {\begin {matrix}\boxed {5}\\18\\16\\24\\20\\0\\22\\24\\33\\31\\20\\33\\28\\\boxed {30}\end {matrix}}}{\boxed {5}}&amp;\overset {\textstyle \hphantom {\begin {matrix}6\\14\\14\\44\\38\\22\\0\\14\\24\\52\\41\\52\\48\\49\end {matrix}}}{6}&amp;\overset {\textstyle \hphantom {\begin {matrix}7\\15\\15\\47\\41\\24\\14\\0\\16\\51\\43\\54\\49\\52\end {matrix}}}{7}&amp;\overset {\textstyle \hphantom {\begin {matrix}8\\22\\24\\55\\48\\33\\24\\16\\0\\61\\53\\63\\59\\62\end {matrix}}}{8}&amp;\overset {\textstyle \hphantom {\begin {matrix}9\\48\\46\\17\\28\\31\\52\\51\\61\\0\\20\\22\\18\\16\end {matrix}}}{9}&amp;\overset {\textstyle \hphantom {\begin {matrix}10\\32\\32\\10\\14\\20\\41\\43\\53\\20\\0\\17\\15\\13\end {matrix}}}{10}&amp;\overset {\textstyle \hphantom {\begin {matrix}L\\42\\47\\13\\21\\33\\52\\54\\63\\22\\17\\0\\10\\11\end {matrix}}}{L}&amp;\overset {\textstyle \hphantom {\begin {matrix}T\\37\\42\\12\\17\\28\\48\\49\\59\\18\\15\\10\\0\\7\end {matrix}}}{T}&amp;\overset {\textstyle \hphantom {\begin {matrix}\boxed {Y}\\40\\43\\8\\16\\\boxed {30}\\49\\52\\62\\16\\13\\11\\7\\0\end {matrix}}}{\boxed {Y}}\end {array}\\\begin {array}{c}\overset {\textstyle \hphantom {}}{1}\vphantom {01433271814152248324237401}\\2\vphantom {14036331614152446324742432}\\3\vphantom {3336019244447551710131283}\\4\vphantom {27331902038414828142117164}\\\boxed {5}\vphantom {18162420022243331203328\boxed {30}\boxed {5}}\\6\vphantom {14144438220142452415248496}\\7\vphantom {15154741241401651435449527}\\8\vphantom {22245548332416061536359628}\\9\vphantom {48461728315251610202218169}\\10\vphantom {323210142041435320017151310}\\L\vphantom {4247132133525463221701011L}\\T\vphantom {374212172848495918151007T}\\\boxed {Y}\vphantom {4043816\boxed {30}49526216131170\boxed {Y}}\end {array}&amp;\left [\begin {array}{ccccccccccccc}\overset {\textstyle \hphantom {\begin {matrix}1\\0\\14\\33\\27\\18\\14\\15\\22\\48\\32\\42\\37\\40\end {matrix}}}{0}\vphantom {01433271814152248324237401}&amp;\overset {\textstyle \hphantom {\begin {matrix}2\\14\\0\\36\\33\\16\\14\\15\\24\\46\\32\\47\\42\\43\end {matrix}}}{14}&amp;\overset {\textstyle \hphantom {\begin {matrix}3\\33\\36\\0\\19\\24\\44\\47\\55\\17\\10\\13\\12\\8\end {matrix}}}{33}&amp;\overset {\textstyle \hphantom {\begin {matrix}4\\27\\33\\19\\0\\20\\38\\41\\48\\28\\14\\21\\17\\16\end {matrix}}}{27}&amp;\overset {\textstyle \hphantom {\begin {matrix}\boxed {5}\\18\\16\\24\\20\\0\\22\\24\\33\\31\\20\\33\\28\\\boxed {30}\end {matrix}}}{18}&amp;\overset {\textstyle \hphantom {\begin {matrix}6\\14\\14\\44\\38\\22\\0\\14\\24\\52\\41\\52\\48\\49\end {matrix}}}{14}&amp;\overset {\textstyle \hphantom {\begin {matrix}7\\15\\15\\47\\41\\24\\14\\0\\16\\51\\43\\54\\49\\52\end {matrix}}}{15}&amp;\overset {\textstyle \hphantom {\begin {matrix}8\\22\\24\\55\\48\\33\\24\\16\\0\\61\\53\\63\\59\\62\end {matrix}}}{22}&amp;\overset {\textstyle \hphantom {\begin {matrix}9\\48\\46\\17\\28\\31\\52\\51\\61\\0\\20\\22\\18\\16\end {matrix}}}{48}&amp;\overset {\textstyle \hphantom {\begin {matrix}10\\32\\32\\10\\14\\20\\41\\43\\53\\20\\0\\17\\15\\13\end {matrix}}}{32}&amp;\overset {\textstyle \hphantom {\begin {matrix}L\\42\\47\\13\\21\\33\\52\\54\\63\\22\\17\\0\\10\\11\end {matrix}}}{42}&amp;\overset {\textstyle \hphantom {\begin {matrix}T\\37\\42\\12\\17\\28\\48\\49\\59\\18\\15\\10\\0\\7\end {matrix}}}{37}&amp;\overset {\textstyle \hphantom {\begin {matrix}\boxed {Y}\\40\\43\\8\\16\\\boxed {30}\\49\\52\\62\\16\\13\\11\\7\\0\end {matrix}}}{40}\\14\vphantom {14036331614152446324742432}&amp;0&amp;36&amp;33&amp;16&amp;14&amp;15&amp;24&amp;46&amp;32&amp;47&amp;42&amp;43\\33\vphantom {3336019244447551710131283}&amp;36&amp;0&amp;19&amp;24&amp;44&amp;47&amp;55&amp;17&amp;10&amp;13&amp;12&amp;8\\27\vphantom {27331902038414828142117164}&amp;33&amp;19&amp;0&amp;20&amp;38&amp;41&amp;48&amp;28&amp;14&amp;21&amp;17&amp;16\\18\vphantom {18162420022243331203328\boxed {30}\boxed {5}}&amp;16&amp;24&amp;20&amp;0&amp;22&amp;24&amp;33&amp;31&amp;20&amp;33&amp;28&amp;\boxed {30}\\14\vphantom {14144438220142452415248496}&amp;14&amp;44&amp;38&amp;22&amp;0&amp;14&amp;24&amp;52&amp;41&amp;52&amp;48&amp;49\\15\vphantom {15154741241401651435449527}&amp;15&amp;47&amp;41&amp;24&amp;14&amp;0&amp;16&amp;51&amp;43&amp;54&amp;49&amp;52\\22\vphantom {22245548332416061536359628}&amp;24&amp;55&amp;48&amp;33&amp;24&amp;16&amp;0&amp;61&amp;53&amp;63&amp;59&amp;62\\48\vphantom {48461728315251610202218169}&amp;46&amp;17&amp;28&amp;31&amp;52&amp;51&amp;61&amp;0&amp;20&amp;22&amp;18&amp;16\\32\vphantom {323210142041435320017151310}&amp;32&amp;10&amp;14&amp;20&amp;41&amp;43&amp;53&amp;20&amp;0&amp;17&amp;15&amp;13\\42\vphantom {4247132133525463221701011L}&amp;47&amp;13&amp;21&amp;33&amp;52&amp;54&amp;63&amp;22&amp;17&amp;0&amp;10&amp;11\\37\vphantom {374212172848495918151007T}&amp;42&amp;12&amp;17&amp;28&amp;48&amp;49&amp;59&amp;18&amp;15&amp;10&amp;0&amp;7\\40\vphantom {4043816\boxed {30}49526216131170\boxed {Y}}&amp;43&amp;8&amp;16&amp;\boxed {30}&amp;49&amp;52&amp;62&amp;16&amp;13&amp;11&amp;7&amp;0\end {array}\right ]\end {array}} \label {eq:DZd} \end{equation}</div><p><a id='x14-64012r10'></a>
+<!-- l. 441 --></p><p class='noindent'>where the K-S values have been multiplied with 100 to remove the decimal points. Square boxes mark
+the two samples shown in Figure <a href='geostatsch9.html#the-twosample-kolmogorovsmirnov-statistic-is-the-maximum-vertical-distance-between-two-ecdfs-this-example-compares-the-cumulative-distributions-of-detrital-zircon-upb-ages-from-the-yellow-river-with-detrital-zircon-upb-ages-from-a-sand-dune-in-the-adjacent-mu-us-desert-the-ksdistance-is-'>9.12<!-- tex4ht:ref: fig:KS  --></a>. Equation <a href='#x14-64012r10'>12.10<!-- tex4ht:ref: eq:DZd  --></a> is a symmetric matrix containing positive
+values and a zero diagonal. It fulfils the requirements for MDS analysis:
+                                                                                       
+                                                                                       
+</p><!-- l. 447 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/DZmds.svg' style='width:40%' />                               </div> <div class='minipage' id='mds-configuration-of-the-detrital-zircon-upb-data-samples-that-have-similar-age-distributions-such-as-y-and-t-are-characterised-by-low-ks-statistics-eg-dyt-and-plot-close-together-samples-that-have-greatly-differing-age-distributions-such-as-l-and-are-characterised-by-high-ks-statistics-eg-dl-and-plot-far-apart-on-the-mds-map-'><a id='x14-64013r8'></a>
+<figcaption class='caption'><span class='id'>Figure 12.8:  </span><span class='content'>MDS  configuration  of  the  detrital  zircon
+U–Pb data. Samples that have similar age distributions
+(such  as  ‘Y’  and  ‘T’)  are  characterised  by  low  K-S
+statistics (e.g., <span class='mathjax-inline'>\(d[Y,T]=0.07\)</span>) and plot close together. Samples that
+have greatly differing age distributions (such as ‘L’ and
+‘8’) are characterised by high K-S statistics (e.g., <span class='mathjax-inline'>\(d[L,8]=0.63\)</span>) and
+plot far apart on the MDS map.
+</span></figcaption><!-- tex4ht:label?: x14-64013r8  -->                                                                           </div>
+   
+   <h3 class='sectionHead' id='kmeans-clustering'><span class='titlemark'>12.3   </span> <a id='x14-6500012.3'></a>K-means clustering</h3>
+<!-- l. 464 --><p class='noindent'>K-means clustering is an unsupervised learning algorithm that tries to group data based on their
+similarity. As the name suggests, the method requires that we pre-specify the number of clusters (<span class='mathjax-inline'>\(k\)</span>) to
+be found in the dataset. We will introduce this algorithm using a simple 2-dimensional
+dataset:
+</p><!-- l. 470 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/kmeans1.svg' style='width:25%' />                  </div> <div class='minipage' id='a-twodimensional-dataset-to-illustrate-the-kmeans-clustering-algorithm-there-are-data-points-in-this-first-exercise-we-will-try-to-classify-them-into-three-groups'><a id='x14-65001r9'></a>
+<figcaption class='caption'><span class='id'>Figure 12.9:  </span><span class='content'>A  two-dimensional  dataset  to  illustrate  the  k-means
+clustering algorithm. There are 150 data points. In this first exercise we
+will try to classify them into three groups.
+</span></figcaption><!-- tex4ht:label?: x14-65001r9  -->                                                                                              </div>
+<!-- l. 480 --><p class='indent'>   The k-means algorithm then proceeds as follows:
+</p><!-- l. 483 --><p class='indent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>Randomly select three data points from the dataset and designate them as the centroids
+     of three clusters:
+     <!-- l. 486 --><p class='noindent'></p><div class='minipage'><img alt='PIC' class='graphics' src='../figures/kmeans2.svg' style='width:23.5%' />                        </div> <div class='minipage' id='data-points-and-were-randomly-selected-from-the-dataset-and-assigned-as-the-centroids-of-clusters-circle-triangle-and-cross'><a id='x14-65003r10'></a>
+<figcaption class='caption'><span class='id'>Figure 12.10: </span><span class='content'>Data points 48, 100 and 130 were randomly selected
+from the dataset and assigned as the centroids of clusters 1 (circle),
+2 (triangle) and 3 (cross).
+</span></figcaption><!-- tex4ht:label?: x14-65003r10  -->                                                                                        </div>
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>Reassign each data point to the cluster whose centroid is closest to it:
+     <!-- l. 499 --><p class='noindent'></p><div class='minipage'><img alt='PIC' class='graphics' src='../figures/kmeans3.svg' style='width:23.5%' />                        </div> <div class='minipage' id='replace-each-of-the-question-marks-in-figureref-figkmeans-with-the-symbol-circle-triangle-or-cross-that-is-closest-to-it-using-the-euclidean-distance-of-equationref-eqeuclidean'><a id='x14-65005r11'></a>
+<figcaption class='caption'><span class='id'>Figure 12.11: </span><span class='content'>Replace each of the question marks in Figure <a href='#data-points-and-were-randomly-selected-from-the-dataset-and-assigned-as-the-centroids-of-clusters-circle-triangle-and-cross'>12.10<!-- tex4ht:ref: fig:kmeans2  --></a>
+with the symbol (circle, triangle or cross) that is closest to it, using
+the Euclidean distance of Equation <a href='#x14-64001r6'>12.6<!-- tex4ht:ref: eq:euclidean  --></a>.
+</span></figcaption><!-- tex4ht:label?: x14-65005r11  -->                                                                                        </div>
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>Calculate a new centroid for each cluster:
+     <!-- l. 512 --><p class='noindent'></p><div class='minipage'><img alt='PIC' class='graphics' src='../figures/kmeans4.svg' style='width:23.5%' />                        </div> <div class='minipage' id='the-grey-symbols-are-the-same-as-the-black-symbols-in-figureref-figkmeans-the-black-symbols-are-the-average-xypositions-of-all-the-samples-within-each-cluster-these-are-different-than-the-previous-values-shown-in-figureref-figkmeans-the-new-values-form-the-centroids-of-the-clusters-that-will-be-used-in-the-next-iteration-of-the-kmeans-algorithm'><a id='x14-65007r12'></a>
+<figcaption class='caption'><span class='id'>Figure 12.12: </span><span class='content'>The grey symbols are the same as the black symbols
+in Figure <a href='#replace-each-of-the-question-marks-in-figureref-figkmeans-with-the-symbol-circle-triangle-or-cross-that-is-closest-to-it-using-the-euclidean-distance-of-equationref-eqeuclidean'>12.11<!-- tex4ht:ref: fig:kmeans3  --></a>. The black symbols are the average <span class='mathjax-inline'>\(\{x,y\}\)</span>-positions of
+all the samples within each cluster. These are different than the
+previous values shown in Figure <a href='#data-points-and-were-randomly-selected-from-the-dataset-and-assigned-as-the-centroids-of-clusters-circle-triangle-and-cross'>12.10<!-- tex4ht:ref: fig:kmeans2  --></a>. The new values form the
+centroids of the clusters that will be used in the next iteration of
+the k-means algorithm.
+</span></figcaption><!-- tex4ht:label?: x14-65007r12  -->                                                                                        </div>
+                                                                                       
+                                                                                       
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>Repeat steps 2 and 3 until convergence is achieved:
+     <!-- l. 528 --><p class='noindent'></p><div class='minipage'><img alt='PIC' class='graphics' src='../figures/kmeans5.svg' style='width:23.5%' />                        </div> <div class='minipage' id='final-classification-of-the-data-each-of-the-data-points-has-been-assigned-to-one-of-the-three-clusters-whose-centroids-are-marked-as-large-and-bold-symbols'><a id='x14-65009r13'></a>
+<figcaption class='caption'><span class='id'>Figure 12.13: </span><span class='content'>Final classification of the data. Each of the 150 data
+points has been assigned to one of the three clusters whose centroids
+are marked as large and bold symbols.
+</span></figcaption><!-- tex4ht:label?: x14-65009r13  -->                                                                                        </div>
+     </dd></dl>
+<!-- l. 540 --><p class='indent'>   The k-means algorithm can easily be generalised from two to more dimensions because the
+Euclidean distance (Equation <a href='#x14-64001r6'>12.6<!-- tex4ht:ref: eq:euclidean  --></a>) can easily be generalised to any number of dimensions.
+</p><!-- l. 545 --><p class='indent'>   The k-means algorithm is an unsupervised learning algorithm. This means that it is meant to be
+applied to data for which we do not know the correct classification. However, to get an idea of the
+success rate of the algorithm, it is useful to apply it to a dataset for which we do know the correct
+answer. One dataset that is particularly useful for this purpose was first introduced to
+statistics by R.A. Fisher. The dataset contains the measurements in centimetres of the
+sepal length and width, plus the petal length and width of 50 flowers from 3 species of
+iris:
+</p><!-- l. 555 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/Iris.svg' style='width:60%' />                                                </div> <div class='minipage' id='twodimensional-marginal-distributions-of-ra-fishers-iris-dataset-which-comprises-four-variables-measured-in-different-flowers-belonging-to-three-different-species-setosa-circles-versicolor-triangles-and-virginica-crosses-the-twodimensional-dataset-of-figuresref-figkmeansref-figkmeans-was-derived-from-panel-which-sets-out-petal-width-against-sepal-width-the-classification-shown-in-figureref-figkmeans-does-a-decent-job-at-classifying-the-flowers-into-three-groups-but-the-classification-is-not-perfect-for-example-the-flower-in-the-lower-left-corner-of-panel-belongs-to-setosa-but-was-incorrectly-classified-as-versicolor-in-figureref-figkmeans-'><a id='x14-65010r14'></a>
+<figcaption class='caption'><span class='id'>Figure 12.14:          </span><span class='content'>Two-dimensional
+marginal distributions of R.A. Fisher’s
+iris  dataset,  which  comprises  four
+variables  measured  in  150  different
+flowers  belonging  to  three  different
+species:   <span class='cmti-10x-x-109'>setosa   </span>(circles),   <span class='cmti-10x-x-109'>versicolor</span>
+(triangles) and <span class='cmti-10x-x-109'>virginica </span>(crosses). The
+two-dimensional        dataset        of
+Figures <a href='#a-twodimensional-dataset-to-illustrate-the-kmeans-clustering-algorithm-there-are-data-points-in-this-first-exercise-we-will-try-to-classify-them-into-three-groups'>12.9<!-- tex4ht:ref: fig:kmeans1  --></a>–<a href='#final-classification-of-the-data-each-of-the-data-points-has-been-assigned-to-one-of-the-three-clusters-whose-centroids-are-marked-as-large-and-bold-symbols'>12.13<!-- tex4ht:ref: fig:kmeans5  --></a>  was  derived  from
+panel (4,2), which sets out petal width
+against sepal width. The classification
+shown in Figure <a href='#final-classification-of-the-data-each-of-the-data-points-has-been-assigned-to-one-of-the-three-clusters-whose-centroids-are-marked-as-large-and-bold-symbols'>12.13<!-- tex4ht:ref: fig:kmeans5  --></a> does a decent
+job at classifying the 150 flowers into
+three  groups  but  the  classification
+is   not   perfect.   For   example,   the
+flower  in  the  lower  left  corner  of
+panel (4,2) belongs to <span class='cmti-10x-x-109'>setosa </span>but was
+incorrectly  classified  as  <span class='cmti-10x-x-109'>versicolor  </span>in
+Figure <a href='#final-classification-of-the-data-each-of-the-data-points-has-been-assigned-to-one-of-the-three-clusters-whose-centroids-are-marked-as-large-and-bold-symbols'>12.13<!-- tex4ht:ref: fig:kmeans5  --></a>.
+</span></figcaption><!-- tex4ht:label?: x14-65010r14  -->                                                  </div>
+<!-- l. 575 --><p class='indent'>   We already know which iris species each of the 150 flowers belongs to. For the sake of illustration,
+we can ignore this information and apply the k-means algorithm to the four dimensional
+measurements. Afterwards, we can compare the resulting classification to the true species and visualise
+them on a <span class='mathjax-inline'>\(3\times {3}\)</span> contingency table:
+</p>
+<div class='center' id='classification-results-of-the-kmeans-algorithm-applied-to-fishers-iris-data'>
+<!-- l. 581 --><p class='noindent'>
+</p>
+                                                                                       
+                                                                                       
+<div class='tabular'> <table class='tabular' id='TBL-60'><colgroup id='TBL-60-1g'><col id='TBL-60-1' /></colgroup><colgroup id='TBL-60-2g'><col id='TBL-60-2' /><col id='TBL-60-3' /><col id='TBL-60-4' /></colgroup><tr id='TBL-60-1-' style='vertical-align:baseline;'><td class='td11' id='TBL-60-1-1' style='white-space:nowrap; text-align:center;'> cluster  </td><td class='td11' id='TBL-60-1-2' style='white-space:nowrap; text-align:center;'> setosa  </td><td class='td11' id='TBL-60-1-3' style='white-space:nowrap; text-align:center;'> versicolor  </td><td class='td11' id='TBL-60-1-4' style='white-space:nowrap; text-align:center;'> virginica  </td>
+</tr><tr class='hline'><td></td><td></td><td></td><td></td></tr><tr id='TBL-60-2-' style='vertical-align:baseline;'><td class='td11' id='TBL-60-2-1' style='white-space:nowrap; text-align:center;'>    1      </td><td class='td11' id='TBL-60-2-2' style='white-space:nowrap; text-align:center;'>   50    </td><td class='td11' id='TBL-60-2-3' style='white-space:nowrap; text-align:center;'>    0       </td><td class='td11' id='TBL-60-2-4' style='white-space:nowrap; text-align:center;'>    0       </td>
+</tr><tr id='TBL-60-3-' style='vertical-align:baseline;'><td class='td11' id='TBL-60-3-1' style='white-space:nowrap; text-align:center;'>    2      </td><td class='td11' id='TBL-60-3-2' style='white-space:nowrap; text-align:center;'>   0     </td><td class='td11' id='TBL-60-3-3' style='white-space:nowrap; text-align:center;'>    48      </td><td class='td11' id='TBL-60-3-4' style='white-space:nowrap; text-align:center;'>    14      </td>
+</tr><tr id='TBL-60-4-' style='vertical-align:baseline;'><td class='td11' id='TBL-60-4-1' style='white-space:nowrap; text-align:center;'>    3      </td><td class='td11' id='TBL-60-4-2' style='white-space:nowrap; text-align:center;'>   0     </td><td class='td11' id='TBL-60-4-3' style='white-space:nowrap; text-align:center;'>    2       </td><td class='td11' id='TBL-60-4-4' style='white-space:nowrap; text-align:center;'>    36      </td></tr></table>                                        </div>
+<a id='x14-65011r4'></a>
+<figcaption class='caption'><span class='id'>Table 12.4: </span><span class='content'>Classification results of the k-means algorithm applied to Fisher’s iris data.
+</span></figcaption><!-- tex4ht:label?: x14-65011r4  -->
+</div>
+<!-- l. 593 --><p class='indent'>   Table <a href='#classification-results-of-the-kmeans-algorithm-applied-to-fishers-iris-data'>12.4<!-- tex4ht:ref: tab:kmeansIris  --></a> shows that all flowers of the <span class='cmti-10x-x-109'>setosa </span>species were collected in the same group (cluster 1).
+This is not surprising when one considers that, in Figure <a href='#twodimensional-marginal-distributions-of-ra-fishers-iris-dataset-which-comprises-four-variables-measured-in-different-flowers-belonging-to-three-different-species-setosa-circles-versicolor-triangles-and-virginica-crosses-the-twodimensional-dataset-of-figuresref-figkmeansref-figkmeans-was-derived-from-panel-which-sets-out-petal-width-against-sepal-width-the-classification-shown-in-figureref-figkmeans-does-a-decent-job-at-classifying-the-flowers-into-three-groups-but-the-classification-is-not-perfect-for-example-the-flower-in-the-lower-left-corner-of-panel-belongs-to-setosa-but-was-incorrectly-classified-as-versicolor-in-figureref-figkmeans-'>12.14<!-- tex4ht:ref: fig:Iris  --></a>, the circle symbols form a distinct
+group in all the panels. 48 out of 50 <span class='cmti-10x-x-109'>versicolor </span>flowers were classified into the second cluster, with the
+remaining two flowers being misclassified into the third cluster. Finally, 36 out of 50 <span class='cmti-10x-x-109'>virginica </span>flowers
+were classified into the third cluster, whilst 14 ended up in cluster 2. The difficulty in separating the
+<span class='cmti-10x-x-109'>versicolor </span>and <span class='cmti-10x-x-109'>virginica </span>flowers is caused by the overlap between their four dimensional data clouds of
+measurements.
+   
+</p>
+   <h3 class='sectionHead' id='hierarchical-clustering'><span class='titlemark'>12.4   </span> <a id='x14-6600012.4'></a>Hierarchical clustering</h3>
+<!-- l. 608 --><p class='noindent'>The k-means clustering algorithm of Section <a href='#kmeans-clustering'>12.3<!-- tex4ht:ref: sec:kmeans  --></a> requires that we pre-specify the number of groups. It
+is not always obvious how to choose this number, although exercise <a href='geostatsch18.html#x20-1150033'>3<!-- tex4ht:ref: it:ex-withinss  --></a> of Chapter <a href='geostatsch18.html#unsupervised-learning2'>18.12<!-- tex4ht:ref: sec:ex-unsupervised  --></a> explores a
+method to help pick an optimal number of clusters. Hierarchical clustering is an alternative approach
+that builds a hierarchy from the bottom-up, and does not require the number of groups to be
+specified beforehand. Let us again use a simple 2-dimensional example to introduce the
+method:
+</p><!-- l. 617 --><p class='noindent'></p><div class='minipage'><div class='mathjax-env mathjax-equation*'>\begin{equation*} X = {\begin {array}{@{}c@{}c@{}}&amp;\begin {array}{cc}\overset {\textstyle \hphantom {\begin {matrix}x\\6\\91\\17\\20\\80\end {matrix}}}{x}&amp;\overset {\textstyle \hphantom {\begin {matrix}y\\90\\43\\95\\70\\6\end {matrix}}}{y}\end {array}\\\begin {array}{c}\overset {\textstyle \hphantom {}}{1}\vphantom {6901}\\2\vphantom {91432}\\3\vphantom {17953}\\4\vphantom {20704}\\5\vphantom {8065}\end {array}&amp;\left [\begin {array}{cc}\overset {\textstyle \hphantom {\begin {matrix}x\\6\\91\\17\\20\\80\end {matrix}}}{6}\vphantom {6901}&amp;\overset {\textstyle \hphantom {\begin {matrix}y\\90\\43\\95\\70\\6\end {matrix}}}{90}\\91\vphantom {91432}&amp;43\\17\vphantom {17953}&amp;95\\20\vphantom {20704}&amp;70\\80\vphantom {8065}&amp;6\end {array}\right ]\end {array}} \end{equation*}</div>                      </div> <div class='minipage'><img alt='PIC' class='graphics' src='../figures/hierarchical1.svg' style='width:25%' />                          </div> <div class='minipage' id='a-simple-bivariate-dataset-that-will-be-used-to-illustrate-the-hierarchical-clustering-algorithm'><a id='x14-66001r15'></a>
+<figcaption class='caption'><span class='id'>Figure 12.15:  </span><span class='content'>A  simple  bivariate  dataset  that
+will   be   used   to   illustrate   the   hierarchical
+clustering algorithm:
+</span></figcaption><!-- tex4ht:label?: x14-66001r15  -->                                                              </div>
+<!-- l. 631 --><p class='indent'>   The algorithm works as follows:
+</p><!-- l. 634 --><p class='indent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'><a id='x14-660021'></a> Put each data point in its own cluster and calculate the distances between them with
+     Equation <a href='#x14-64001r6'>12.6<!-- tex4ht:ref: eq:euclidean  --></a>. <div class='mathjax-env mathjax-equation*'>\begin{equation*} d = {\begin {array}{@{}c@{}c@{}}&amp;\begin {array}{ccccc}\overset {\textstyle \hphantom {\begin {matrix}1\\0\\97.1\\\boxed {12.1}\\24.4\\112\end {matrix}}}{1}&amp;\overset {\textstyle \hphantom {\begin {matrix}2\\97.1\\0\\90.4\\76.0\\38.6\end {matrix}}}{2}&amp;\overset {\textstyle \hphantom {\begin {matrix}3\\\boxed {12.1}\\90.4\\0\\25.2\\109\end {matrix}}}{3}&amp;\overset {\textstyle \hphantom {\begin {matrix}4\\24.4\\76.0\\25.2\\0\\87.7\end {matrix}}}{4}&amp;\overset {\textstyle \hphantom {\begin {matrix}5\\112\\38.6\\109\\87.7\\0\end {matrix}}}{5}\end {array}\\\begin {array}{c}\overset {\textstyle \hphantom {}}{1}\vphantom {097.1\boxed {12.1}24.41121}\\2\vphantom {97.1090.476.038.62}\\3\vphantom {\boxed {12.1}90.4025.21093}\\4\vphantom {24.476.025.2087.74}\\5\vphantom {11238.610987.705}\end {array}&amp;\left [\begin {array}{ccccc}\overset {\textstyle \hphantom {\begin {matrix}1\\0\\97.1\\\boxed {12.1}\\24.4\\112\end {matrix}}}{0}\vphantom {097.1\boxed {12.1}24.41121}&amp;\overset {\textstyle \hphantom {\begin {matrix}2\\97.1\\0\\90.4\\76.0\\38.6\end {matrix}}}{97.1}&amp;\overset {\textstyle \hphantom {\begin {matrix}3\\\boxed {12.1}\\90.4\\0\\25.2\\109\end {matrix}}}{\boxed {12.1}}&amp;\overset {\textstyle \hphantom {\begin {matrix}4\\24.4\\76.0\\25.2\\0\\87.7\end {matrix}}}{24.4}&amp;\overset {\textstyle \hphantom {\begin {matrix}5\\112\\38.6\\109\\87.7\\0\end {matrix}}}{112}\\97.1\vphantom {97.1090.476.038.62}&amp;0&amp;90.4&amp;76.0&amp;38.6\\\boxed {12.1}\vphantom {\boxed {12.1}90.4025.21093}&amp;90.4&amp;0&amp;25.2&amp;109\\24.4\vphantom {24.476.025.2087.74}&amp;76.0&amp;25.2&amp;0&amp;87.7\\112\vphantom {11238.610987.705}&amp;38.6&amp;109&amp;87.7&amp;0\end {array}\right ]\end {array}} \end{equation*}</div>
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>Identify the closest two clusters (corresponding to the boxed numbers in step <a href='#x14-660021'>1<!-- tex4ht:ref: it:hierachical1  --></a>) and join them
+     together.
+     <div class='minipage'><!-- l. 645 --><p class='noindent'><img alt='PIC' class='graphics' src='../figures/hierarchical2.svg' style='width:28.2%' />                              </p></div> <div class='minipage'><img alt='PIC' class='graphics' src='../figures/tree1.svg' style='width:28.2%' />                              </div> <div class='minipage' id='first-step-of-the-hierarchical-clustering-process-the-closest-two-samples-and-have-been-grouped-together-into-a-new-cluster-grey-line-left-the-results-can-also-be-visualised-as-a-tree-or-dendrogram-right-'><a id='x14-66004r16'></a>
+<figcaption class='caption'><span class='id'>Figure 12.16:   </span><span class='content'>First   step   of   the
+hierarchical clustering process. The
+closest two samples (1 and 3) have
+been  grouped  together  into  a  new
+cluster (grey line, left). The results
+can also be visualised as a tree or
+<span class='cmbx-10x-x-109'>dendrogram </span>(right).
+</span></figcaption><!-- tex4ht:label?: x14-66004r16  -->                                               </div>
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'><a id='x14-660053'></a> Calculate the distances between the remaining four clusters: <div class='mathjax-env mathjax-equation*'>\begin{equation*} d = {\begin {array}{@{}c@{}c@{}}&amp;\begin {array}{cccc}\overset {\textstyle \hphantom {\begin {matrix}13\\0\\97.1\\\boxed {25.2}\\112\end {matrix}}}{13}&amp;\overset {\textstyle \hphantom {\begin {matrix}2\\97.1\\0\\76.0\\38.6\end {matrix}}}{2}&amp;\overset {\textstyle \hphantom {\begin {matrix}4\\\boxed {25.2}\\76.0\\0\\87.7\end {matrix}}}{4}&amp;\overset {\textstyle \hphantom {\begin {matrix}5\\112\\38.6\\87.7\\0\end {matrix}}}{5}\end {array}\\\begin {array}{c}\overset {\textstyle \hphantom {}}{13}\vphantom {097.1\boxed {25.2}11213}\\2\vphantom {97.1076.038.62}\\4\vphantom {\boxed {25.2}76.0087.74}\\5\vphantom {11238.687.705}\end {array}&amp;\left [\begin {array}{cccc}\overset {\textstyle \hphantom {\begin {matrix}13\\0\\97.1\\\boxed {25.2}\\112\end {matrix}}}{0}\vphantom {097.1\boxed {25.2}11213}&amp;\overset {\textstyle \hphantom {\begin {matrix}2\\97.1\\0\\76.0\\38.6\end {matrix}}}{97.1}&amp;\overset {\textstyle \hphantom {\begin {matrix}4\\\boxed {25.2}\\76.0\\0\\87.7\end {matrix}}}{\boxed {25.2}}&amp;\overset {\textstyle \hphantom {\begin {matrix}5\\112\\38.6\\87.7\\0\end {matrix}}}{112}\\97.1\vphantom {97.1076.038.62}&amp;0&amp;76.0&amp;38.6\\\boxed {25.2}\vphantom {\boxed {25.2}76.0087.74}&amp;76.0&amp;0&amp;87.7\\112\vphantom {11238.687.705}&amp;38.6&amp;87.7&amp;0\end {array}\right ]\end {array}} \end{equation*}</div> where the distance
+                                                                                       
+                                                                                       
+     between cluster 13 (which groups samples 1 and 3) and the other points is calculated as
+     <div class='mathjax-block'>\[ d[13,i] = \max (d[1,i],d[3,i]) \mbox {~for~}i\in \{2,4,5\} \]</div>
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>Identify the closest two clusters (corresponding to the boxed numbers in step <a href='#x14-660053'>3<!-- tex4ht:ref: it:hierarchical2  --></a>) and join them
+     together.
+     <div class='minipage'><!-- l. 673 --><p class='noindent'><img alt='PIC' class='graphics' src='../figures/hierarchical3.svg' style='width:28.2%' />                              </p></div> <div class='minipage'><img alt='PIC' class='graphics' src='../figures/tree2.svg' style='width:28.2%' />                              </div> <div class='minipage' id='the-second-step-of-the-hierarchical-clustering-process-shown-as-a-scatter-plot-left-and-a-dendrogram-right-the-first-order-cluster-is-nested-inside-the-second-order-one-'><a id='x14-66007r17'></a>
+<figcaption class='caption'><span class='id'>Figure 12.17:  </span><span class='content'>The  second  step  of
+the  hierarchical  clustering  process
+shown as a scatter plot (left) and a
+dendrogram (right). The first order
+cluster is nested inside the second
+order one.
+</span></figcaption><!-- tex4ht:label?: x14-66007r17  -->                                               </div>
+     </dd><dt class='enumerate-enumitem'>
+   5. </dt><dd class='enumerate-enumitem'><a id='x14-660085'></a> Calculate the distance between the remaining three clusters: <div class='mathjax-env mathjax-equation*'>\begin{equation*} d = {\begin {array}{@{}c@{}c@{}}&amp;\begin {array}{ccc}\overset {\textstyle \hphantom {\begin {matrix}134\\0\\97.1\\112\end {matrix}}}{134}&amp;\overset {\textstyle \hphantom {\begin {matrix}2\\97.1\\0\\\boxed {38.6}\end {matrix}}}{2}&amp;\overset {\textstyle \hphantom {\begin {matrix}5\\112\\\boxed {38.6}\\0\end {matrix}}}{5}\end {array}\\\begin {array}{c}\overset {\textstyle \hphantom {}}{134}\vphantom {097.1112134}\\2\vphantom {97.10\boxed {38.6}2}\\5\vphantom {112\boxed {38.6}05}\end {array}&amp;\left [\begin {array}{ccc}\overset {\textstyle \hphantom {\begin {matrix}134\\0\\97.1\\112\end {matrix}}}{0}\vphantom {097.1112134}&amp;\overset {\textstyle \hphantom {\begin {matrix}2\\97.1\\0\\\boxed {38.6}\end {matrix}}}{97.1}&amp;\overset {\textstyle \hphantom {\begin {matrix}5\\112\\\boxed {38.6}\\0\end {matrix}}}{112}\\97.1\vphantom {97.10\boxed {38.6}2}&amp;0&amp;\boxed {38.6}\\112\vphantom {112\boxed {38.6}05}&amp;\boxed {38.6}&amp;0\end {array}\right ]\end {array}} \end{equation*}</div>
+     </dd><dt class='enumerate-enumitem'>
+   6. </dt><dd class='enumerate-enumitem'>Identify the two closest clusters (corresponding to the boxed numbers in step <a href='#x14-660085'>5<!-- tex4ht:ref: it:hierarchical3  --></a>) and join them
+     together:
+     <div class='minipage'><!-- l. 696 --><p class='noindent'><img alt='PIC' class='graphics' src='../figures/hierarchical4.svg' style='width:28.2%' />                              </p></div> <div class='minipage'><img alt='PIC' class='graphics' src='../figures/tree3.svg' style='width:28.2%' />                              </div> <div class='minipage' id='the-third-step-of-the-hierarchical-clustering-process-shown-as-a-scatter-plot-left-and-a-dendrogram-right-the-third-cluster-does-not-share-any-elements-with-the-first-two-clusters-'><a id='x14-66010r18'></a>
+<figcaption class='caption'><span class='id'>Figure 12.18:  </span><span class='content'>The  third  step  of
+the  hierarchical  clustering  process
+shown  as  a  scatter  plot  (left)  and
+a  dendrogram  (right).  The  third
+cluster does not share any elements
+with the first two clusters.
+</span></figcaption><!-- tex4ht:label?: x14-66010r18  -->                                               </div>
+     </dd><dt class='enumerate-enumitem'>
+   7. </dt><dd class='enumerate-enumitem'>The final iteration yields the following tree:
+     <div class='minipage'><!-- l. 712 --><p class='noindent'><img alt='PIC' class='graphics' src='../figures/hierarchicaltree.svg' style='width:32.9%' />                                    </p></div> <div class='minipage' id='final-results-of-the-hierarchical-cluster-analysis-the-tree-consists-of-four-nested-clusters-the-yaxis-has-units-of-distance-the-longer-the-branch-the-greater-the-difference-between-the-corresponding-clusters'><a id='x14-66012r19'></a>
+<figcaption class='caption'><span class='id'>Figure 12.19:  </span><span class='content'>Final  results  of  the  hierarchical  cluster
+analysis.  The  tree  consists  of  four  nested  clusters.  The
+y-axis has units of distance: the longer the branch, the
+greater the difference between the corresponding clusters.
+</span></figcaption><!-- tex4ht:label?: x14-66012r19  -->                                                                            </div>
+     </dd></dl>
+<!-- l. 723 --><p class='indent'>   Applying the same algorithm to Fisher’s iris datasets produces a tree with 150 ‘leaves’, each
+corresponding to a single flower:
+</p><!-- l. 726 --><p class='noindent' id='hierarchical-clustering-tree-of-ra-fishers-iris-data-labels-have-been-omitted-to-reduce-clutter-'><img alt='PIC' class='graphics' src='../figures/irishtree.svg' style='width:100%' /> <a id='x14-66013r20'></a>
+</p>
+<figcaption class='caption'><span class='id'>Figure 12.20: </span><span class='content'>Hierarchical clustering tree of R.A. Fisher’s iris data. Labels have been omitted
+to reduce clutter.
+</span></figcaption><!-- tex4ht:label?: x14-66013r20  --><p>
+   Recall that the ‘height’ of the tree corresponds to the maximum possible distance between points
+belonging to two different clusters. The height changes rapidly between one and three clusters,
+indicating that these correspond to the most significant bifurcations. So let us ‘cut down’ the tree at
+this level:
+<!-- l. 737 --></p><p class='noindent' id='cutting-the-tree-at-height-dashed-line-produces-a-simple-tree-with-three-branches-which-can-be-used-to-classify-the-iris-flowers-into-three-groups-'><img alt='PIC' class='graphics' src='../figures/irishtreecut.svg' style='width:100%' /> <a id='x14-66014r21'></a>
+</p>
+                                                                                       
+                                                                                       
+<figcaption class='caption'><span class='id'>Figure 12.21: </span><span class='content'>Cutting the tree at height=3.6 (dashed line) produces a simple tree with three
+branches, which can be used to classify the iris flowers into three groups.
+</span></figcaption><!-- tex4ht:label?: x14-66014r21  --><p>
+   Given that we know the species of all 150 iris flowers in the dataset, we can assess the performance
+using a contingency table, just like Table <a href='#classification-results-of-the-kmeans-algorithm-applied-to-fishers-iris-data'>12.4<!-- tex4ht:ref: tab:kmeansIris  --></a>:
+</p><div class='center' id='classification-results-of-the-hierarchical-clustering-algorithm-applied-to-fishers-iris-data'>
+<!-- l. 746 --><p class='noindent'>
+</p>
+<div class='tabular'> <table class='tabular' id='TBL-61'><colgroup id='TBL-61-1g'><col id='TBL-61-1' /></colgroup><colgroup id='TBL-61-2g'><col id='TBL-61-2' /><col id='TBL-61-3' /><col id='TBL-61-4' /></colgroup><tr id='TBL-61-1-' style='vertical-align:baseline;'><td class='td11' id='TBL-61-1-1' style='white-space:nowrap; text-align:center;'> cluster  </td><td class='td11' id='TBL-61-1-2' style='white-space:nowrap; text-align:center;'> setosa  </td><td class='td11' id='TBL-61-1-3' style='white-space:nowrap; text-align:center;'> versicolor  </td><td class='td11' id='TBL-61-1-4' style='white-space:nowrap; text-align:center;'> virginica  </td>
+</tr><tr class='hline'><td></td><td></td><td></td><td></td></tr><tr id='TBL-61-2-' style='vertical-align:baseline;'><td class='td11' id='TBL-61-2-1' style='white-space:nowrap; text-align:center;'>    1      </td><td class='td11' id='TBL-61-2-2' style='white-space:nowrap; text-align:center;'>   50    </td><td class='td11' id='TBL-61-2-3' style='white-space:nowrap; text-align:center;'>    0       </td><td class='td11' id='TBL-61-2-4' style='white-space:nowrap; text-align:center;'>    0       </td>
+</tr><tr id='TBL-61-3-' style='vertical-align:baseline;'><td class='td11' id='TBL-61-3-1' style='white-space:nowrap; text-align:center;'>    2      </td><td class='td11' id='TBL-61-3-2' style='white-space:nowrap; text-align:center;'>   0     </td><td class='td11' id='TBL-61-3-3' style='white-space:nowrap; text-align:center;'>    23      </td><td class='td11' id='TBL-61-3-4' style='white-space:nowrap; text-align:center;'>    49      </td>
+</tr><tr id='TBL-61-4-' style='vertical-align:baseline;'><td class='td11' id='TBL-61-4-1' style='white-space:nowrap; text-align:center;'>    3      </td><td class='td11' id='TBL-61-4-2' style='white-space:nowrap; text-align:center;'>   0     </td><td class='td11' id='TBL-61-4-3' style='white-space:nowrap; text-align:center;'>    27      </td><td class='td11' id='TBL-61-4-4' style='white-space:nowrap; text-align:center;'>    1       </td></tr></table>                                        </div>
+<a id='x14-66015r5'></a>
+<figcaption class='caption'><span class='id'>Table 12.5: </span><span class='content'>Classification results of the hierarchical clustering algorithm applied to Fisher’s iris
+data.
+</span></figcaption><!-- tex4ht:label?: x14-66015r5  -->
+</div>
+<!-- l. 758 --><p class='indent'>   The algorithm has done a good job at classifying <span class='cmti-10x-x-109'>setosa </span>and <span class='cmti-10x-x-109'>virginica </span>but struggles with
+<span class='cmti-10x-x-109'>versicolor</span>.
+                                                                                       
+                                                                                       
+</p>
+   <div class='footnotes'><a id='x14-63009x1'></a>
+<!-- l. 91 --><p class='noindent'><span class='footnote-mark'><a href='#fn1x209-bk' id='fn1x209'><sup class='textsuperscript'>1</sup></a></span><span class='cmr-9'>An alternative way to find principal components is via singular value decomposition.</span></p>                               </div>
+<!-- l. 1 --><div class='crosslinks'><p class='noindent'>[<a href='geostatsch13.html'>next</a>] [<a href='geostatsch11.html'>prev</a>] [<a href='geostatsch11.html#tailgeostatsch11.html'>prev-tail</a>] [<a href='geostatsch12.html'>front</a>] [<a href='index.html#geostatsch12.html'>up</a>] </p></div>
+<!-- l. 1 --><p class='indent'>   <a id='tailgeostatsch12.html'></a>  </p> 
+</body> 
+</html>

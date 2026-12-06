@@ -1,0 +1,409 @@
+<!DOCTYPE html> 
+<html lang='en-US' xml:lang='en-US'> 
+<head><title>11 Fractals and chaos</title> 
+<meta charset='utf-8' /> 
+<meta content='TeX4ht (https://tug.org/tex4ht/)' name='generator' /> 
+<meta content='width=device-width,initial-scale=1' name='viewport' /> 
+<link href='geostats.css' rel='stylesheet' type='text/css' /> 
+<meta content='geostats.tex' name='src' /> 
+<script>window.MathJax = { tex: { packages: {"[+]": ["tagformat"]}, tags: "ams", tagformat: { number: function (n) { var chapter = parseInt(document.title); return isNaN(chapter) ? String(n) : chapter + "." + n; } }, macros: { gap: "\\hspace{4pt}", tgap: "\\hspace{1pt}" } } }</script> 
+<script async='async' id='MathJax-script' src='https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js' type='text/javascript'></script>  
+</head><body>
+   <!-- l. 1 --><div class='crosslinks'><p class='noindent'>[<a href='geostatsch12.html'>next</a>] [<a href='geostatsch10.html'>prev</a>] [<a href='geostatsch10.html#tailgeostatsch10.html'>prev-tail</a>] [<a href='#tailgeostatsch11.html'>tail</a>] [<a href='index.html#geostatsch11.html'>up</a>] </p></div>
+   <h2 class='chapterHead' id='fractals-and-chaos'><span class='titlemark'>Chapter 11</span><br /><a id='x13-5700011'></a>Fractals and chaos</h2>
+<!-- l. 4 --><p class='noindent'>The United States Geological Survey (USGS) hosts a
+catalog<span class='footnote-mark'><a href='#fn1x166' id='fn1x166-bk'><sup class='textsuperscript'>1</sup></a></span><a id='x13-57001f1'></a>
+of global earthquakes. Here is a histogram of the 20,000 most recent earthquakes with magnitude 4.5 or
+greater, which was downloaded when this text was written.
+</p><!-- l. 11 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/recentquakes.svg' style='width:40%' />                               </div> <div class='minipage' id='histogram-for-recent-earthquakes-of-magnitude-from-the-usgs-earthquake-catalog'><a id='x13-57003r1'></a>
+<figcaption class='caption'><span class='id'>Figure 11.1: </span><span class='content'>Histogram for 20,000 recent earthquakes of
+magnitude <span class='mathjax-inline'>\(\geq {4.5}\)</span> from the USGS earthquake catalog.
+</span></figcaption><!-- tex4ht:label?: x13-57003r1  -->                                                                           </div>
+<!-- l. 20 --><p class='indent'>   This distribution is positively skewed (section <a href='geostatsch3.html#shape'>3.3<!-- tex4ht:ref: sec:shape  --></a>), and therefore has a similar appearance as the
+Ca/Mg distribution of Figure <a href='geostatsch2.html#kde-of-camg-ratio-measurements-even-though-all-the-measurements-are-strictly-positive-the-curve-extends-into-negative-data-space-'>2.11<!-- tex4ht:ref: fig:negativeKDE  --></a>. Recall that the skewness of the Ca/Mg distribution caused the
+mean and the median to be very different (Figure <a href='geostatsch3.html#kde-and-ecdf-of-the-camg-data-mean-median-mode-as-in-figureref-figlogkde-the-kde-and-its-mode-were-estimated-from-the-logtransformed-data-the-mean-is-strongly-affected-by-the-long-tail-of-large-outliers-it-is-times-greater-than-the-mode-only-out-of-catchments-are-larger-than-the-mean-of-the-distribution-and-only-is-smaller-than-the-mode'>3.2<!-- tex4ht:ref: fig:CaMglocation  --></a>). This problem was solved by a simple
+logarithmic transformation (Figure <a href='geostatsch2.html#a-kde-of-the-camg-ratio-measurements-after-applying-a-logarithmic-transformation-note-how-the-distribution-has-become-more-symmetric-compared-to-the-linear-scale-of-figureref-fignegativekde-b-the-same-kde-mapped-back-to-the-linear-scale-unlike-figureref-fignegativekde-the-mapped-distribution-does-not-cross-over-into-negative-values-'>2.12<!-- tex4ht:ref: fig:logKDE  --></a>). After taking logs, the skewed distribution of Ca/Mg ratios
+became symmetric (section <a href='geostatsch2.html#data-transformations'>2.4<!-- tex4ht:ref: sec:transformations  --></a>). In fact, we could apply a <span class='mathjax-inline'>\(\chi ^2\)</span>- or Kolmogorov-Smirnov test to show that
+the log of the Ca/Mg ratios follows a normal distribution. This type of skewed distribution, which
+becomes normal after taking logarithms, is called a <span class='cmbx-10x-x-109'>lognormal </span>distribution. Let’s see if this procedure
+also works for the earthquake data:
+</p><!-- l. 34 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/recentlogquakes.svg' style='width:40%' />                               </div> <div class='minipage' id='the-histogram-of-the-logarithm-of-the-earthquakes-in-figureref-figrecentquakes-is-still-positively-skewed'><a id='x13-57004r2'></a>
+<figcaption class='caption'><span class='id'>Figure 11.2: </span><span class='content'>The histogram of the logarithm of the 20,000
+earthquakes in Figure <a href='#histogram-for-recent-earthquakes-of-magnitude-from-the-usgs-earthquake-catalog'>11.1<!-- tex4ht:ref: fig:recentquakes  --></a> is still positively skewed.
+</span></figcaption><!-- tex4ht:label?: x13-57004r2  -->                                                                           </div>
+<!-- l. 44 --><p class='indent'>   The logarithmic transformation has not reduced the skewness of the data. This means
+that the earthquake magnitudes do not follow a lognormal distribution. And it also means
+that logarithms cannot fix the discrepancy between the mean and the median. It turns
+out that the earthquake magnitudes follow a different type of distribution, and that the
+energy released by the earthquakes, which increases exponentially with magnitude, follows a
+distribution that <span class='cmti-10x-x-109'>does not have a well-defined mean</span>. This phenomenon is very common in
+geology.
+   
+</p>
+   <h3 class='sectionHead' id='power-law-distributions'><span class='titlemark'>11.1   </span> <a id='x13-5800011.1'></a>Power law distributions</h3>
+<!-- l. 57 --><p class='noindent'>In our attempt to remove the skewness of the earthquake magnitude data, we ignored the fact
+that earthquake magnitudes are already a logarithmic quantity, which can take negative
+values. In fact, we will see that most seismic events have negative magnitudes! So instead
+of taking the logarithm of the earthquake magnitudes, let us take the logarithm of the
+frequencies:
+</p><!-- l. 64 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/gutenberg.svg' style='width:30%' />                      </div> <div class='minipage' id='bivariate-scatter-plot-of-y-nn-against-earthquake-magnitude-where-n-is-the-number-of-earthquakes-exceeding-a-given-magnitude-and-n-is-the-total-number-of-registered-earthquakes-which-is-for-the-dataset-of-figureref-figrecentquakes-'><a id='x13-58001r3'></a>
+<figcaption class='caption'><span class='id'>Figure 11.3:   </span><span class='content'>Bivariate   scatter   plot   of   <span class='mathjax-inline'>\(y=\log _{10}[N/N_\circ ]\)</span>   against   earthquake
+magnitude, where <span class='mathjax-inline'>\(N\)</span> is the number of earthquakes exceeding a given
+magnitude and <span class='mathjax-inline'>\(N_\circ \)</span> is the total number of registered earthquakes, which
+is 20,000 for the dataset of Figure <a href='#histogram-for-recent-earthquakes-of-magnitude-from-the-usgs-earthquake-catalog'>11.1<!-- tex4ht:ref: fig:recentquakes  --></a>.
+</span></figcaption><!-- tex4ht:label?: x13-58001r3  -->                                                                                       </div>
+<!-- l. 76 --><p class='indent'>   The transformed data plot on a straight line of the form </p><div class='mathjax-env mathjax-equation'>\begin{equation} \log _{10}[N/N_\circ ] = a + b~\mbox {magnitude} \label {eq:gutenberg} \end{equation}</div><p><a id='x13-58002r1'></a>
+<!-- l. 82 --></p><p class='noindent'>where <span class='mathjax-inline'>\(a = 5.09\)</span> and <span class='mathjax-inline'>\(b = -1.15\)</span>. Equation <a href='#x13-58002r1'>11.1<!-- tex4ht:ref: eq:gutenberg  --></a> is called the <span class='cmbx-10x-x-109'>Gutenberg-Richter Law </span>and is a mainstay of seismology. It
+is tremendously useful for predictive purposes. Given a record of small seismic events, the
+Gutenberg-Richter Law allows accurate predictions of seismic hazards posed by larger events. For
+example, given that the 20,000 earthquakes of Figure <a href='#histogram-for-recent-earthquakes-of-magnitude-from-the-usgs-earthquake-catalog'>11.1<!-- tex4ht:ref: fig:recentquakes  --></a> span a continuous period of 1031 days, we
+                                                                                       
+                                                                                       
+can use Equation <a href='#x13-58002r1'>11.1<!-- tex4ht:ref: eq:gutenberg  --></a> to predict the likelihood that an earthquake of magnitude 9.0 or greater will
+happen within the next year:
+</p><!-- l. 94 --><p class='indent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>The expected number of earthquakes per year is <div class='mathjax-block'>\[ \frac {20000\mbox {~earthquakes}}{1031\mbox {~days}}\times {365}\mbox {~days} = 7080 \mbox {~earthquakes} \]</div>
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>Plugging magnitude 9.0 into Equation <a href='#x13-58002r1'>11.1<!-- tex4ht:ref: eq:gutenberg  --></a>: <div class='mathjax-block'>\[ \log _{10}[N/N_\circ ] = 5.09 -1.15~\times {9.0} = -5.26 \]</div>
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>Rearranging for <span class='mathjax-inline'>\(N\)</span>: <div class='mathjax-block'>\[ N = 7080 \times 10^{-5.26} = 0.039 \]</div></dd></dl>
+<!-- l. 111 --><p class='indent'>   In other words, there is a 3.9% chance that at least one magnitude earthquake 9.0 or greater
+earthquake happens per year. This is equivalent to 1 such event occurring per 25 years, or 4
+events occurring per century. If we look at the last magnitude <span class='mathjax-inline'>\(\geq {9.0}\)</span> earthquakes of the past
+century:
+</p>
+<div class='center'>
+<!-- l. 117 --><p class='noindent'>
+</p>
+<div class='tabular'> <table class='tabular' id='TBL-56'><colgroup id='TBL-56-1g'><col id='TBL-56-1' /></colgroup><colgroup id='TBL-56-2g'><col id='TBL-56-2' /><col id='TBL-56-3' /><col id='TBL-56-4' /><col id='TBL-56-5' /><col id='TBL-56-6' /></colgroup><tr id='TBL-56-1-' style='vertical-align:baseline;'><td class='td11' id='TBL-56-1-1' style='white-space:nowrap; text-align:center;'>  location   </td><td class='td11' id='TBL-56-1-2' style='white-space:nowrap; text-align:center;'> Japan  </td><td class='td11' id='TBL-56-1-3' style='white-space:nowrap; text-align:center;'> Sumatra  </td><td class='td11' id='TBL-56-1-4' style='white-space:nowrap; text-align:center;'> Alaska  </td><td class='td11' id='TBL-56-1-5' style='white-space:nowrap; text-align:center;'> Chile  </td><td class='td11' id='TBL-56-1-6' style='white-space:nowrap; text-align:center;'> Kamchatka  </td>
+</tr><tr id='TBL-56-2-' style='vertical-align:baseline;'><td class='td11' id='TBL-56-2-1' style='white-space:nowrap; text-align:center;'>    year      </td><td class='td11' id='TBL-56-2-2' style='white-space:nowrap; text-align:center;'>  2011   </td><td class='td11' id='TBL-56-2-3' style='white-space:nowrap; text-align:center;'>   2004    </td><td class='td11' id='TBL-56-2-4' style='white-space:nowrap; text-align:center;'>  1964   </td><td class='td11' id='TBL-56-2-5' style='white-space:nowrap; text-align:center;'> 1960  </td><td class='td11' id='TBL-56-2-6' style='white-space:nowrap; text-align:center;'>    1952      </td>
+</tr><tr id='TBL-56-3-' style='vertical-align:baseline;'><td class='td11' id='TBL-56-3-1' style='white-space:nowrap; text-align:center;'> magnitude  </td><td class='td11' id='TBL-56-3-2' style='white-space:nowrap; text-align:center;'>  9.1    </td><td class='td11' id='TBL-56-3-3' style='white-space:nowrap; text-align:center;'>   9.2     </td><td class='td11' id='TBL-56-3-4' style='white-space:nowrap; text-align:center;'>   9.2    </td><td class='td11' id='TBL-56-3-5' style='white-space:nowrap; text-align:center;'>  9.5   </td><td class='td11' id='TBL-56-3-6' style='white-space:nowrap; text-align:center;'>     9.0       </td></tr></table>                </div></div>
+<!-- l. 125 --><p class='noindent'>then that amounts to 5 events. This seems to confirm that the short term earthquake record can
+indeed be used to make long term predictions.
+</p><!-- l. 129 --><p class='indent'>   Power-law relationships are found in many other geoscience fields. For example, in hydrology:
+</p><!-- l. 132 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/Finland.png' style='width:30%' />                      </div> <div class='minipage' id='a-map-of-central-finland-axis-labels-mark-latitude-and-longitude-with-water-marked-in-black-and-land-marked-in-white-finland-is-also-known-as-the-land-of-a-thousand-lakes-but-in-reality-there-are-far-more-than-lakes-in-finland-the-small-area-shown-in-this-figure-already-contains-of-them-most-of-these-lakes-are-small-but-there-are-also-a-few-big-ones-that-cover-areas-of-more-than-km-'><a id='x13-58006r4'></a>
+<figcaption class='caption'><span class='id'>Figure 11.4: </span><span class='content'>A map of central Finland (axis labels mark latitude
+and longitude), with water marked in black and land marked in
+white. Finland is also known as “the land of a thousand lakes”. But
+in reality there are far more than 1000 lakes in Finland. The small
+area shown in this figure already contains 2327 of them. Most of
+these lakes are small, but there are also a few big ones that cover
+areas of more than 1000 km<sup class='textsuperscript'><span class='cmr-10'>2</span></sup>.
+</span></figcaption><!-- tex4ht:label?: x13-58006r4  -->                                                                                       </div>
+<!-- l. 147 --><p class='indent'>   The size-frequency relationship of Finnish lakes looks very similar to the Gutenberg-Richter Law of
+earthquakes:
+</p><!-- l. 150 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/Finland.svg' style='width:30%' />                      </div> <div class='minipage' id='plotting-the-number-of-lakes-exceeding-a-certain-size-against-that-size-on-a-loglog-scale-yields-a-linear-array-of-points-similar-to-the-gutenbergrichter-law-of-figureref-figgutenberg-extrapolating-this-trend-towards-the-left-would-reveal-that-there-are-millions-of-puddles-in-finland'><a id='x13-58007r5'></a>
+<figcaption class='caption'><span class='id'>Figure 11.5: </span><span class='content'>Plotting the number of lakes exceeding a certain size
+against that size on a log-log scale yields a linear array of points
+similar to the Gutenberg-Richter Law of Figure <a href='#bivariate-scatter-plot-of-y-nn-against-earthquake-magnitude-where-n-is-the-number-of-earthquakes-exceeding-a-given-magnitude-and-n-is-the-total-number-of-registered-earthquakes-which-is-for-the-dataset-of-figureref-figrecentquakes-'>11.3<!-- tex4ht:ref: fig:gutenberg  --></a>. Extrapolating
+this trend towards the left would reveal that there are millions of
+puddles in Finland.
+</span></figcaption><!-- tex4ht:label?: x13-58007r5  -->                                                                                       </div>
+<!-- l. 162 --><p class='indent'>   Other examples of similar power law relationships in the Earth Sciences include the size-frequency
+distributions of faults and joints, clasts in glacial till, oil fields and ore deposits, rivers and their
+tributaries, mountains and floods, to name just a few.
+   
+                                                                                       
+                                                                                       
+</p>
+   <h3 class='sectionHead' id='how-long-is-the-coast-of-britain'><span class='titlemark'>11.2   </span> <a id='x13-5900011.2'></a>How long is the coast of Britain?</h3>
+<!-- l. 170 --><p class='noindent'>In a famous paper<span class='footnote-mark'><a href='#fn2x166' id='fn2x166-bk'><sup class='textsuperscript'>2</sup></a></span><a id='x13-59001f2'></a>,
+Benoit Mandelbrot showed that it is impossible to unequivocally pin down the circumference of
+Britain. The answer depends on the length of the measuring rod:
+</p><!-- l. 177 --><p class='noindent' id='five-attempts-to-measure-the-length-of-britains-coastline-different-results-are-obtained-depending-on-the-length-of-the-measuring-rod-used-for-the-measurements-the-shorter-the-yardstick-shown-as-error-bars-the-longer-the-estimate-'><img alt='PIC' class='graphics' src='../figures/britain.svg' style='width:100%' /> <a id='x13-59003r6'></a>
+</p>
+<figcaption class='caption'><span class='id'>Figure 11.6: </span><span class='content'>Five attempts to measure the length of Britain’s coastline. Different results are
+obtained depending on the length of the measuring rod used for the measurements. The shorter
+the yardstick (shown as error bars), the longer the estimate.
+</span></figcaption><!-- tex4ht:label?: x13-59003r6  --><p>
+   However this seemingly complex phenomenon can be fully captured by a simple <span class='cmbx-10x-x-109'>power law</span>
+equation. Plotting the length of the coastline against the size of the measuring rod on a log-log
+scale:
+<!-- l. 189 --></p><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/loglogbritain.svg' style='width:30%' />                      </div> <div class='minipage' id='setting-out-the-length-of-the-british-coastline-against-the-length-of-the-measuring-rod-on-a-loglog-scale-produces-a-linear-trend-with-a-slope-of-this-line-can-be-extrapolated-to-lower-values-to-estimate-the-length-that-would-be-measured-with-even-smaller-measuring-rods-for-example-if-we-were-to-measure-the-british-coast-with-a-cm-long-ruler-then-this-would-produce-a-result-of-km-'><a id='x13-59004r7'></a>
+<figcaption class='caption'><span class='id'>Figure 11.7: </span><span class='content'>Setting out the length of the British coastline against
+the length of the measuring rod on a log-log scale produces a linear
+trend with a slope of <span class='mathjax-inline'>\(-0.253\)</span>. This line can be extrapolated to lower values
+to estimate the length that would be measured with even smaller
+measuring rods. For example, if we were to measure the British
+coast with a 30 cm long ruler, then this would produce a result of
+<span class='mathjax-inline'>\(\exp (9.18-0.253\ln [3\times {10}^{-4}])=75,500\)</span> km!
+</span></figcaption><!-- tex4ht:label?: x13-59004r7  -->                                                                                       </div>
+<!-- l. 204 --><p class='indent'>   An alternative (and equivalent) way to plot the data is to divide the measured length of the
+coastline by the length of the measuring rod to obtain the number of linear segments that approximate
+the British coast. Plotting this number against the length of the measuring rod on a log-log plot also
+produces a straight line:
+</p><!-- l. 210 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/fractaldimbritain.svg' style='width:30%' />                      </div> <div class='minipage' id='the-same-data-as-figureref-figloglogbritain-but-plotting-the-number-of-polygonal-segments-on-the-yaxis-instead-of-the-length-of-those-segments-note-how-the-slope-of-the-best-fit-line-equals-the-slope-of-figureref-figloglogbritain-minus-one'><a id='x13-59005r8'></a>
+<figcaption class='caption'><span class='id'>Figure 11.8: </span><span class='content'>The same data as Figure <a href='#setting-out-the-length-of-the-british-coastline-against-the-length-of-the-measuring-rod-on-a-loglog-scale-produces-a-linear-trend-with-a-slope-of-this-line-can-be-extrapolated-to-lower-values-to-estimate-the-length-that-would-be-measured-with-even-smaller-measuring-rods-for-example-if-we-were-to-measure-the-british-coast-with-a-cm-long-ruler-then-this-would-produce-a-result-of-km-'>11.7<!-- tex4ht:ref: fig:loglogbritain  --></a> but plotting the number
+of polygonal segments on the y-axis instead of the length of those
+segments. Note how the slope of the best fit line equals the slope of
+Figure <a href='#setting-out-the-length-of-the-british-coastline-against-the-length-of-the-measuring-rod-on-a-loglog-scale-produces-a-linear-trend-with-a-slope-of-this-line-can-be-extrapolated-to-lower-values-to-estimate-the-length-that-would-be-measured-with-even-smaller-measuring-rods-for-example-if-we-were-to-measure-the-british-coast-with-a-cm-long-ruler-then-this-would-produce-a-result-of-km-'>11.7<!-- tex4ht:ref: fig:loglogbritain  --></a> minus one.
+</span></figcaption><!-- tex4ht:label?: x13-59005r8  -->                                                                                       </div>
+<!-- l. 222 --><p class='indent'>   <span class='cmbx-10x-x-109'>Box counting </span>is another way to obtain this result. Instead of approximating the British coast
+with a set of line segments, this method covers the coast with a set of boxes. Varying the box size and
+counting the number of boxes needed to cover the entire coast:
+</p><!-- l. 227 --><p class='noindent' id='box-counting-of-the-british-coast-using-from-left-to-right-a-and-grid-black-squares-overlap-with-the-coastline-white-squares-do-not-the-legends-in-the-upper-right-corner-of-each-subpanel-specify-the-number-of-black-squares-relative-to-the-total-number-of-squares-'><img alt='PIC' class='graphics' src='../figures/Britainboxes.png' style='width:100%' /> <a id='x13-59006r9'></a>
+</p>
+<figcaption class='caption'><span class='id'>Figure 11.9: </span><span class='content'>Box counting of the British coast using (from left to right) a <span class='mathjax-inline'>\(16\times {16}\)</span>, <span class='mathjax-inline'>\(32\times {32}\)</span>, <span class='mathjax-inline'>\(64\times {64}\)</span>, and <span class='mathjax-inline'>\(128\times {128}\)</span> grid. Black
+squares overlap with the coastline, white squares do not. The legends in the upper right corner
+of each subpanel specify the number of black squares relative to the total number of squares.
+</span></figcaption><!-- tex4ht:label?: x13-59006r9  --><p>
+   Instead of plotting the number of line segments against their size, we plot the number of boxes
+against their size (width). This produces a linear trend that has a different intercept than Figure <a href='#the-same-data-as-figureref-figloglogbritain-but-plotting-the-number-of-polygonal-segments-on-the-yaxis-instead-of-the-length-of-those-segments-note-how-the-slope-of-the-best-fit-line-equals-the-slope-of-figureref-figloglogbritain-minus-one'>11.8<!-- tex4ht:ref: fig:fractaldimbritain  --></a>,
+but a similar slope:
+                                                                                       
+                                                                                       
+<!-- l. 242 --></p><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/Britainboxcounts.svg' style='width:30%' />                      </div> <div class='minipage' id='plotting-the-number-of-boxes-against-their-size-ie-width-in-pixels-on-a-loglog-diagram-yields-a-linear-array-with-a-slope-of-this-is-similar-to-the-value-obtained-by-the-polygonal-line-segment-method-of-figureref-figfractaldimbritain-'><a id='x13-59007r10'></a>
+<figcaption class='caption'><span class='id'>Figure 11.10: </span><span class='content'>Plotting the number of boxes against their size (i.e.
+width in pixels) on a log-log diagram yields a linear array with a
+slope of <span class='mathjax-inline'>\(-1.23\)</span>. This is similar to the value obtained by the polygonal line
+segment method of Figure <a href='#the-same-data-as-figureref-figloglogbritain-but-plotting-the-number-of-polygonal-segments-on-the-yaxis-instead-of-the-length-of-those-segments-note-how-the-slope-of-the-best-fit-line-equals-the-slope-of-figureref-figloglogbritain-minus-one'>11.8<!-- tex4ht:ref: fig:fractaldimbritain  --></a>.
+</span></figcaption><!-- tex4ht:label?: x13-59007r10  -->                                                                                       </div>
+<!-- l. 254 --><p class='indent'>   The box counting method is more flexible, and therefore more widely used, than the line segment
+method. For example, applying the same technique to a river network:
+</p><!-- l. 258 --><p class='noindent' id='box-counting-of-the-river-network-on-the-island-of-corsica-france-black-boxes-overlap-with-rivers-white-boxes-do-not-legends-are-as-in-figureref-figbritainboxes-'><img alt='PIC' class='graphics' src='../figures/Corsica.png' style='width:100%' /> <a id='x13-59008r11'></a>
+</p>
+<figcaption class='caption'><span class='id'>Figure 11.11: </span><span class='content'>Box counting of the river network on the island of Corsica (France). Black boxes
+overlap with rivers, white boxes do not. Legends are as in Figure <a href='#box-counting-of-the-british-coast-using-from-left-to-right-a-and-grid-black-squares-overlap-with-the-coastline-white-squares-do-not-the-legends-in-the-upper-right-corner-of-each-subpanel-specify-the-number-of-black-squares-relative-to-the-total-number-of-squares-'>11.9<!-- tex4ht:ref: fig:Britainboxes  --></a>.
+</span></figcaption><!-- tex4ht:label?: x13-59008r11  --><p>
+   and visualising the results on a log-log plot:
+<!-- l. 268 --></p><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/Corsicaboxcounts.svg' style='width:30%' />                      </div> <div class='minipage' id='loglog-plot-of-the-box-counting-results-of-figureref-figcorsica-the-power-law-appears-to-be-a-law-of-nature-'><a id='x13-59009r12'></a>
+<figcaption class='caption'><span class='id'>Figure 11.12:   </span><span class='content'>Log-log   plot   of   the   box   counting   results   of
+Figure <a href='#box-counting-of-the-river-network-on-the-island-of-corsica-france-black-boxes-overlap-with-rivers-white-boxes-do-not-legends-are-as-in-figureref-figbritainboxes-'>11.11<!-- tex4ht:ref: fig:Corsica  --></a>. The power law appears to be a law of nature.
+</span></figcaption><!-- tex4ht:label?: x13-59009r12  -->                                                                                       </div>
+   
+   <h3 class='sectionHead' id='fractals'><span class='titlemark'>11.3   </span> <a id='x13-6000011.3'></a>Fractals</h3>
+<!-- l. 281 --><p class='noindent'>This section will introduce some simple geometric patterns that match the statistical properties of
+geological patterns such as the coastlines, lakes and river networks of section <a href='#how-long-is-the-coast-of-britain'>11.2<!-- tex4ht:ref: sec:britain  --></a>. The first
+of these synthetic patterns is the <span class='cmbx-10x-x-109'>Koch curve</span>, which is created by a simple <span class='cmbx-10x-x-109'>recursive
+algorithm</span>.
+</p><!-- l. 287 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/koch1.svg' style='width:50%' />                                        </div> <div class='minipage' id='a-st-order-koch-curve-is-constructed-by-dividing-a-straight-line-segment-into-three-segments-of-equal-length-drawing-an-equilateral-triangle-that-has-the-middle-segment-from-step-as-its-base-and-points-outward-and-removing-the-line-segment-that-is-the-base-of-the-triangle-from-step-'><a id='x13-60001r13'></a>
+<figcaption class='caption'><span class='id'>Figure 11.13:   </span><span class='content'>A   1<sup class='textsuperscript'><span class='cmr-10'>st</span></sup>   order   Koch   curve   is
+constructed  by  (1)  dividing  a  straight  line
+segment  into  three  segments  of  equal  length;
+(2)  drawing  an  equilateral  triangle  that  has
+the  middle  segment  from  step  1  as  its  base
+and points outward; and (3) removing the line
+segment that is the base of the triangle from step
+2.
+</span></figcaption><!-- tex4ht:label?: x13-60001r13  -->                                                              </div>
+<!-- l. 300 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/koch2.svg' style='width:50%' />                                        </div> <div class='minipage' id='a-nd-order-koch-curve-is-derived-from-a-st-order-koch-curve-by-replacing-each-straight-line-segment-in-the-st-order-curve-with-a-scaled-down-version-of-that-st-order-curve'><a id='x13-60002r14'></a>
+<figcaption class='caption'><span class='id'>Figure 11.14: </span><span class='content'>A 2<sup class='textsuperscript'><span class='cmr-10'>nd</span></sup> order Koch curve is derived
+from a 1<sup class='textsuperscript'><span class='cmr-10'>st</span></sup> order Koch curve by replacing each
+straight line segment in the 1<sup class='textsuperscript'><span class='cmr-10'>st</span></sup> order curve with
+a scaled down version of that 1<sup class='textsuperscript'><span class='cmr-10'>st</span></sup> order curve.
+</span></figcaption><!-- tex4ht:label?: x13-60002r14  -->                                                              </div>
+<!-- l. 312 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/koch3.svg' style='width:50%' />                                        </div> <div class='minipage' id='a-rd-order-koch-curve-is-derived-from-a-nd-order-koch-curve-by-replacing-each-straight-line-segment-in-the-nd-order-curve-with-a-scaled-down-version-of-the-st-order-koch-curve'><a id='x13-60003r15'></a>
+<figcaption class='caption'><span class='id'>Figure 11.15: </span><span class='content'>A 3<sup class='textsuperscript'><span class='cmr-10'>rd</span></sup> order Koch curve is derived
+from a 2<sup class='textsuperscript'><span class='cmr-10'>nd</span></sup> order Koch curve by replacing each
+straight line segment in the 2<sup class='textsuperscript'><span class='cmr-10'>nd</span></sup> order curve with
+a  scaled  down  version  of  the  1<sup class='textsuperscript'><span class='cmr-10'>st</span></sup>  order  Koch
+curve.
+</span></figcaption><!-- tex4ht:label?: x13-60003r15  -->                                                              </div>
+                                                                                       
+                                                                                       
+<!-- l. 324 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/koch6.svg' style='width:50%' />                                        </div> <div class='minipage' id='this-is-a-th-order-koch-curve-which-is-generated-by-replacing-each-straight-line-segment-in-a-th-order-curve-with-a-scaled-down-version-of-the-st-order-curve'><a id='x13-60004r16'></a>
+<figcaption class='caption'><span class='id'>Figure 11.16: </span><span class='content'>This is a 6<sup class='textsuperscript'><span class='cmr-10'>th</span></sup>  order Koch curve,
+which  is  generated  by  replacing  each  straight
+line segment in a 5<sup class='textsuperscript'><span class='cmr-10'>th</span></sup> order curve with a scaled
+down version of the 1<sup class='textsuperscript'><span class='cmr-10'>st</span></sup> order curve.
+</span></figcaption><!-- tex4ht:label?: x13-60004r16  -->                                                              </div>
+<!-- l. 335 --><p class='indent'>   This procedure can be repeated <span class='cmti-10x-x-109'>ad infinitum</span>, producing an intricate curve that is endlessly
+detailed. It is similar in many ways to the British coast line, which also produces ever more detail as
+we zoom into the map. Measuring the length of a Koch curve presents the same difficulty as measuring
+the length of the British coastline: the answer depends on the length of the measuring rod. Applying
+the box counting method to the Koch curve:
+</p><!-- l. 343 --><p class='noindent' id='box-counting-of-the-th-order-koch-curve-the-larger-the-boxes-the-fewer-of-them-are-needed-to-cover-the-entire-curve-the-recursive-order-of-the-koch-curve-can-be-increased-indefinitely-and-so-does-the-number-of-small-boxes-needed-to-cover-them-'><img alt='PIC' class='graphics' src='../figures/koch.png' style='width:100%' /> <a id='x13-60005r17'></a>
+</p>
+<figcaption class='caption'><span class='id'>Figure 11.17: </span><span class='content'>Box counting of the 6<sup class='textsuperscript'><span class='cmr-10'>th</span></sup> order Koch curve. The larger the boxes, the fewer of them
+are needed to cover the entire curve. The recursive order of the Koch curve can be increased
+indefinitely, and so does the number of small boxes needed to cover them.
+</span></figcaption><!-- tex4ht:label?: x13-60005r17  --><p>
+   Plotting the results on a frequency-magnitude log-log plot:
+<!-- l. 354 --></p><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/kochboxcounts.svg' style='width:30%' />                      </div> <div class='minipage' id='loglog-plot-setting-out-the-number-of-boxes-needed-to-cover-the-koch-curve-of-figureref-figkoch-against-the-size-of-those-boxes-the-best-fitting-line-has-a-slope-of-which-is-similar-to-the-slope-of-the-boxcounting-results-for-the-british-coastline-figureref-figbritainboxcounts-box-sizes-are-expressed-in-arbitrary-units-pixel-widths'><a id='x13-60006r18'></a>
+<figcaption class='caption'><span class='id'>Figure 11.18: </span><span class='content'>Log-log plot setting out the number of boxes needed
+to cover the Koch curve of Figure <a href='#this-is-a-th-order-koch-curve-which-is-generated-by-replacing-each-straight-line-segment-in-a-th-order-curve-with-a-scaled-down-version-of-the-st-order-curve'>11.16<!-- tex4ht:ref: fig:koch6  --></a> against the size of those
+boxes.  The  best  fitting  line  has  a  slope  of  <span class='mathjax-inline'>\(-1.26\)</span>,  which  is  similar
+to the slope of the box-counting results for the British coastline
+(Figure <a href='#plotting-the-number-of-boxes-against-their-size-ie-width-in-pixels-on-a-loglog-diagram-yields-a-linear-array-with-a-slope-of-this-is-similar-to-the-value-obtained-by-the-polygonal-line-segment-method-of-figureref-figfractaldimbritain-'>11.10<!-- tex4ht:ref: fig:Britainboxcounts  --></a>). Box sizes are expressed in arbitrary units (pixel
+widths).
+</span></figcaption><!-- tex4ht:label?: x13-60006r18  -->                                                                                       </div>
+<!-- l. 367 --><p class='indent'>   The similarity of Figures <a href='#plotting-the-number-of-boxes-against-their-size-ie-width-in-pixels-on-a-loglog-diagram-yields-a-linear-array-with-a-slope-of-this-is-similar-to-the-value-obtained-by-the-polygonal-line-segment-method-of-figureref-figfractaldimbritain-'>11.10<!-- tex4ht:ref: fig:Britainboxcounts  --></a> and <a href='#loglog-plot-setting-out-the-number-of-boxes-needed-to-cover-the-koch-curve-of-figureref-figkoch-against-the-size-of-those-boxes-the-best-fitting-line-has-a-slope-of-which-is-similar-to-the-slope-of-the-boxcounting-results-for-the-british-coastline-figureref-figbritainboxcounts-box-sizes-are-expressed-in-arbitrary-units-pixel-widths'>11.18<!-- tex4ht:ref: fig:kochboxcounts  --></a> suggest that the Koch curve serves as an
+<span class='cmti-10x-x-109'>artificial coastline</span>. The Koch curve is just one of many artificial fractals. Here is another
+one:
+</p><!-- l. 372 --><p class='noindent' id='the-sierpinski-carpet-is-generated-using-a-recursive-algorithm-that-is-built-on-a-grid-of-eight-black-squares-surrounding-a-white-square-each-level-of-recursion-replaces-each-black-square-with-the-same-pattern-from-left-to-right-this-figure-shows-the-first-four-levels-of-recursion-for-this-algorithm-the-end-result-is-an-arrangement-of-small-and-large-holes-that-shares-many-characteristics-with-the-size-distribution-of-finnish-lakes-shown-in-figureref-figfinland-'><img alt='PIC' class='graphics' src='../figures/sierpinski.svg' style='width:100%' /> <a id='x13-60007r19'></a>
+</p>
+<figcaption class='caption'><span class='id'>Figure 11.19: </span><span class='content'>The <span class='cmbx-10x-x-109'>Sierpinski carpet </span>is generated using a recursive algorithm that is built on
+a grid of eight black squares surrounding a white square. Each level of recursion replaces each
+black square with the same pattern. From left to right, this figure shows the first four levels
+of recursion for this algorithm. The end result is an arrangement of small and large holes that
+shares many characteristics with the size distribution of Finnish lakes shown in Figure <a href='#a-map-of-central-finland-axis-labels-mark-latitude-and-longitude-with-water-marked-in-black-and-land-marked-in-white-finland-is-also-known-as-the-land-of-a-thousand-lakes-but-in-reality-there-are-far-more-than-lakes-in-finland-the-small-area-shown-in-this-figure-already-contains-of-them-most-of-these-lakes-are-small-but-there-are-also-a-few-big-ones-that-cover-areas-of-more-than-km-'>11.4<!-- tex4ht:ref: fig:Finland  --></a>.
+</span></figcaption><!-- tex4ht:label?: x13-60007r19  --><p>
+   One thing that the Koch curve and Sierpinski carpet have in common is their <span class='cmbx-10x-x-109'>self-similarity</span>.
+Their level of complexity remains the same regardless of scale. Whether one zooms in or out of the
+picture, the complexity remains the same.
+<!-- l. 390 --></p><p class='indent'>   Because it consists of boxes, the Sierpinski carpet is ideally suited for box counting. We can either
+cover the black areas with boxes, or do the same with the white areas. Here is the resulting log-log
+plot:
+                                                                                       
+                                                                                       
+</p><!-- l. 395 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/sierpinskiboxcounts.svg' style='width:30%' />                      </div> <div class='minipage' id='loglog-plot-of-the-box-counting-results-for-the-sierpinski-carpet-note-how-the-slope-of-the-best-fitting-line-is-steeper-than-that-of-the-koch-curve-figureref-figkochboxcounts-it-is-similar-to-the-slope-that-would-be-obtained-by-boxcounting-the-finnish-lakes-of-figureref-figfinland-which-is-similar-to-x-where-x-is-the-slope-of-the-sizefrequency-plot-of-the-finnish-lakes-figureref-figfinlandpowerlaw'><a id='x13-60008r20'></a>
+<figcaption class='caption'><span class='id'>Figure 11.20:  </span><span class='content'>Log-log  plot  of  the  box  counting  results  for  the
+Sierpinski carpet. Note how the slope of the best fitting line (<span class='mathjax-inline'>\(-1.89\)</span>) is
+steeper than that of the Koch curve (Figure <a href='#loglog-plot-setting-out-the-number-of-boxes-needed-to-cover-the-koch-curve-of-figureref-figkoch-against-the-size-of-those-boxes-the-best-fitting-line-has-a-slope-of-which-is-similar-to-the-slope-of-the-boxcounting-results-for-the-british-coastline-figureref-figbritainboxcounts-box-sizes-are-expressed-in-arbitrary-units-pixel-widths'>11.18<!-- tex4ht:ref: fig:kochboxcounts  --></a>). It is similar
+to the slope that would be obtained by box-counting the Finnish
+lakes of Figure <a href='#a-map-of-central-finland-axis-labels-mark-latitude-and-longitude-with-water-marked-in-black-and-land-marked-in-white-finland-is-also-known-as-the-land-of-a-thousand-lakes-but-in-reality-there-are-far-more-than-lakes-in-finland-the-small-area-shown-in-this-figure-already-contains-of-them-most-of-these-lakes-are-small-but-there-are-also-a-few-big-ones-that-cover-areas-of-more-than-km-'>11.4<!-- tex4ht:ref: fig:Finland  --></a>, which is similar to <span class='mathjax-inline'>\(x-1\)</span> where <span class='mathjax-inline'>\(x\)</span> is the slope of the
+size-frequency plot of the Finnish lakes (Figure <a href='#plotting-the-number-of-lakes-exceeding-a-certain-size-against-that-size-on-a-loglog-scale-yields-a-linear-array-of-points-similar-to-the-gutenbergrichter-law-of-figureref-figgutenberg-extrapolating-this-trend-towards-the-left-would-reveal-that-there-are-millions-of-puddles-in-finland'>11.5<!-- tex4ht:ref: fig:Finlandpowerlaw  --></a>).
+</span></figcaption><!-- tex4ht:label?: x13-60008r20  -->                                                                                       </div>
+<!-- l. 410 --><p class='indent'>   Mathematically, the linear fit of the log-log plots can written as </p><div class='mathjax-env mathjax-equation'>\begin{equation} \log [\mbox {number of boxes}] = C - D \times \log [\mbox {size of the boxes}] \label {eq:fractaldim} \end{equation}</div><p><a id='x13-60009r2'></a>
+<!-- l. 416 --></p><p class='indent'>   The slope magnitude of the line (<span class='mathjax-inline'>\(D\)</span>, which is independent of the logarithmic base) is also known
+as the <span class='cmbx-10x-x-109'>fractal dimension </span>of the pattern. It is called a <span class='cmti-10x-x-109'>dimension </span>because it has all the
+characteristics of the spatial dimensions, which can be used to characterise a point (<span class='mathjax-inline'>\(D=0\)</span>), a line
+(<span class='mathjax-inline'>\(D=1\)</span>), a plane (<span class='mathjax-inline'>\(D=2\)</span>) or a cube (<span class='mathjax-inline'>\(D=3\)</span>). But whereas these traditional notions of dimension are tied
+to integer numbers, the dimensionality of fractals is quantified by non-integer <span class='cmti-10x-x-109'>fractions</span>.
+Formalising the box-counting procedure leads to an alternative definition of the fractal dimension:
+</p><div class='mathjax-env mathjax-equation'>\begin{equation} D = -\lim \limits _{\epsilon \to 0}\frac {\log {N(\epsilon )}}{\log {\epsilon }} \label {eq:Minkowski} \end{equation}</div><p><a id='x13-60010r3'></a>
+<!-- l. 430 --></p><p class='noindent'>where <span class='mathjax-inline'>\(\epsilon \)</span> is the normalised<span class='footnote-mark'><a href='#fn3x166' id='fn3x166-bk'><sup class='textsuperscript'>3</sup></a></span><a id='x13-60011f3'></a>
+size of the box and <span class='mathjax-inline'>\(N(\epsilon )\)</span> is the number of boxes needed to cover the feature of interest. Equation <a href='#x13-60010r3'>11.3<!-- tex4ht:ref: eq:Minkowski  --></a> can
+be used to obtain exact analytical expressions for deterministic fractals. Thus, it can be shown that the
+fractal dimension of a Koch curve is <span class='mathjax-inline'>\(D=\log _{3}(4)=1.262\)</span>. This is a number between <span class='mathjax-inline'>\(D=1\)</span> (a line) and <span class='mathjax-inline'>\(D=2\)</span> (a plane). It
+reflects the intricate curvature of the Koch curve, which partly ‘fills’ the 2-dimensional
+plane. The Sierpinski carpet has a fractal dimension of <span class='mathjax-inline'>\(D=\log _{3}(8)=1.893\)</span>. This number, too, falls between
+the dimensionalities of a line and a plane. But it is more similar to a plane than it is to a
+line.
+</p><!-- l. 444 --><p class='indent'>   Other shapes exist that have fractal dimensions between <span class='mathjax-inline'>\(0 &lt; D &lt; 1\)</span> or between <span class='mathjax-inline'>\(2 &lt; D &lt; 3\)</span>. Consider, for example, the
+<span class='cmbx-10x-x-109'>Cantor set</span>:
+</p><!-- l. 447 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/cantor.svg' style='width:40%' />                               </div> <div class='minipage' id='the-cantor-set-is-generated-using-a-recursive-algorithm-that-is-built-on-a-line-segment-whose-middle-third-is-removed-each-level-of-recursion-replaces-each-black-line-by-the-same-pattern-from-top-to-bottom-this-figure-shows-the-first-five-levels-of-recursion-for-this-algorithm-'><a id='x13-60013r21'></a>
+<figcaption class='caption'><span class='id'>Figure 11.21:  </span><span class='content'>The  Cantor  set  is  generated  using  a
+recursive algorithm that is built on a line segment whose
+middle third is removed. Each level of recursion replaces
+each black line by the same pattern. From top to bottom,
+this figure shows the first five levels of recursion for this
+algorithm.
+</span></figcaption><!-- tex4ht:label?: x13-60013r21  -->                                                                           </div>
+<!-- l. 459 --><p class='indent'>   Plotting the size distribution of the Cantor set on a log-log scale:
+</p><!-- l. 461 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/cantorloglog.svg' style='width:30%' />                      </div> <div class='minipage' id='the-yaxis-shows-the-number-of-linear-segments-in-the-cantor-set-that-exceed-the-length-shown-on-the-xaxis-the-values-form-a-power-law-with-a-fractal-dimension-of-d-with-a-fractal-dimension-between-zero-and-one-the-cantor-set-falls-somewhere-between-a-point-and-a-line'><a id='x13-60014r22'></a>
+<figcaption class='caption'><span class='id'>Figure 11.22: </span><span class='content'>The y-axis shows the number of linear segments in
+the Cantor set that exceed the length shown on the x-axis. The
+values form a power law with a fractal dimension of <span class='mathjax-inline'>\(D=\ln [2]/\ln [3]=0.631\)</span>. With a fractal
+dimension between zero and one, the Cantor set falls somewhere
+between a point and a line.
+</span></figcaption><!-- tex4ht:label?: x13-60014r22  -->                                                                                       </div>
+   
+   <h3 class='sectionHead' id='chaos'><span class='titlemark'>11.4   </span> <a id='x13-6100011.4'></a>Chaos</h3>
+<!-- l. 476 --><p class='noindent'>Consider the following experimental setup:
+                                                                                       
+                                                                                       
+</p><!-- l. 478 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/pendulum.svg' style='width:40%' />                               </div> <div class='minipage' id='a-pendulum-is-swinging-above-three-magnets-the-force-fm-exerted-on-the-pendulum-is-inversely-proportional-to-the-square-of-its-bobs-distance-d-to-the-magnets-fmi-di-where-i-marks-each-of-the-magnets-the-pendulum-slows-down-due-to-friction-ffi-v-where-v-is-the-velocity-of-the-bob-and-eventually-comes-to-a-standstill-above-one-of-the-magnets-on-this-figure-it-has-done-so-above-the-first-magnet'><a id='x13-61001r23'></a>
+<figcaption class='caption'><span class='id'>Figure 11.23:  </span><span class='content'>A  pendulum  is  swinging  above  three
+magnets. The force (<span class='mathjax-inline'>\(F_m\)</span>) exerted on the pendulum is inversely
+proportional  to  the  square  of  its  bob’s  distance  (<span class='mathjax-inline'>\(|d|\)</span>)  to
+the magnets (<span class='mathjax-inline'>\(F_m(i) \propto 1/|d(i)|^2\)</span>, where <span class='mathjax-inline'>\(1\leq {i}\leq {3}\)</span> marks each of the magnets). The
+pendulum  slows  down  due  to  friction  (<span class='mathjax-inline'>\(F_f(i) \propto v\)</span>  where  <span class='mathjax-inline'>\(v\)</span>  is  the
+velocity of the bob) and eventually comes to a standstill
+above one of the magnets. On this figure it has done so
+above the first magnet.
+</span></figcaption><!-- tex4ht:label?: x13-61001r23  -->                                                                           </div>
+<!-- l. 493 --><p class='indent'>   Despite the simplicity of this setup, it can lead to some complex behaviour.
+</p><!-- l. 496 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/3magnets1.svg' style='width:33%' />                         </div> <div class='minipage' id='this-figure-shows-the-three-magnet-configuration-of-figureref-figpendulum-in-map-view-the-black-line-marks-the-trajectory-of-the-pendulum-after-it-was-pushed-southward-from-a-position-towards-the-northwest-of-the-three-magnets-after-describing-a-circular-motion-the-bob-of-the-pendulum-accelerates-towards-the-second-magnet-gets-deflected-by-it-and-slows-down-it-then-heads-towards-the-third-magnet-and-the-first-magnet-before-returning-to-the-second-magnet-and-coming-to-a-standstill-there-'><a id='x13-61002r24'></a>
+<figcaption class='caption'><span class='id'>Figure 11.24: </span><span class='content'>This figure shows the three magnet configuration
+of Figure <a href='#a-pendulum-is-swinging-above-three-magnets-the-force-fm-exerted-on-the-pendulum-is-inversely-proportional-to-the-square-of-its-bobs-distance-d-to-the-magnets-fmi-di-where-i-marks-each-of-the-magnets-the-pendulum-slows-down-due-to-friction-ffi-v-where-v-is-the-velocity-of-the-bob-and-eventually-comes-to-a-standstill-above-one-of-the-magnets-on-this-figure-it-has-done-so-above-the-first-magnet'>11.23<!-- tex4ht:ref: fig:pendulum  --></a> in map view. The black line marks the trajectory
+of the pendulum after it was pushed southward from a position
+towards the northwest of the three magnets. After describing a
+circular motion, the bob of the pendulum accelerates towards
+the second magnet, gets deflected by it, and slows down. It then
+heads  towards  the  third  magnet  and  the  first  magnet  before
+returning to the second magnet and coming to a standstill there.
+</span></figcaption><!-- tex4ht:label?: x13-61002r24  -->                                                                                    </div>
+<!-- l. 512 --><p class='indent'>   Moving the initial position of the bob slightly to the south of the previous position results in a
+different outcome:
+</p><!-- l. 515 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/3magnets2.svg' style='width:33%' />                         </div> <div class='minipage' id='the-experimental-setup-shown-in-this-figure-is-nearly-identical-to-that-of-figureref-figmagnets-the-only-difference-is-a-slight-offset-of-the-initial-position-the-first-stage-of-the-resulting-trajectory-is-nearly-identical-to-that-of-figureref-figmagnets-the-bob-makes-a-circular-motion-towards-the-second-magnet-and-decelerates-but-after-passing-the-second-magnet-its-course-diverges-from-the-first-experiment-it-moves-towards-the-first-magnet-to-the-third-magnet-and-then-back-to-the-first-magnet-before-coming-to-a-standstill-thus-the-slight-difference-in-initial-position-has-produced-a-completely-different-end-result'><a id='x13-61003r25'></a>
+<figcaption class='caption'><span class='id'>Figure 11.25: </span><span class='content'>The experimental setup shown in this figure is
+nearly  identical  to  that  of  Figure <a href='#this-figure-shows-the-three-magnet-configuration-of-figureref-figpendulum-in-map-view-the-black-line-marks-the-trajectory-of-the-pendulum-after-it-was-pushed-southward-from-a-position-towards-the-northwest-of-the-three-magnets-after-describing-a-circular-motion-the-bob-of-the-pendulum-accelerates-towards-the-second-magnet-gets-deflected-by-it-and-slows-down-it-then-heads-towards-the-third-magnet-and-the-first-magnet-before-returning-to-the-second-magnet-and-coming-to-a-standstill-there-'>11.24<!-- tex4ht:ref: fig:3magnets1  --></a>.  The  only  difference
+is a slight offset of the initial position. The first stage of the
+resulting trajectory is nearly identical to that of Figure <a href='#this-figure-shows-the-three-magnet-configuration-of-figureref-figpendulum-in-map-view-the-black-line-marks-the-trajectory-of-the-pendulum-after-it-was-pushed-southward-from-a-position-towards-the-northwest-of-the-three-magnets-after-describing-a-circular-motion-the-bob-of-the-pendulum-accelerates-towards-the-second-magnet-gets-deflected-by-it-and-slows-down-it-then-heads-towards-the-third-magnet-and-the-first-magnet-before-returning-to-the-second-magnet-and-coming-to-a-standstill-there-'>11.24<!-- tex4ht:ref: fig:3magnets1  --></a>.
+The bob makes a circular motion towards the second magnet
+and decelerates. But after passing the second magnet, its course
+diverges from the first experiment. It moves towards the first
+magnet, to the third magnet and then back to the first magnet
+before coming to a standstill. Thus, the slight difference in initial
+position has produced a completely different end result.
+</span></figcaption><!-- tex4ht:label?: x13-61003r25  -->                                                                                    </div>
+<!-- l. 533 --><p class='indent'>   We can repeat the experiment for any other initial position. Evaluating the outcomes along a <span class='mathjax-inline'>\(512\times {512}\)</span> grid
+of initial values:
+                                                                                       
+                                                                                       
+</p><!-- l. 537 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/3magnets.png' style='width:40%' />                               </div> <div class='minipage' id='this-intricate-picture-paints-the-initial-positions-of-the-magnetic-pendulum-experiment-according-to-its-outcomes-white-grey-and-black-pixels-in-this-image-mark-initial-positions-that-resulted-in-a-final-position-at-the-first-second-and-third-magnet-respectively-the-resulting-pattern-is-simple-in-the-immediate-vicinity-of-the-magnets-but-complex-further-away-it-has-all-the-characteristics-of-a-fractal-exhibiting-the-same-level-of-complexity-regardless-of-scale-the-pattern-is-deterministic-in-the-sense-that-the-same-grid-of-initial-conditions-produces-exactly-the-same-pattern-but-it-is-chaotic-because-even-tiny-changes-in-the-initial-position-or-velocity-may-produce-completely-different-patterns-'><a id='x13-61004r26'></a>
+<figcaption class='caption'><span class='id'>Figure 11.26:  </span><span class='content'>This  intricate  picture  paints  the  initial
+positions of the magnetic pendulum experiment according
+to its outcomes. White, grey and black pixels in this <span class='mathjax-inline'>\(512\times {512}\)</span> image
+mark  initial  positions  that  resulted  in  a  final  position
+at the first, second and third magnet, respectively. The
+resulting  pattern  is  simple  in  the  immediate  vicinity
+of  the  magnets,  but  complex  further  away.  It  has  all
+the  characteristics  of  a  fractal,  exhibiting  the  same
+level  of  complexity  regardless  of  scale.  The  pattern  is
+deterministic in the sense that the same grid of initial
+conditions produces exactly the same pattern. But it is
+chaotic because even tiny changes in the initial position
+or velocity may produce completely different patterns.
+</span></figcaption><!-- tex4ht:label?: x13-61004r26  -->                                                                           </div>
+<!-- l. 556 --><p class='indent'>   The strong sensitivity of the outcome on the initial conditions of the magnetic pendulum
+experiment is the hallmark of <span class='cmbx-10x-x-109'>deterministic chaos</span>. It is the phenomenon whereby “the present
+determines the future, but the approximate present does not approximately determine the
+future”.
+</p><!-- l. 562 --><p class='indent'>   The magnetic pendulum is just one example of a simple system of <span class='cmti-10x-x-109'>coupled equations </span>that produces
+complex outcomes. It is a geologically relevant example, because the gravitational interaction
+between the planets and moons in our solar system produces similar chaotic behaviour. The
+interplay between the multitude of gravitational fields in our solar system is responsible for the
+ejection of meteors from the asteroid belt, which have been linked to some of the largest mass
+extinctions in the history of life. Gravitational interactions also destabilise the orbital parameters
+of planets such as Mars. The obliquity of Mars’ spin axis is chaotic. Its evolution can be
+predicted thousands of years into the future, but becomes unpredictable over million year
+timescales. Rapid changes in the obliquity of Mars have caused its polar ice caps to shift over
+time.
+</p><!-- l. 577 --><p class='indent'>   Chaos theory originates from the work of atmospheric scientist Edward Lorenz. Lorenz formulated
+a simplified mathematical model for atmospheric convection, based on three <span class='cmti-10x-x-109'>nonlinear </span>equations. Like
+the three magnets of the pendulum example, the interactions between the three Lorenz equations
+produce outcomes that were extremely sensitive to the initial conditions. Lorenz called this the
+<span class='cmbx-10x-x-109'>butterfly effect</span>.
+</p><!-- l. 585 --><p class='indent'>   In the magnetic pendulum example there were just three outcomes, but in the real world there are
+countless numbers of them. The butterfly effect raises the theoretical possibility that the flap of a
+butterfly’s wings in Brazil may change the initial conditions of the global atmosphere and thereby
+cause a tornado in Texas. Of course the vast majority of butterfly wingflaps won’t have this
+outcome, but some of them may. The outcome is impossible to predict far in advance. This
+phenomenon limits the ability of meteorologists to forecast the weather more than 10 or so days in
+advance.
+                                                                                       
+                                                                                       
+</p>
+   <div class='footnotes'><a id='x13-57002x11'></a>
+<!-- l. 6 --><p class='indent'>     <span class='footnote-mark'><a href='#fn1x166-bk' id='fn1x166'><sup class='textsuperscript'>1</sup></a></span> <a href='https://earthquake.usgs.gov/earthquakes/search/'><span class='cmtt-9'>https://earthquake.usgs.gov/earthquakes/search/</span></a></p><a id='x13-59002x11.2'></a>
+<!-- l. 172 --><p class='indent'>    <span class='footnote-mark'><a href='#fn2x166-bk' id='fn2x166'><sup class='textsuperscript'>2</sup></a></span><span class='cmr-9'>Mandelbrot, B., 1967. How long is the coast of Britain? Statistical self-similarity and fractional dimension.
+</span><span class='cmti-9'>Science</span><span class='cmr-9'>, 156(3775), pp.636-638.</span></p><a id='x13-60012x11.3'></a>
+<!-- l. 432 --><p class='indent'>      <span class='footnote-mark'><a href='#fn3x166-bk' id='fn3x166'><sup class='textsuperscript'>3</sup></a></span><span class='cmr-9'>Here the units of </span><span class='mathjax-inline'>\(\epsilon \) </span><span class='cmr-9'>are chosen so that </span><span class='mathjax-inline'>\(\epsilon \leq {1}\) </span><span class='cmr-9'>and </span><span class='mathjax-inline'>\(N(\epsilon =1) = 1\)</span><span class='cmr-9'>.</span></p>                                                                                </div>
+<!-- l. 1 --><div class='crosslinks'><p class='noindent'>[<a href='geostatsch12.html'>next</a>] [<a href='geostatsch10.html'>prev</a>] [<a href='geostatsch10.html#tailgeostatsch10.html'>prev-tail</a>] [<a href='geostatsch11.html'>front</a>] [<a href='index.html#geostatsch11.html'>up</a>] </p></div>
+<!-- l. 1 --><p class='indent'>   <a id='tailgeostatsch11.html'></a>  </p> 
+</body> 
+</html>

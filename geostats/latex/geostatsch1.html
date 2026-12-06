@@ -1,0 +1,179 @@
+<!DOCTYPE html> 
+<html lang='en-US' xml:lang='en-US'> 
+<head><title>1 Introduction</title> 
+<meta charset='utf-8' /> 
+<meta content='TeX4ht (https://tug.org/tex4ht/)' name='generator' /> 
+<meta content='width=device-width,initial-scale=1' name='viewport' /> 
+<link href='geostats.css' rel='stylesheet' type='text/css' /> 
+<meta content='geostats.tex' name='src' /> 
+<script>window.MathJax = { tex: { packages: {"[+]": ["tagformat"]}, tags: "ams", tagformat: { number: function (n) { var chapter = parseInt(document.title); return isNaN(chapter) ? String(n) : chapter + "." + n; } }, macros: { gap: "\\hspace{4pt}", tgap: "\\hspace{1pt}" } } }</script> 
+<script async='async' id='MathJax-script' src='https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js' type='text/javascript'></script>  
+</head><body>
+   <!-- l. 1 --><div class='crosslinks'><p class='noindent'>[<a href='geostatsch2.html'>next</a>] [<a href='geostatsli1.html'>prev</a>] [<a href='geostatsli1.html#tailgeostatsli1.html'>prev-tail</a>] [<a href='#tailgeostatsch1.html'>tail</a>] [<a href='index.html#geostatsch1.html'>up</a>] </p></div>
+   <h2 class='chapterHead' id='introduction'><span class='titlemark'>Chapter 1</span><br /><a id='x3-20001'></a>Introduction</h2>
+<!-- l. 4 --><p class='noindent'>According to the Oxford dictionary of English, the definition of ‘statistics’ is:
+     </p><blockquote class='quote'>
+     <!-- l. 11 --><p class='noindent'><span class='cmti-10x-x-109'>The practice or science of collecting and analysing numerical data in large quantities,
+     especially  for  the  purpose  of  </span><span class='cmbxti-10x-x-109'>inferring </span><span class='cmti-10x-x-109'>proportions  in  a  whole  from  those  in  a
+     representative </span><span class='cmbxti-10x-x-109'>sample</span><span class='cmti-10x-x-109'>.</span></p></blockquote>
+<!-- l. 14 --><p class='indent'>   The words ‘inferring’ and ‘sample’ are written in bold face because they are really central to the
+practice and purpose of Science in general, and Geology as a whole. For example:
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>The true proportion of quartz grains in a sand deposit is <span class='cmti-10x-x-109'>unknown </span>but can be <span class='cmti-10x-x-109'>estimated</span>
+     by counting a number of grains from a representative sample.
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>The true crystallisation age of a rock is unknown but can be estimated by measuring the
+     <sup class='textsuperscript'><span class='cmr-10'>206</span></sup>Pb/<sup class='textsuperscript'><span class='cmr-10'>238</span></sup>U-ratio in a representative number of U-bearing mineral grains from that rock.
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>The true <sup class='textsuperscript'><span class='cmr-10'>206</span></sup>Pb/<sup class='textsuperscript'><span class='cmr-10'>238</span></sup>U-ratio of a U-bearing mineral is unknown but can be estimated by
+     repeatedly measuring the ratio of <sup class='textsuperscript'><span class='cmr-10'>206</span></sup>Pb- and <sup class='textsuperscript'><span class='cmr-10'>238</span></sup>U- ions extracted from that mineral in a
+     mass spectrometer.
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>The spatial distribution of arsenic in groundwater is unknown but can be estimated by
+     measuring the arsenic content of a finite number of water wells.</dd></dl>
+<!-- l. 36 --><p class='indent'>   Thus, pretty much everything that we do as Earth Scientists involves statistics in one way or
+another. We need statistics to plot, summarise, average, interpolate and extrapolate data; to quantify
+the precision of quantitative inferences; to fit analytical models to our measurements; to classify data
+and to extract patterns from it.
+</p><!-- l. 42 --><p class='indent'>   The field of statistics is as vast as it is deep and it is simply impossible to cover all its aspects in a
+single text. These notes are meant as a basic statistical ‘survival guide’ for geoscientists, which may be
+used as a starting point for further study. There are dozens of statistics textbooks that could be used
+for this purpose. Two books that I have consulted whilst writing these notes are “Mathematical
+Statistics and Data Analysis” by John A. Rice (Duxbury Press), which provides an in-depth
+introduction to general statistics; and “Statistics and Data Analysis in Geology” by John C. Davis
+(Wiley), which presents an excellent and very detailed introduction to geoscience-specific
+statistics.
+</p><!-- l. 54 --><p class='indent'>   Important though a basic understanding of statistics may be, it is only when this understanding is
+combined with some programming skills that it becomes truly <span class='cmti-10x-x-109'>useful</span>. These notes take a hands-on
+approach, using a popular statistical programming language called <span class='cmtt-10x-x-109'>R</span>. To make life easier and lower the
+barrier to using the statistical methods described herein, a large number of datasets and predefined <span class='cmtt-10x-x-109'>R</span>
+functions have been bundled in an accompanying <span class='cmtt-10x-x-109'>R</span>-package called <span class='cmtt-10x-x-109'>geostats</span>. To demonstrate the
+versatility of <span class='cmtt-10x-x-109'>R</span>, all the 187 figures in these notes were made with <span class='cmtt-10x-x-109'>R</span>, without involving
+any other graphics software. Most of these figures can be reproduced using the <span class='cmtt-10x-x-109'>geostats</span>
+package.
+</p><!-- l. 67 --><p class='indent'>   These notes begin by introducing the basic principles of general statistics, before moving on to
+                                                                                       
+                                                                                       
+‘geological’ data. Their main purpose is to instill a critical attitude in the student, and to raise an
+awareness of the many pitfalls of blindly applying statistical ‘black boxes’ to geological problems. For
+example, Chapters <a href='geostatsch2.html#plotting-data'>2<!-- tex4ht:ref: ch:plotting  --></a> and <a href='geostatsch3.html#summary-statistics'>3<!-- tex4ht:ref: ch:summary-statistics  --></a> introduce basic notions of exploratory data analysis using plots and
+summary statistics. Right from the start they will show that geological data, such as sedimentary clast
+sizes or reservoir porosity measurements, cannot readily be analysed using these techniques without
+some simple pre-treatment.
+</p><!-- l. 78 --><p class='indent'>   Chapters <a href='geostatsch4.html#probability'>4<!-- tex4ht:ref: ch:probability  --></a>, <a href='geostatsch5.html#the-binomial-distribution'>5<!-- tex4ht:ref: ch:binomial  --></a> and <a href='geostatsch6.html#the-poisson-distribution'>6<!-- tex4ht:ref: ch:poisson  --></a> introduce the basic principles of probability theory, and uses these to derive
+two classical examples of discrete probability distributions, namely the binomial and Poisson
+distributions. These two distributions are used as a vehicle to introduce the important
+concepts of parameter estimation, hypothesis tests and confidence intervals. Here the text
+goes into considerably more detail than it does elsewhere. In a departure from many other
+introductory texts, Section <a href='geostatsch5.html#parameter-estimation'>5.1<!-- tex4ht:ref: sec:binompar  --></a> briefly introduces the method of maximum likelihood. This
+topic is revisited again in Sections <a href='geostatsch6.html#parameter-estimation1'>6.2<!-- tex4ht:ref: sec:poispar  --></a>, <a href='geostatsch7.html#parameter-estimation2'>7.4<!-- tex4ht:ref: sec:normalparameters  --></a>, <a href='geostatsch8.html#fisher-information'>8.4<!-- tex4ht:ref: sec:FisherInformation  --></a> and <a href='geostatsch10.html#maximum-likelihood'>10.3<!-- tex4ht:ref: sec:MLregression  --></a>. Even though few geoscientists
+may use maximum likelihood theory themselves, it is nevertheless useful that they are
+aware of its main principles, because these principles underlie many common statistical
+tools.
+</p><!-- l. 94 --><p class='indent'>   Chapter <a href='geostatsch7.html#the-normal-distribution'>7<!-- tex4ht:ref: ch:normal  --></a> discusses the normal or Gaussian distribution. It begins with an empirical
+demonstration of the central limit theorem in one and two dimensions. This demonstration serves as an
+explanation of “what is so normal about the Gaussian distribution?”. This is an important question
+because much of the remainder of the notes (including Chapters <a href='geostatsch11.html#fractals-and-chaos'>11<!-- tex4ht:ref: ch:fractals  --></a>, <a href='geostatsch14.html#compositional-data'>14<!-- tex4ht:ref: ch:compositional  --></a> and <a href='geostatsch15.html#directional-data'>15<!-- tex4ht:ref: ch:directional  --></a>) point out that many
+geological datasets are <span class='cmti-10x-x-109'>not </span>normal. Ignoring this non-normality can lead to biased and sometimes
+nonsensical results.
+</p><!-- l. 104 --><p class='indent'>   Scientists use measurements to make quantitative inferences about the world. Random
+sampling fluctuations can have a significant effect on these inferences, and it is important that
+these are evaluated before drawing any scientific conclusions. In fact, it may be argued
+that estimating the precision of a quantitative inference is as important as the inference
+itself. Chapter <a href='geostatsch8.html#error-estimation'>8<!-- tex4ht:ref: ch:errorprop  --></a> uses basic calculus to derive some generic error propagation formulas.
+However, these formulas are useful regardless of whether one is able to derive them or not. The
+error propagation chapter points out a strong dependency of statistical precision on sample
+size.
+</p><!-- l. 115 --><p class='indent'>   This sample size dependency is further explored in Chapter <a href='geostatsch9.html#comparing-distributions'>9<!-- tex4ht:ref: ch:comparingdistributions  --></a>, which introduces a number of
+statistical tests to compare one dataset with a theoretical distribution, or to compare two datasets
+with each other. Useful though these tests are in principle, in practice their outcome should be treated
+with caution. Here we revisit an important caveat that is also discussed in Section <a href='geostatsch5.html#pitfalls-of-statistical-hypothesis-testing'>5.5<!-- tex4ht:ref: sec:pitfalls  --></a>, namely that
+the <span class='cmti-10x-x-109'>power </span>of statistical tests to detect even the tiniest violation of a null hypothesis, monotonically
+increases with sample size. This is the reason why statistical hypothesis tests have come under
+increasing scrutiny in recent years. Chapter <a href='geostatsch9.html#comparing-distributions'>9<!-- tex4ht:ref: ch:comparingdistributions  --></a> advocates that, rather than testing whether a
+hypothesis is true or false, it is much more productive to quantify ‘how false’ said hypothesis
+is.
+</p><!-- l. 130 --><p class='indent'>   Chapter <a href='geostatsch10.html#regression'>10<!-- tex4ht:ref: ch:regression  --></a> introduces linear regression using the method of least squares. But whereas most
+introductory statistics texts only use least squares, these notes also demonstrate the mathematical
+equivalence of least squares with the method of maximum likelihood using normal residuals.
+The advantage of this approach is that it facilitates the derivation of confidence intervals
+and prediction intervals for linear fits, using the error propagation methods of Chapter <a href='geostatsch8.html#error-estimation'>8<!-- tex4ht:ref: ch:errorprop  --></a>.
+The method of maximum likelihood also provides a natural route towards more advanced
+weighted regression algorithms that account for correlated uncertainties in both variables
+(Section <a href='geostatsch10.html#weighted-regression'>10.5<!-- tex4ht:ref: sec:weightedregression  --></a>).
+                                                                                       
+                                                                                       
+</p><!-- l. 143 --><p class='indent'>   Chapter <a href='geostatsch11.html#fractals-and-chaos'>11<!-- tex4ht:ref: ch:fractals  --></a> covers the subjects of fractals and chaos. These topics may seem a bit esoteric at first
+glance, but do play a key role in the geosciences. We will see that the scale invariance of many
+geological processes gives rise to data that cannot be captured by conventional probability
+distributions. Earthquake magnitudes, fracture networks and the grain size distribution of glacial till
+are just three examples of quantities that follow power law distributions, which do not have a well
+defined mean. In the briefest of introductions to the fascinating world of deterministic chaos,
+Section <a href='geostatsch11.html#chaos'>11.4<!-- tex4ht:ref: sec:chaos  --></a> uses a simple magnetic pendulum example to introduce the ‘butterfly effect’, which
+describes the phenomenon whereby even simple systems of nonlinear equations can give rise to
+unpredictable and highly complex behaviour.
+</p><!-- l. 157 --><p class='indent'>   Chapters <a href='geostatsch12.html#unsupervised-learning'>12<!-- tex4ht:ref: ch:unsupervised  --></a> and <a href='geostatsch13.html#supervised-learning'>13<!-- tex4ht:ref: ch:supervised  --></a> introduce some simple algorithms for unsupervised and supervised machine
+learning, respectively. As the name suggests, unsupervised learning helps scientists visualise and
+analyse large datasets without requiring any prior knowledge of their underlying structure. It includes
+multivariate ordination techniques such as Principal Component Analysis (PCA, Section <a href='geostatsch12.html#principal-component-analysis'>12.1<!-- tex4ht:ref: sec:PCA  --></a>) and
+Multidimensional Scaling (MDS, Section <a href='geostatsch12.html#multidimensional-scaling'>12.2<!-- tex4ht:ref: sec:MDS  --></a>); as well as the k-means (Section <a href='geostatsch12.html#kmeans-clustering'>12.3<!-- tex4ht:ref: sec:kmeans  --></a>) and hierarchical
+(Section <a href='geostatsch12.html#hierarchical-clustering'>12.4<!-- tex4ht:ref: sec:hierarchical  --></a>) clustering algorithms. Supervised learning algorithms such as discriminant analysis
+(Section <a href='geostatsch13.html#discriminant-analysis'>13.1<!-- tex4ht:ref: sec:LDA  --></a>) and decision trees (Section <a href='geostatsch13.html#decision-trees'>13.2<!-- tex4ht:ref: sec:CART  --></a>) define decision rules to identify pre-defined groups in
+some training data. These rules can then be used to assign a dataset of new samples to one of these
+same groups.
+</p><!-- l. 173 --><p class='indent'>   Chapter <a href='geostatsch14.html#compositional-data'>14<!-- tex4ht:ref: ch:compositional  --></a> discusses compositional data, which are one of the most common data types in the
+Earth Sciences. Chemical compositions and the relative abundances of minerals, isotopes and animal
+species are all strictly positive quantities that can be renormalised to a constant sum. They cannot be
+safely analysed by statistical methods that assume normal distributions. Even the simplest statistical
+operations such as the calculation of an arithmetic mean or a standard deviation can go horribly wrong
+when applied to compositional data. Fortunately, the compositional data conundrum can be solved
+using a simple data transformation using logratios (Section <a href='geostatsch14.html#logratio-transformations'>14.2<!-- tex4ht:ref: sec:logratios  --></a>). Following logratio transformation,
+compositional datasets can be safely averaged or analysed by more sophisticated statistical
+methods.
+</p><!-- l. 187 --><p class='indent'>   Directional data such as compass bearings and geographical coordinates are another type of
+measurement that is probably more common in the Earth Sciences than in any other discipline.
+Chapter <a href='geostatsch15.html#directional-data'>15<!-- tex4ht:ref: ch:directional  --></a> shows that, like the compositional data of Chapter <a href='geostatsch14.html#compositional-data'>14<!-- tex4ht:ref: ch:compositional  --></a>, also directional data cannot be
+safely analysed with ‘normal statistics’. For example, the arithmetic mean of two angles 1<span class='mathjax-inline'>\(^\circ \)</span> and 359<span class='mathjax-inline'>\(^\circ \)</span> is
+180<span class='mathjax-inline'>\(^\circ \)</span>, which is clearly a nonsensical result. Chapter <a href='geostatsch15.html#directional-data'>15<!-- tex4ht:ref: ch:directional  --></a> introduces the vector sum as a better way to
+average directional data, both in one dimension (i.e., a circle, Sections <a href='geostatsch15.html#circular-data'>15.1<!-- tex4ht:ref: sec:circular  --></a>–<a href='geostatsch15.html#circular-distributions'>15.2<!-- tex4ht:ref: sec:circular-distributions  --></a>) and two dimensions
+(i.e., a sphere, Sections <a href='geostatsch15.html#spherical-data'>15.3<!-- tex4ht:ref: sec:spherical-data  --></a>–<a href='geostatsch15.html#spherical-distributions'>15.4<!-- tex4ht:ref: sec:spherical-distributions  --></a>).
+</p><!-- l. 201 --><p class='indent'>   The spatial dimension is crucially important for the Earth Sciences. <span class='cmti-10x-x-109'>Geostatistics </span>is a subfield of
+statistics that specifically deals with this dimension. Chapter <a href='geostatsch16.html#spatial-data'>16<!-- tex4ht:ref: ch:spatial  --></a> provides a basic introduction to
+kriging interpolation, which is a widely used method to create topographical and compositional maps
+from a set of sparsely distributed measurements. This chapter concludes the theoretical
+half of these notes. The remainder of the text (Chapters <a href='geostatsch17.html#an-introduction-to-r'>17<!-- tex4ht:ref: ch:R  --></a>–<a href='geostatsch19.html#solutions'>19<!-- tex4ht:ref: ch:solutions  --></a>) is dedicated to practical
+exercises.
+</p><!-- l. 211 --><p class='indent'>   Chapter <a href='geostatsch17.html#an-introduction-to-r'>17<!-- tex4ht:ref: ch:R  --></a> provides an extensive introduction to the <span class='cmtt-10x-x-109'>R </span>programming language. It comprises
+16 sections, one for each preceding chapter, and reproduces most of the examples that were covered in
+the first half of the text. Fortunately, several statistical procedures that are quite complicated to do
+manually, turn out to be really simple in <span class='cmtt-10x-x-109'>R</span>. For example, the binomial hypothesis test of
+Section <a href='geostatsch5.html#hypothesis-tests'>5.2<!-- tex4ht:ref: sec:binomH  --></a> involves six different manual steps, or one simple <span class='cmtt-10x-x-109'>R </span>command called <span class='cmtt-10x-x-109'>binom.test</span>.
+And the Poisson test of Section <a href='geostatsch6.html#hypothesis-tests1'>6.3<!-- tex4ht:ref: sec:poishyp  --></a> is implemented in an equally simple function called
+<span class='cmtt-10x-x-109'>poisson.test</span>.
+                                                                                       
+                                                                                       
+</p><!-- l. 223 --><p class='indent'>   Despite this simplicity, learning <span class='cmtt-10x-x-109'>R </span>does present the reader with a steep learning curve. The only
+way to climb this curve is to practice. One way to do so is to solve the exercises in Chapter <a href='geostatsch18.html#exercises'>18<!-- tex4ht:ref: ch:exercises  --></a>. Like
+the <span class='cmtt-10x-x-109'>R </span>tutorials of Chapter <a href='geostatsch17.html#an-introduction-to-r'>17<!-- tex4ht:ref: ch:R  --></a>, these exercises are also grouped in 16 sections, one for each of the
+16 theory chapters. Most of the exercises can be solved with <span class='cmtt-10x-x-109'>R</span>, using the functions provided in
+Chapter <a href='geostatsch17.html#an-introduction-to-r'>17<!-- tex4ht:ref: ch:R  --></a>. Fully worked solutions are provided in Chapter <a href='geostatsch19.html#solutions'>19<!-- tex4ht:ref: ch:solutions  --></a>, which again comprises
+16 sections.
+</p><!-- l. 233 --><p class='indent'>   I am grateful to my students Peter Elston, Veerle Troelstra and Shiqi Zheng for pointing out
+mistakes and inconsistencies in earlier versions of these notes. I would also like to thank Jianmei Wang
+for thoroughly checking Chapters 1–6. The source code of the <span class='cmtt-10x-x-109'>geostats </span>package and of these notes are
+provided on GitHub at  <a href='https://github.com/pvermees/geostats/'><span class='cmtt-10x-x-109'>https://github.com/pvermees/geostats/</span></a>. Should you find any remaining
+mistakes in the text or bugs in the software, then you can correct them there and issue a pull
+request. Or alternatively, you can simply drop me an email. Thanks in advance for your
+help!
+</p>
+                                                                                       <div class='flushright'>
+<!-- l. 244 --><p class='noindent'>
+ Pieter Vermeesch<br />
+University College London<br />
+December 2026</p></div>
+                                                                                       
+                                                                                       
+   <!-- l. 1 --><div class='crosslinks'><p class='noindent'>[<a href='geostatsch2.html'>next</a>] [<a href='geostatsli1.html'>prev</a>] [<a href='geostatsli1.html#tailgeostatsli1.html'>prev-tail</a>] [<a href='geostatsch1.html'>front</a>] [<a href='index.html#geostatsch1.html'>up</a>] </p></div>
+<!-- l. 1 --><p class='indent'>   <a id='tailgeostatsch1.html'></a> </p> 
+</body> 
+</html>

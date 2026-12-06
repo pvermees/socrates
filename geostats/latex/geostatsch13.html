@@ -1,0 +1,289 @@
+<!DOCTYPE html> 
+<html lang='en-US' xml:lang='en-US'> 
+<head><title>13 Supervised learning</title> 
+<meta charset='utf-8' /> 
+<meta content='TeX4ht (https://tug.org/tex4ht/)' name='generator' /> 
+<meta content='width=device-width,initial-scale=1' name='viewport' /> 
+<link href='geostats.css' rel='stylesheet' type='text/css' /> 
+<meta content='geostats.tex' name='src' /> 
+<script>window.MathJax = { tex: { packages: {"[+]": ["tagformat"]}, tags: "ams", tagformat: { number: function (n) { var chapter = parseInt(document.title); return isNaN(chapter) ? String(n) : chapter + "." + n; } }, macros: { gap: "\\hspace{4pt}", tgap: "\\hspace{1pt}" } } }</script> 
+<script async='async' id='MathJax-script' src='https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js' type='text/javascript'></script>  
+</head><body>
+   <!-- l. 1 --><div class='crosslinks'><p class='noindent'>[<a href='geostatsch14.html'>next</a>] [<a href='geostatsch12.html'>prev</a>] [<a href='geostatsch12.html#tailgeostatsch12.html'>prev-tail</a>] [<a href='#tailgeostatsch13.html'>tail</a>] [<a href='index.html#geostatsch13.html'>up</a>] </p></div>
+   <h2 class='chapterHead' id='supervised-learning'><span class='titlemark'>Chapter 13</span><br /><a id='x15-6700013'></a>Supervised learning</h2>
+<!-- l. 4 --><p class='noindent'>Consider a collection of fresh basalt samples originating from different tectonic settings (e.g., mid
+ocean ridges, ocean islands and island arcs). Suppose that we have analysed the chemical composition
+of these samples (i.e., the concentration of SiO<sub class='textsubscript'><span class='cmr-10'>2</span></sub>, Al<sub class='textsubscript'><span class='cmr-10'>2</span></sub>O<sub class='textsubscript'><span class='cmr-10'>3</span></sub>, etc). Further suppose that we have also
+analysed a basaltic rock from an ophiolite of unknown origin. Can we recover the original tectonic
+setting of the ophiolite?<br class='newline' />
+</p><!-- l. 13 --><p class='indent'>   This is one example of a supervised learning problem. Whereas the unsupervised learning
+algorithms of chapter <a href='geostatsch12.html#unsupervised-learning'>12<!-- tex4ht:ref: ch:unsupervised  --></a> do not require prior knowledge about the data, the supervised learning
+algorithms of this chapter use <span class='cmbx-10x-x-109'>training data </span>to classify samples into pre-defined categories. Once the
+classification is complete, the same decision rules can then be used to assign a new sample of unknown
+affinity to one of these categories.<br class='newline' />
+</p><!-- l. 21 --><p class='indent'>   This chapter will introduce two supervised learning techniques. Discriminant analysis
+(Section <a href='#discriminant-analysis'>13.1<!-- tex4ht:ref: sec:LDA  --></a>) is a method that is similar in some ways to PCA (Section <a href='geostatsch12.html#principal-component-analysis'>12.1<!-- tex4ht:ref: sec:PCA  --></a>), whereas decision
+trees (Section <a href='#decision-trees'>13.2<!-- tex4ht:ref: sec:CART  --></a>) are similar in some ways to the hierarchical clustering algorithm of
+Section <a href='geostatsch12.html#hierarchical-clustering'>12.4<!-- tex4ht:ref: sec:hierarchical  --></a>.
+   
+</p>
+   <h3 class='sectionHead' id='discriminant-analysis'><span class='titlemark'>13.1   </span> <a id='x15-6800013.1'></a>Discriminant Analysis</h3>
+<!-- l. 30 --><p class='noindent'>Consider a dataset <span class='mathjax-inline'>\(X\)</span> containing a large number of <span class='mathjax-inline'>\(N\)</span>-dimensional data, which belong to one of <span class='mathjax-inline'>\(K\)</span> classes.
+We are trying to decide which of these classes an unknown sample <span class='mathjax-inline'>\(x\)</span> belongs to. This question is
+answered by Bayes’ Rule (Section <a href='geostatsch4.html#conditional-probability'>4.3<!-- tex4ht:ref: sec:conditionalprobability  --></a>): the decision <span class='mathjax-inline'>\(d\)</span> is the class <span class='mathjax-inline'>\(G\)</span> (<span class='mathjax-inline'>\(1 \leq G \leq K\)</span>) that has the highest <span class='cmbx-10x-x-109'>posterior
+probability </span>given the data <span class='mathjax-inline'>\(x\)</span>: </p><div class='mathjax-env mathjax-equation'>\begin{equation} \label {eq:bayesRule} d = \underset {k=1,\ldots ,K}{\operatorname {arg\,max}} P(G=k|X=x) \end{equation}</div><p><a id='x15-68001r1'></a>
+<!-- l. 42 --></p><p class='indent'>   This posterior probability can be calculated using Bayes’ Theorem (Equation <a href='geostatsch4.html#x6-18006r11'>4.11<!-- tex4ht:ref: eq:Bayes  --></a>):
+</p><div class='mathjax-env mathjax-equation'>\begin{equation} \label {eq:bayesTheorem} P(G|X) \propto P(X|G)P(G) \end{equation}</div><p><a id='x15-68002r2'></a>
+<!-- l. 49 --></p><p class='noindent'>where <span class='mathjax-inline'>\(P(X|G)\)</span> is the <span class='cmbx-10x-x-109'>likelihood </span>of the data in a given class and <span class='mathjax-inline'>\(P(G)\)</span> the <span class='cmbx-10x-x-109'>prior probability </span>of the class, which we
+will assume to be uniform; i.e., <span class='mathjax-inline'>\(P(G=1)=P(G=2)=\ldots =P(G=K)=1/K\)</span>. Therefore, plugging Equation <a href='#x15-68002r2'>13.2<!-- tex4ht:ref: eq:bayesTheorem  --></a> into Equation <a href='#x15-68001r1'>13.1<!-- tex4ht:ref: eq:bayesRule  --></a> reduces Bayes’
+Rule to a comparison of likelihoods. We now make the simplifying assumption of multivariate
+normality: </p><div class='mathjax-env mathjax-equation'>\begin{equation} \label {eq:multiNorm} P(X=x|G=k) = \frac {\exp \left [ -\frac {1}{2}(x-\mu _k)^T\Sigma _k^{-1}(x-\mu _k) \right ]}{\sqrt {(2\pi )^N|\Sigma _k|}} \end{equation}</div><p><a id='x15-68003r3'></a>
+<!-- l. 61 --></p><p class='noindent'>where <span class='mathjax-inline'>\(\mu _k\)</span> and <span class='mathjax-inline'>\(\Sigma _k\)</span> are the mean and covariance of the <span class='mathjax-inline'>\(k\)</span><sup class='textsuperscript'><span class='cmr-10'>th</span></sup> class and <span class='mathjax-inline'>\((x-\mu _k)^T\)</span> indicates the transpose of the matrix (<span class='mathjax-inline'>\(x-\mu _k\)</span>).
+Using Equation <a href='#x15-68003r3'>13.3<!-- tex4ht:ref: eq:multiNorm  --></a> and taking logarithms, Equation <a href='#x15-68001r1'>13.1<!-- tex4ht:ref: eq:bayesRule  --></a> becomes: </p><div class='mathjax-env mathjax-equation'>\begin{equation} \label {eq:quadRule} d = \underset {k=1,\ldots ,K}{\operatorname {arg\,max}} \left [-\frac {1}{2}\ln |\Sigma _k| - \frac {1}{2}(x-\mu _k)^T\Sigma _k^{-1}(x-\mu _k)\right ] \end{equation}</div><p><a id='x15-68004r4'></a>
+<!-- l. 73 --></p><p class='indent'>   Equation <a href='#x15-68004r4'>13.4<!-- tex4ht:ref: eq:quadRule  --></a> forms the basis for <span class='cmbx-10x-x-109'>quadratic discriminant analysis </span>(QDA). Let us illustrate this
+procedure with a simple bivariate dataset comprising three classes:<br class='newline' />
+</p><!-- l. 77 --><p class='noindent' id='quadratic-discriminant-analysis-of-synthetic-data-a-the-bivariate-training-data-comprise-three-classes-that-are-marked-by-crosses-circles-and-triangles-respectively-b-fitting-three-bivariate-normal-distributions-to-the-data-produces-c-curved-decision-boundaries-between-the-three-distributions'><img alt='PIC' class='graphics' src='../figures/QDA.svg' style='width:100%' /> <a id='x15-68005r1'></a>
+</p>
+<figcaption class='caption'><span class='id'>Figure 13.1: </span><span class='content'>Quadratic discriminant analysis of synthetic data: a) the bivariate training data
+comprise three classes that are marked by crosses, circles and triangles, respectively; b) fitting
+three bivariate normal distributions to the data produces c) curved decision boundaries between
+the three distributions.<br class='newline' />
+</span></figcaption><!-- tex4ht:label?: x15-68005r1  --><p>
+   If we have a new sample of unknown affinity, then we can simply plot its <span class='mathjax-inline'>\((x,y)\)</span>-composition on
+Figure <a href='#quadratic-discriminant-analysis-of-synthetic-data-a-the-bivariate-training-data-comprise-three-classes-that-are-marked-by-crosses-circles-and-triangles-respectively-b-fitting-three-bivariate-normal-distributions-to-the-data-produces-c-curved-decision-boundaries-between-the-three-distributions'>13.1<!-- tex4ht:ref: fig:QDA  --></a>.c) and classify it in one of the three groups depending on the decision boundaries.<br class='newline' />
+<!-- l. 90 --></p><p class='indent'>   Usually, <span class='mathjax-inline'>\(\mu _k\)</span> and <span class='mathjax-inline'>\(\Sigma _k\)</span> are not known, and must be estimated from the training data. If we make the
+                                                                                       
+                                                                                       
+additional assumption that all the classes share the same covariance structure (i.e., <span class='mathjax-inline'>\(\Sigma _k = \Sigma \)</span> for all <span class='mathjax-inline'>\(k\)</span>), then
+Equation <a href='#x15-68001r1'>13.1<!-- tex4ht:ref: eq:bayesRule  --></a> simplifies to: </p><div class='mathjax-env mathjax-equation'>\begin{equation} \label {eq:linRule} d = \underset {k=1,\ldots ,K}{\operatorname {arg\,max}}\left [ x^T\Sigma ^{-1}\mu _k-\frac {1}{2}\mu _k^T\Sigma ^{-1}\mu _k \right ] \end{equation}</div><p><a id='x15-68006r5'></a>
+<!-- l. 100 --></p><p class='indent'>   This is the basis of <span class='cmbx-10x-x-109'>linear discriminant analysis </span>(LDA), which has some desirable
+properties. Because Equation <a href='#x15-68006r5'>13.5<!-- tex4ht:ref: eq:linRule  --></a> is linear in <span class='mathjax-inline'>\(x\)</span>, the decision boundaries between the different
+classes are straight lines. Figure <a href='#linear-discriminant-analysis-of-a-second-synthetic-dataset-a-the-bivariate-training-data-comprise-the-same-three-classes-as-figureref-figqda-b-fitting-three-bivariate-normal-distributions-to-the-data-with-the-same-covariance-matrix-c-produces-linear-decision-boundaries-between-the-three-distributions-'>13.2<!-- tex4ht:ref: fig:LDA  --></a> illustrates this phenomenon with a second bivariate
+dataset:<br class='newline' />
+</p><!-- l. 106 --><p class='noindent' id='linear-discriminant-analysis-of-a-second-synthetic-dataset-a-the-bivariate-training-data-comprise-the-same-three-classes-as-figureref-figqda-b-fitting-three-bivariate-normal-distributions-to-the-data-with-the-same-covariance-matrix-c-produces-linear-decision-boundaries-between-the-three-distributions-'><img alt='PIC' class='graphics' src='../figures/LDA.svg' style='width:100%' /> <a id='x15-68007r2'></a>
+</p>
+<figcaption class='caption'><span class='id'>Figure 13.2:  </span><span class='content'>Linear  discriminant  analysis  of  a  second  synthetic  dataset:  a)  the  bivariate
+training data comprise the same three classes as Figure <a href='#quadratic-discriminant-analysis-of-synthetic-data-a-the-bivariate-training-data-comprise-three-classes-that-are-marked-by-crosses-circles-and-triangles-respectively-b-fitting-three-bivariate-normal-distributions-to-the-data-produces-c-curved-decision-boundaries-between-the-three-distributions'>13.1<!-- tex4ht:ref: fig:QDA  --></a>; b) fitting three bivariate normal
+distributions to the data with the same covariance matrix c) produces linear decision boundaries
+between the three distributions.
+</span></figcaption><!-- tex4ht:label?: x15-68007r2  --><p>
+   LDA can also be used to reduce the dimensionality of datasets in a similar way to PCA. Recall
+that, in Section <a href='geostatsch12.html#principal-component-analysis'>12.1<!-- tex4ht:ref: sec:PCA  --></a>, we used a simple toy example to show how PCA can be used to project a
+two-dimensional dataset onto a one dimensional line. We can use another a toy example to illustrate
+how LDA can achieve the same effect with a different aim. Consider a mixed dataset of two bivariate
+samples, <span class='mathjax-inline'>\(X\)</span> and <span class='mathjax-inline'>\(Y\)</span>: </p><div class='mathjax-env mathjax-equation'>\begin{equation} X = {\begin {array}{@{}c@{}c@{}}&amp;\begin {array}{cc}\overset {\textstyle \hphantom {\begin {matrix}a\\3\\0\\9\end {matrix}}}{a}&amp;\overset {\textstyle \hphantom {\begin {matrix}b\\0\\2\\19\end {matrix}}}{b}\end {array}\\\begin {array}{c}\overset {\textstyle \hphantom {}}{1}\vphantom {301}\\2\vphantom {022}\\3\vphantom {9193}\end {array}&amp;\left [\begin {array}{cc}\overset {\textstyle \hphantom {\begin {matrix}a\\3\\0\\9\end {matrix}}}{3}\vphantom {301}&amp;\overset {\textstyle \hphantom {\begin {matrix}b\\0\\2\\19\end {matrix}}}{0}\\0\vphantom {022}&amp;2\\9\vphantom {9193}&amp;19\end {array}\right ]\end {array}} \mbox {~and~} Y = {\begin {array}{@{}c@{}c@{}}&amp;\begin {array}{cc}\overset {\textstyle \hphantom {\begin {matrix}a\\60\\69\\66\end {matrix}}}{a}&amp;\overset {\textstyle \hphantom {\begin {matrix}b\\19\\36\\38\end {matrix}}}{b}\end {array}\\\begin {array}{c}\overset {\textstyle \hphantom {}}{1}\vphantom {60191}\\2\vphantom {69362}\\3\vphantom {66383}\end {array}&amp;\left [\begin {array}{cc}\overset {\textstyle \hphantom {\begin {matrix}a\\60\\69\\66\end {matrix}}}{60}\vphantom {60191}&amp;\overset {\textstyle \hphantom {\begin {matrix}b\\19\\36\\38\end {matrix}}}{19}\\69\vphantom {69362}&amp;36\\66\vphantom {66383}&amp;38\end {array}\right ]\end {array}} \label {eq:XY} \end{equation}</div><p><a id='x15-68008r6'></a>
+<!-- l. 130 --></p><p class='indent'>   Calculate the means of <span class='mathjax-inline'>\(X\)</span> and <span class='mathjax-inline'>\(Y\)</span> </p><div class='mathjax-env mathjax-equation'>\begin{equation} \bar {X} {\begin {array}{@{}c@{}c@{}}&amp;\begin {array}{cc}\overset {\textstyle \hphantom {\begin {matrix}a\\4\end {matrix}}}{a}&amp;\overset {\textstyle \hphantom {\begin {matrix}b\\7\end {matrix}}}{b}\end {array}\\\begin {array}{c}\overset {\textstyle \hphantom {}}{=}\vphantom {47=}\end {array}&amp;\left [\begin {array}{cc}\overset {\textstyle \hphantom {\begin {matrix}a\\4\end {matrix}}}{4}\vphantom {47=}&amp;\overset {\textstyle \hphantom {\begin {matrix}b\\7\end {matrix}}}{7}\end {array}\right ]\end {array}} \mbox {~and~} \bar {Y} {\begin {array}{@{}c@{}c@{}}&amp;\begin {array}{cc}\overset {\textstyle \hphantom {\begin {matrix}a\\65\end {matrix}}}{a}&amp;\overset {\textstyle \hphantom {\begin {matrix}b\\31\end {matrix}}}{b}\end {array}\\\begin {array}{c}\overset {\textstyle \hphantom {}}{=}\vphantom {6531=}\end {array}&amp;\left [\begin {array}{cc}\overset {\textstyle \hphantom {\begin {matrix}a\\65\end {matrix}}}{65}\vphantom {6531=}&amp;\overset {\textstyle \hphantom {\begin {matrix}b\\31\end {matrix}}}{31}\end {array}\right ]\end {array}} \end{equation}</div><p><a id='x15-68009r7'></a>
+<!-- l. 139 --></p><p class='noindent'>and the <span class='cmti-10x-x-109'>within-group </span>covariance matrix: </p><div class='mathjax-env mathjax-equation'>\begin{equation} \Sigma _w = \frac {\Sigma _{X1} + \Sigma _{X2} + \ldots + \Sigma _{Y3}}{6-2} \end{equation}</div><p><a id='x15-68010r8'></a>
+<!-- l. 144 --></p><p class='noindent'>where </p><div class='mathjax-env mathjax-align'>\begin{align} \Sigma _{X1} &amp; = \left [ \begin {array}{@{}c@{}c@{}} (3-4)^2 &amp; (3-4)(0-7) \cr (3-4)(0-7) &amp; (0-7)^2 \end {array} \right ], \\ \Sigma _{X2} &amp; = \left [ \begin {array}{@{}c@{}c@{}} (0-4)^2 &amp; (0-4)(2-7) \cr (0-4)(2-7) &amp; (2-7)^2 \end {array} \right ], \ldots \\ \Sigma _{Y3} &amp; = \left [ \begin {array}{@{}c@{}c@{}} (66-65)^2 &amp; (66-65)(38-31) \cr (66-65)(38-31) &amp; (38-31)^2 \end {array} \right ]. \end{align}</div><p><a id='x15-68011r9'></a>
+<!-- l. 169 --></p><p class='noindent'>so that: </p><div class='mathjax-env mathjax-equation'>\begin{equation} \Sigma _w = \left [ \begin {array}{@{}cc@{}} 21 &amp; 43.5 \cr 43.5 &amp; 109 \end {array} \right ] \end{equation}</div><p><a id='x15-68012r10'></a>
+<!-- l. 179 --></p><p class='indent'>   The linear discriminant function is obtained by maximising the difference between the group means
+relative to the within-group (co)variance: </p><div class='mathjax-env mathjax-equation'>\begin{equation} \mbox {LD} = \Sigma _w^{-1} \left (\bar {Y}-\bar {X}\right ) {\begin {array}{@{}c@{}c@{}}&amp;\begin {array}{cc}\overset {\textstyle \hphantom {\begin {matrix}a\\14.1\end {matrix}}}{a}&amp;\overset {\textstyle \hphantom {\begin {matrix}b\\-5.42\end {matrix}}}{b}\end {array}\\\begin {array}{c}\overset {\textstyle \hphantom {}}{=}\vphantom {14.1-5.42=}\end {array}&amp;\left [\begin {array}{cc}\overset {\textstyle \hphantom {\begin {matrix}a\\14.1\end {matrix}}}{14.1}\vphantom {14.1-5.42=}&amp;\overset {\textstyle \hphantom {\begin {matrix}b\\-5.42\end {matrix}}}{-5.42}\end {array}\right ]\end {array}} \label {eq:LD} \end{equation}</div><p><a id='x15-68013r11'></a>
+<!-- l. 188 --></p><p class='indent'>   <span class='cmtt-10x-x-109'>R</span>’s <span class='cmtt-10x-x-109'>lda() </span>function (Section <a href='geostatsch17.html#supervised-learning1'>17.13<!-- tex4ht:ref: sec:R-supervised  --></a>.<a href='geostatsch17.html#x19-990011'>1<!-- tex4ht:ref: it:LDA  --></a>) normalises the linear discriminant function as follows:
+</p><div class='mathjax-env mathjax-equation'>\begin{equation} \mbox {LD}' = \frac {\mbox {LD}}{\sqrt {\mbox {LD}^T\,\Sigma _w\,\mbox {LD}}} {\begin {array}{@{}c@{}c@{}}&amp;\begin {array}{cc}\overset {\textstyle \hphantom {\begin {matrix}a\\0.52\end {matrix}}}{a}&amp;\overset {\textstyle \hphantom {\begin {matrix}b\\-0.20\end {matrix}}}{b}\end {array}\\\begin {array}{c}\overset {\textstyle \hphantom {}}{=}\vphantom {0.52-0.20=}\end {array}&amp;\left [\begin {array}{cc}\overset {\textstyle \hphantom {\begin {matrix}a\\0.52\end {matrix}}}{0.52}\vphantom {0.52-0.20=}&amp;\overset {\textstyle \hphantom {\begin {matrix}b\\-0.20\end {matrix}}}{-0.20}\end {array}\right ]\end {array}} \label {eq:LD1'} \end{equation}</div><p><a id='x15-68014r12'></a>
+<!-- l. 197 --></p><p class='indent'>   The projected coordinates for the two samples then become: </p><div class='mathjax-env mathjax-equation'>\begin{equation} \left [ \begin {array}{c} X1 \\ X2 \\ X3 \\ Y1 \\ Y2 \\ Y3 \end {array} \right ] \rightarrow 0.52 \left ( \left [ \begin {array}{c} 3 \\ 0 \\ 9 \\ 60 \\ 69 \\ 66 \end {array} \right ] - \bar {a} \right ) - 0.2 \left ( \left [ \begin {array}{c} 0 \\ 2 \\ 19 \\ 19 \\ 36 \\ 38 \end {array} \right ] - \bar {b} \right ) = \left [ \begin {array}{c} -12.65 \\ -14.61 \\ -13.32 \\ 13.32 \\ 14.61 \\ 12.65 \end {array} \right ] \end{equation}</div><p><a id='x15-68015r13'></a>
+<!-- l. 248 --></p><p class='noindent'>where <span class='mathjax-inline'>\(\bar {a} (= 34.5)\)</span> and <span class='mathjax-inline'>\(\bar {b} (= 19.0)\)</span> are the column means of the pooled data. The outcome of these calculations are
+shown graphically in Figure <a href='#i-the-bivariate-toy-dataset-of-equationref-eqxy-with-indication-of-the-linear-discriminant-function-ld-and-the-first-pc-and-second-pc-principal-components-lda-uses-the-groupings-x-and-y-pca-ignores-them-ii-projecting-the-data-onto-the-directions-defined-by-ld-pc-and-pc-produces-three-onedimensional-views-of-the-toy-data-ld-is-the-direction-that-maximises-the-betweengroup-variance-ie-the-variance-of-the-group-means-relative-to-the-withingroup-variance-ie-the-pooled-variance-of-the-groups-about-their-means-in-contrast-pc-maximises-the-overall-variance'>13.3<!-- tex4ht:ref: fig:PCAvsLDA  --></a>, alongside the results of a PCA analysis for the same
+dataset.
+</p><!-- l. 253 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/PCAvsLDA.svg' style='width:55%' /><br class='newline' />                                                </div> <div class='minipage' id='i-the-bivariate-toy-dataset-of-equationref-eqxy-with-indication-of-the-linear-discriminant-function-ld-and-the-first-pc-and-second-pc-principal-components-lda-uses-the-groupings-x-and-y-pca-ignores-them-ii-projecting-the-data-onto-the-directions-defined-by-ld-pc-and-pc-produces-three-onedimensional-views-of-the-toy-data-ld-is-the-direction-that-maximises-the-betweengroup-variance-ie-the-variance-of-the-group-means-relative-to-the-withingroup-variance-ie-the-pooled-variance-of-the-groups-about-their-means-in-contrast-pc-maximises-the-overall-variance'><a id='x15-68016r3'></a>
+<figcaption class='caption'><span class='id'>Figure 13.3: </span><span class='content'>(i) The bivariate toy dataset
+of  Equation <a href='#x15-68008r6'>13.6<!-- tex4ht:ref: eq:XY  --></a>  with  indication  of  the
+linear discriminant function (LD) and the
+first  (PC1)  and  second  (PC2)  principal
+components.  LDA  uses  the  groupings  (<span class='mathjax-inline'>\(X\)</span>
+and <span class='mathjax-inline'>\(Y\)</span>), PCA ignores them. (ii) Projecting
+the   data   onto   the   directions   defined
+by  LD,  PC1  and  PC2  produces  three
+one-dimensional  views  of  the  toy  data.
+LD  is  the  direction  that  maximises  the
+between-group  variance  (i.e.  the  variance
+of   the   group   means)   relative   to   the
+within-group  variance  (i.e.,  the  pooled
+variance of the groups about their means).
+In  contrast,  PC1  maximises  the  overall
+variance.
+</span></figcaption><!-- tex4ht:label?: x15-68016r3  -->                                                        </div>
+<!-- l. 271 --><p class='indent'>   Applying LDA to the four-dimensional iris dataset produces two linear discriminant functions (<span class='mathjax-inline'>\(K-1\)</span>,
+                                                                                       
+                                                                                       
+where <span class='mathjax-inline'>\(K=3\)</span> is the number of classes/species). Like the first two principal components of Figure <a href='geostatsch12.html#pca-biplot-of-american-crime-statistics-the-grey-labels-mark-the-different-states-whereas-the-black-vectors-mark-the-crimes-and-the-percentage-of-the-population-that-lives-in-urban-areas-states-that-have-a-lot-of-crime-plot-on-the-left-hand-side-of-the-diagram-states-with-little-crime-plot-towards-the-right-heavily-urbanised-states-plot-at-the-top-of-the-diagram-rural-states-plot-near-the-bottom-'>12.5<!-- tex4ht:ref: fig:USArrests  --></a> and
+the first two MDS dimensions of Figure <a href='geostatsch12.html#mds-configuration-of-the-european-city-distance-data-tableref-tabeurodist-cities-such-as-lyon-and-geneva-that-are-close-together-in-the-real-world-plot-close-together-on-the-mds-configuration-and-cities-such-as-stockholm-and-athens-that-are-far-apart-in-the-real-world-plot-on-opposite-ends-of-the-mds-configuration-whilst-the-mds-configuration-preserves-the-distances-it-does-not-preserve-the-orientation-of-the-cities-in-this-figure-the-yaxis-has-been-flipped-and-the-city-locations-are-rotated-in-a-clockwise-sense-compared-to-the-real-map-of-europe-'>12.6<!-- tex4ht:ref: fig:eurodist  --></a>, also the two linear discriminant functions of
+Figure <a href='#the-two-linear-discriminants-of-the-fourdimensional-iris-data-represent-a-twodimensional-projection-of-these-data-that-maximises-the-differences-between-the-three-different-species-of-flowers-they-are-defined-as-ld-sepal-length-sepal-width-petal-length-petal-width-and-ld-sepal-length-sepal-width-petal-length-petal-width-'>13.4<!-- tex4ht:ref: fig:LDAiris  --></a> achieve a dimension reduction. But whereas PCA and MDS aim to visualise the
+total variability of the dataset, LDA aims to highlight the pre-defined clusters within the
+dataset:
+</p><!-- l. 280 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/LDAiris.svg' style='width:35%' /><br class='newline' />                              </div> <div class='minipage' id='the-two-linear-discriminants-of-the-fourdimensional-iris-data-represent-a-twodimensional-projection-of-these-data-that-maximises-the-differences-between-the-three-different-species-of-flowers-they-are-defined-as-ld-sepal-length-sepal-width-petal-length-petal-width-and-ld-sepal-length-sepal-width-petal-length-petal-width-'><a id='x15-68017r4'></a>
+<figcaption class='caption'><span class='id'>Figure 13.4:                            </span><span class='content'>The                           two
+linear discriminants of the four-dimensional iris data represent
+a two-dimensional projection of these data that maximises the
+differences between the three different species of flowers. They
+are defined as<br class='newline' />LD1 = 0.83 <span class='mathjax-inline'>\(\times \)</span> (sepal length - 5.84) + 1.53 <span class='mathjax-inline'>\(\times \)</span> (sepal width - 3.06)
+- 2.20 <span class='mathjax-inline'>\(\times \)</span> (petal length - 3.76) - 2.81 <span class='mathjax-inline'>\(\times \)</span> (petal width - 1.20); and<br class='newline' />LD2 = 0.024 <span class='mathjax-inline'>\(\times \)</span> (sepal length - 5.84) + 2.16 <span class='mathjax-inline'>\(\times \)</span> (sepal width - 3.06)
+- 0.93 <span class='mathjax-inline'>\(\times \)</span> (petal length - 3.76) + 2.84 <span class='mathjax-inline'>\(\times \)</span> (petal width - 1.20).<br class='newline' />
+</span></figcaption><!-- tex4ht:label?: x15-68017r4  -->                                                                                 </div>
+<!-- l. 296 --><p class='indent'>   Suppose that we have a new flower with a sepal length of 6.0 cm, a sepal width of 3.0 cm, a
+petal length of 5.0 cm and a petal width of 1.5 cm. What species does the flower belong
+to?
+</p><!-- l. 300 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/LDAnewiris.svg' style='width:35%' /><br class='newline' />                              </div> <div class='minipage' id='using-the-two-discriminant-functions-of-figureref-figldairis-ld-and-ld-plotting-these-two-coordinates-on-the-discrimination-diagram-of-figureref-figldairis-suggests-that-the-new-flower-belongs-to-the-versicolor-species-'><a id='x15-68018r5'></a>
+<figcaption class='caption'><span class='id'>Figure 13.5:   </span><span class='content'>Using   the   two   discriminant   functions   of
+Figure <a href='#the-two-linear-discriminants-of-the-fourdimensional-iris-data-represent-a-twodimensional-projection-of-these-data-that-maximises-the-differences-between-the-three-different-species-of-flowers-they-are-defined-as-ld-sepal-length-sepal-width-petal-length-petal-width-and-ld-sepal-length-sepal-width-petal-length-petal-width-'>13.4<!-- tex4ht:ref: fig:LDAiris  --></a>:<br class='newline' />LD1 = <span class='mathjax-inline'>\(0.83\times (6.0-5.84)+1.53\times (3.0-3.06)-2.20\times (5.0-3.76)-2.81\times (1.5-1.20)=-3.53\)</span>; and<br class='newline' />LD2 = <span class='mathjax-inline'>\(0.024\times (6.0-5.84)+2.16\times (3.0-3.06)-0.93\times (5.0-3.76)+2.84\times (1.5-1.20)=-0.42\)</span>.<br class='newline' />Plotting these two coordinates on the discrimination diagram
+of Figure <a href='#the-two-linear-discriminants-of-the-fourdimensional-iris-data-represent-a-twodimensional-projection-of-these-data-that-maximises-the-differences-between-the-three-different-species-of-flowers-they-are-defined-as-ld-sepal-length-sepal-width-petal-length-petal-width-and-ld-sepal-length-sepal-width-petal-length-petal-width-'>13.4<!-- tex4ht:ref: fig:LDAiris  --></a> suggests that the new flower belongs to the
+<span class='cmti-10x-x-109'>versicolor </span>species. <br class='newline' />
+</span></figcaption><!-- tex4ht:label?: x15-68018r5  -->                                                                                 </div>
+<!-- l. 315 --><p class='indent'>   A more precise classification can be obtained by plugging the measurements of the new flower into
+Equation <a href='#x15-68002r2'>13.2<!-- tex4ht:ref: eq:bayesTheorem  --></a> and calculating the posterior probabilities for the three species. This produces the
+following result:
+</p>
+<div class='center'>
+<!-- l. 320 --><p class='noindent'>
+</p>
+<div class='tabular'> <table class='tabular' id='TBL-62'><colgroup id='TBL-62-1g'><col id='TBL-62-1' /><col id='TBL-62-2' /><col id='TBL-62-3' /><col id='TBL-62-4' /></colgroup><tr id='TBL-62-1-' style='vertical-align:baseline;'><td class='td11' id='TBL-62-1-1' style='white-space:nowrap; text-align:center;'>  </td><td class='td11' id='TBL-62-1-2' style='white-space:nowrap; text-align:center;'> <span class='cmti-10x-x-109'>virginica  </span></td><td class='td11' id='TBL-62-1-3' style='white-space:nowrap; text-align:center;'> <span class='cmti-10x-x-109'>versicolor  </span></td><td class='td11' id='TBL-62-1-4' style='white-space:nowrap; text-align:center;'> <span class='cmti-10x-x-109'>setosa  </span></td>
+</tr><tr class='hline'><td></td><td></td><td></td><td></td></tr><tr id='TBL-62-2-' style='vertical-align:baseline;'><td class='td11' id='TBL-62-2-1' style='white-space:nowrap; text-align:center;'> <span class='mathjax-inline'>\(P(G|X)\)</span> </td><td class='td11' id='TBL-62-2-2' style='white-space:nowrap; text-align:center;'>   0.19     </td><td class='td11' id='TBL-62-2-3' style='white-space:nowrap; text-align:center;'>   0.81     </td><td class='td11' id='TBL-62-2-4' style='white-space:nowrap; text-align:center;'>    <span class='mathjax-inline'>\(3.2\times {10}^{-27}\)</span>    </td></tr></table>                                              </div></div>
+<!-- l. 327 --><p class='indent'>   In conclusion, there is an 81% chance that the new flower is <span class='cmti-10x-x-109'>versicolor </span>and a 19% chance that it is
+<span class='cmti-10x-x-109'>virginica</span>.
+   
+</p>
+   <h3 class='sectionHead' id='decision-trees'><span class='titlemark'>13.2   </span> <a id='x15-6900013.2'></a>Decision trees</h3>
+<!-- l. 333 --><p class='noindent'>Discriminant analysis is a <span class='cmti-10x-x-109'>parametric </span>learning algorithm, which assumes that the different classes in a
+                                                                                       
+                                                                                       
+dataset are grouped in multivariate normal clusters (Figures <a href='#quadratic-discriminant-analysis-of-synthetic-data-a-the-bivariate-training-data-comprise-three-classes-that-are-marked-by-crosses-circles-and-triangles-respectively-b-fitting-three-bivariate-normal-distributions-to-the-data-produces-c-curved-decision-boundaries-between-the-three-distributions'>13.1<!-- tex4ht:ref: fig:QDA  --></a>.b and <a href='#linear-discriminant-analysis-of-a-second-synthetic-dataset-a-the-bivariate-training-data-comprise-the-same-three-classes-as-figureref-figqda-b-fitting-three-bivariate-normal-distributions-to-the-data-with-the-same-covariance-matrix-c-produces-linear-decision-boundaries-between-the-three-distributions-'>13.2<!-- tex4ht:ref: fig:LDA  --></a>.b). Here is an example of
+a dataset for which this assumption is invalid:
+</p><!-- l. 339 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/CARTdata.svg' style='width:35%' /><br class='newline' />                              </div> <div class='minipage' id='synthetic-dataset-of-bivariate-measurements-that-belong-to-two-classes-the-black-circles-are-split-into-two-data-clouds-the-white-circles-form-a-cshape-surrounding-one-of-the-modes-of-the-black-population-discriminant-analysis-is-unable-to-deal-with-this-situation'><a id='x15-69001r6'></a>
+<figcaption class='caption'><span class='id'>Figure 13.6: </span><span class='content'>Synthetic dataset of bivariate measurements that
+belong to two classes. The black circles are split into two data
+clouds. The white circles form a ‘c’-shape surrounding one of
+the modes of the black population. Discriminant analysis is
+unable to deal with this situation.<br class='newline' />
+</span></figcaption><!-- tex4ht:label?: x15-69001r6  -->                                                                                 </div>
+<!-- l. 351 --><p class='indent'>   Decision trees are a <span class='cmti-10x-x-109'>nonparametric </span>learning algorithm that is better able to handle complex
+multimodal datasets like this. It uses <span class='cmbx-10x-x-109'>recursive binary partitions </span>to describe the data, with a
+piecewise constant function. The first step of the algorithm exhaustively searches all the
+possible split points <span class='mathjax-inline'>\(s\)</span> (<span class='mathjax-inline'>\(-\infty &lt; s &lt; \infty \)</span>) and variables (<span class='mathjax-inline'>\(x\)</span> and <span class='mathjax-inline'>\(y\)</span> in our example) to minimise the <span class='cmbx-10x-x-109'>impurity
+</span><span class='mathjax-inline'>\(Q\)</span>:
+</p>
+   <div class='mathjax-env mathjax-equation'>\begin{equation} Q = p_{\circ } (1-p_{\circ }) + p_{\bullet } (1-p_{\bullet }) \label {eq:Q} \end{equation}</div><p><a id='x15-69002r14'></a>
+<!-- l. 364 --></p><p class='noindent'>where <span class='mathjax-inline'>\(p_{\circ }\)</span> and <span class='mathjax-inline'>\(p_{\bullet }\)</span> are the proportions of class 1 and class 2 objects in one half of the partition. The total
+impurity of a split is the sum of the impurities of its two halves, weighted by the number of objects
+that they contain. Equation <a href='#x15-69002r14'>13.14<!-- tex4ht:ref: eq:Q  --></a> is also known as the <span class='cmbx-10x-x-109'>Gini index </span>of diversity. Figure <a href='#evaluation-of-three-candidate-split-points-using-the-gini-index-q-the-best-first-order-split-corresponds-to-x-panel-c'>13.7<!-- tex4ht:ref: fig:Qtries  --></a> evaluates
+a few possible split points using this criterion. The optimal solution is found by exhaustive
+searching:<br class='newline' />
+</p><!-- l. 373 --><p class='noindent' id='evaluation-of-three-candidate-split-points-using-the-gini-index-q-the-best-first-order-split-corresponds-to-x-panel-c'><img alt='PIC' class='graphics' src='../figures/Qtries.svg' style='width:100%' /> <a id='x15-69003r7'></a>
+</p>
+<figcaption class='caption'><span class='id'>Figure 13.7: </span><span class='content'>Evaluation of three candidate split points using the Gini index <span class='mathjax-inline'>\(Q\)</span>. The best first
+order split corresponds to <span class='mathjax-inline'>\(x=-4.902\)</span> (panel c).<br class='newline' />
+</span></figcaption><!-- tex4ht:label?: x15-69003r7  --><p>
+   The left hand side of the first partition (<span class='mathjax-inline'>\(x&lt;-4.902\)</span>, Figure <a href='#evaluation-of-three-candidate-split-points-using-the-gini-index-q-the-best-first-order-split-corresponds-to-x-panel-c'>13.7<!-- tex4ht:ref: fig:Qtries  --></a>.c) is pure (100% <span class='mathjax-inline'>\(\times \bullet \)</span>). So the second
+step only needs to evaluate the right hand side. One major advantage of using <span class='cmti-10x-x-109'>recursive</span>
+partitions is that they can be visualised as dendrograms, just like the hierarchical clusters of
+Section <a href='geostatsch12.html#hierarchical-clustering'>12.4<!-- tex4ht:ref: sec:hierarchical  --></a>:<br class='newline' />
+<!-- l. 387 --></p><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/Q2.svg' style='width:70%' /><br class='newline' />                                                             </div> <div class='minipage' id='second-order-partition-of-the-right-hand-side-of-figureref-figqtriesc-the-results-can-be-visualised-as-a-dendrogram-or-tree-right-the-leaves-of-this-tree-are-annotated-as-n-n-where-n-is-the-number-of-training-data-of-class-and-n-is-the-number-of-training-data-of-class-'><a id='x15-69004r8'></a>
+<figcaption class='caption'><span class='id'>Figure 13.8:   </span><span class='content'>Second   order
+partition  of  the  right  hand
+side  of  Figure <a href='#evaluation-of-three-candidate-split-points-using-the-gini-index-q-the-best-first-order-split-corresponds-to-x-panel-c'>13.7<!-- tex4ht:ref: fig:Qtries  --></a>.c).  The
+results can be visualised as
+a dendrogram or tree (right).
+The ‘leaves’ of this tree are
+annotated as <span class='mathjax-inline'>\(n_\circ /n_\bullet \)</span> where <span class='mathjax-inline'>\(n_\circ \)</span> is the
+number  of  training  data  of
+class <span class='mathjax-inline'>\(\circ \)</span> and <span class='mathjax-inline'>\(n_\bullet \)</span> is the number of
+training data of class <span class='mathjax-inline'>\(\bullet \)</span>.<br class='newline' />
+</span></figcaption><!-- tex4ht:label?: x15-69004r8  -->                                     </div>
+<!-- l. 400 --><p class='indent'>   The recursive partitioning process can be repeated until all the nodes of the decision tree are ‘pure’,
+i.e. they contain only <span class='mathjax-inline'>\(\circ \)</span> or only <span class='mathjax-inline'>\(\bullet \)</span>:<br class='newline' />
+                                                                                       
+                                                                                       
+</p><!-- l. 404 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/overfittedCARTscatter.svg' style='width:70%' /><br class='newline' />                                                             </div> <div class='minipage' id='a-recursive-binary-partition-tree-that-perfectly-classifies-all-the-samples-in-figureref-figcartdata-the-annotations-of-the-dendrogram-have-been-removed-to-reduce-clutter-'><a id='x15-69005r9'></a>
+<figcaption class='caption'><span class='id'>Figure 13.9:    </span><span class='content'>A    recursive
+binary  partition  tree  that
+perfectly   classifies   all   the
+samples in Figure <a href='#synthetic-dataset-of-bivariate-measurements-that-belong-to-two-classes-the-black-circles-are-split-into-two-data-clouds-the-white-circles-form-a-cshape-surrounding-one-of-the-modes-of-the-black-population-discriminant-analysis-is-unable-to-deal-with-this-situation'>13.6<!-- tex4ht:ref: fig:CARTdata  --></a>. The
+annotations
+of the dendrogram have been
+removed to reduce clutter. <br class='newline' />
+</span></figcaption><!-- tex4ht:label?: x15-69005r9  -->                                     </div>
+<!-- l. 415 --><p class='indent'>   The maximum sized tree thus obtained contains 35 terminal nodes and perfectly describes the
+training data. In other words, it has zero <span class='cmbx-10x-x-109'>bias</span>. However, for the purpose of prediction, this tree is not
+optimal, because it overfits the training data, causing high <span class='cmbx-10x-x-109'>variance</span>. One way to estimate the
+misclassification rate is to use a separate set of test data whose affinities (<span class='mathjax-inline'>\(\circ \)</span> or <span class='mathjax-inline'>\(\bullet \)</span>) are known, but which
+were not used to train the decision tree. Another method is <span class='cmbx-10x-x-109'>cross validation</span>. This method works as
+follows:
+</p><!-- l. 426 --><p class='indent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>divide the training data into ten equal parts;
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'><a id='x15-690072'></a> remove one of the parts, and use the remaining nine to create a decision tree;
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'><a id='x15-690083'></a> put the removed part in the tree and count the number of misclassified samples;
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>repeat steps <a href='#x15-690072'>2<!-- tex4ht:ref: it:cv1  --></a> and <a href='#x15-690083'>3<!-- tex4ht:ref: it:cv2  --></a>, but this time removing the second fraction;
+     </dd><dt class='enumerate-enumitem'>
+   5. </dt><dd class='enumerate-enumitem'>repeat until all ten parts have been assessed.</dd></dl>
+<!-- l. 436 --><p class='indent'>   The tree with optimal <span class='cmbx-10x-x-109'>predictive power </span>is smaller than the largest possible tree, and can be
+found by ‘pruning’ it. Define the “cost-complexity criterion” of a tree <span class='mathjax-inline'>\(T\)</span> as
+</p>
+   <div class='mathjax-env mathjax-equation'>\begin{equation} \label {eq:cp} cp_{\alpha }(T) = \sum _{m=1}^{|T|} N_m Q_m + \alpha |T| \end{equation}</div><p><a id='x15-69011r15'></a>
+<!-- l. 445 --></p><p class='noindent'>where <span class='mathjax-inline'>\(|T|\)</span> is the number of terminal nodes in the tree <span class='mathjax-inline'>\(T\)</span>, <span class='mathjax-inline'>\(N_m\)</span> the number of observations in the <span class='mathjax-inline'>\(m\)</span><sup class='textsuperscript'><span class='cmr-10'>th</span></sup> terminal
+node; <span class='mathjax-inline'>\(Q_m\)</span> the impurity of the <span class='mathjax-inline'>\(m\)</span><sup class='textsuperscript'><span class='cmr-10'>th</span></sup> node, defined by Equation <a href='#x15-69002r14'>13.14<!-- tex4ht:ref: eq:Q  --></a>; and <span class='mathjax-inline'>\(\alpha \)</span> a tuning parameter. For a given <span class='mathjax-inline'>\(\alpha \geq 0\)</span>,
+it is possible to find the subtree <span class='mathjax-inline'>\(T_{\alpha } \subset T_0\)</span> that minimises <span class='mathjax-inline'>\(cp_{\alpha }(T)\)</span> over all possible subtrees of the largest possible tree
+<span class='mathjax-inline'>\(T_0\)</span>:
+</p>
+   <div class='mathjax-env mathjax-equation'>\begin{equation} \label {eq:Ta} T_{\alpha } = \underset {T \subset T_0}{\operatorname {arg\,min}} cp_{\alpha }(T) \end{equation}</div><p><a id='x15-69012r16'></a>
+<!-- l. 458 --></p><p class='indent'>   Repeating this procedure for a range of values <span class='mathjax-inline'>\(0 \leq \alpha &lt; \infty \)</span> produces a finite nested sequence of trees <span class='mathjax-inline'>\(\{T_0,T_{\alpha _1},...,T_{\alpha _{max}}\}\)</span>. Except
+for <span class='mathjax-inline'>\(T_0\)</span>, these trees no longer have only pure end-nodes. Impure end-nodes are assigned to the class that
+dominates in them. We then choose the value <span class='mathjax-inline'>\(\alpha ^*\)</span> that minimises the cross validation error. For the
+bivariate example dataset:
+                                                                                       
+                                                                                       
+</p><!-- l. 466 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/cvCART.svg' style='width:30%' /><br class='newline' />                          </div> <div class='minipage' id='a-plot-of-cross-validated-cv-prediction-error-versus-the-number-of-nodes-in-the-collection-of-nested-subtrees-shows-a-minimum-at-four-splits-ie-five-terminal-nodes-the-cv-error-of-small-trees-is-caused-by-bias-whereas-the-cv-error-of-large-tree-is-a-result-of-variance-there-typically-exist-several-trees-with-cv-errors-close-to-the-minimum-therefore-a-se-rule-is-used-ie-choosing-the-smallest-tree-whose-misclassification-rate-does-not-exceed-the-minimum-cv-error-plus-one-standard-error-of-the-smallest-cv-error-dotted-line'><a id='x15-69013r10'></a>
+<figcaption class='caption'><span class='id'>Figure 13.10: </span><span class='content'>A plot of cross validated (CV) prediction error versus
+the number of nodes in the collection of nested subtrees shows a
+minimum at four splits (i.e. five terminal nodes). The CV error of
+small trees is caused by bias, whereas the CV error of large tree is a
+result of variance. There typically exist several trees with CV errors
+close to the minimum. Therefore, a ‘1-SE rule’ is used, i.e., choosing
+the smallest tree whose misclassification rate does not exceed the
+minimum CV error plus one standard error of the smallest CV error
+(dotted line).<br class='newline' />
+</span></figcaption><!-- tex4ht:label?: x15-69013r10  -->                                                                                       </div>
+<!-- l. 482 --><p class='indent'>   For the bivariate example, this procedure generates a tree with four splits and five terminal
+nodes:
+</p><!-- l. 485 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/optimalCART.svg' style='width:70%' /><br class='newline' />                                                             </div> <div class='minipage' id='the-optimal-tree-for-the-bivariate-test-data-this-tree-misclassifies-of-the-samples-in-the-training-data-the-fold-cross-validation-error-is-'><a id='x15-69014r11'></a>
+<figcaption class='caption'><span class='id'>Figure 13.11:  </span><span class='content'>The  optimal
+tree  for  the  bivariate  test
+data. This tree misclassifies
+19 of the 300 samples in the
+training  data  (6.3%).  The
+10-fold cross validation error
+is 9.3%.<br class='newline' />
+</span></figcaption><!-- tex4ht:label?: x15-69014r11  -->                                     </div>
+<!-- l. 495 --><p class='indent'>   Like the discriminant analysis of Section <a href='#discriminant-analysis'>13.1<!-- tex4ht:ref: sec:LDA  --></a>, also decision trees can be applied to, and are most
+useful for, datasets that comprise more than two dimensions. Applying the method to Fisher’s iris
+data:
+</p><!-- l. 500 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/irisCART.svg' style='width:30%' /><br class='newline' />                          </div> <div class='minipage' id='the-optimal-tree-for-fishers-iris-data-there-are-four-variables-instead-of-two-for-the-previous-example-and-three-classes-instead-of-two-for-the-previous-example-the-optimal-tree-misclassifies-of-the-flowers-in-the-training-data-the-fold-cross-validation-error-is-'><a id='x15-69015r12'></a>
+<figcaption class='caption'><span class='id'>Figure 13.12: </span><span class='content'>The optimal tree for Fisher’s iris data. There are
+four variables (instead of two for the previous example) and three
+classes (instead of two for the previous example). The optimal tree
+misclassifies 6 of the 150 flowers in the training data (4%). The
+10-fold cross validation error is 6%.<br class='newline' />
+</span></figcaption><!-- tex4ht:label?: x15-69015r12  -->                                                                                       </div>
+<!-- l. 512 --><p class='indent'>   Suppose that we have a new flower with a sepal length of 6.0 cm, a sepal width of 3.0 cm, a petal
+length of 5.0 cm and a petal width of 1.5 cm. To which species does the flower belong? The petal
+length of the new flower is greater than the 2.45 cm cutoff of the first split and its petal width is less
+than the 1.75 cm cutoff of the second split. Therefore the flower ends up in second terminal node of
+the tree, suggesting that it belongs to species <span class='cmti-10x-x-109'>versicolor</span>. This is the same conclusion as the LDA
+classification shown in Figure <a href='#using-the-two-discriminant-functions-of-figureref-figldairis-ld-and-ld-plotting-these-two-coordinates-on-the-discrimination-diagram-of-figureref-figldairis-suggests-that-the-new-flower-belongs-to-the-versicolor-species-'>13.5<!-- tex4ht:ref: fig:LDAnewiris  --></a>.
+                                                                                       
+                                                                                       
+</p>
+   <!-- l. 1 --><div class='crosslinks'><p class='noindent'>[<a href='geostatsch14.html'>next</a>] [<a href='geostatsch12.html'>prev</a>] [<a href='geostatsch12.html#tailgeostatsch12.html'>prev-tail</a>] [<a href='geostatsch13.html'>front</a>] [<a href='index.html#geostatsch13.html'>up</a>] </p></div>
+<!-- l. 1 --><p class='indent'>   <a id='tailgeostatsch13.html'></a>  </p> 
+</body> 
+</html>

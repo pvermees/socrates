@@ -1,0 +1,293 @@
+<!DOCTYPE html> 
+<html lang='en-US' xml:lang='en-US'> 
+<head><title>15 Directional data</title> 
+<meta charset='utf-8' /> 
+<meta content='TeX4ht (https://tug.org/tex4ht/)' name='generator' /> 
+<meta content='width=device-width,initial-scale=1' name='viewport' /> 
+<link href='geostats.css' rel='stylesheet' type='text/css' /> 
+<meta content='geostats.tex' name='src' /> 
+<script>window.MathJax = { tex: { packages: {"[+]": ["tagformat"]}, tags: "ams", tagformat: { number: function (n) { var chapter = parseInt(document.title); return isNaN(chapter) ? String(n) : chapter + "." + n; } }, macros: { gap: "\\hspace{4pt}", tgap: "\\hspace{1pt}" } } }</script> 
+<script async='async' id='MathJax-script' src='https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js' type='text/javascript'></script>  
+</head><body>
+   <!-- l. 1 --><div class='crosslinks'><p class='noindent'>[<a href='geostatsch16.html'>next</a>] [<a href='geostatsch14.html'>prev</a>] [<a href='geostatsch14.html#tailgeostatsch14.html'>prev-tail</a>] [<a href='#tailgeostatsch15.html'>tail</a>] [<a href='index.html#geostatsch15.html'>up</a>] </p></div>
+   <h2 class='chapterHead' id='directional-data'><span class='titlemark'>Chapter 15</span><br /><a id='x17-7600015'></a>Directional data</h2>
+<!-- l. 4 --><p class='noindent'>Strike and dip, azimuth and elevation, latitude and longitude, <span class='mathjax-inline'>\(\ldots \) </span><span class='cmti-10x-x-109'>directional data </span>are ubiquitous in the
+Earth Sciences. Just like the compositional data discussed in chapter <a href='geostatsch14.html#compositional-data'>14<!-- tex4ht:ref: ch:compositional  --></a>, the statistical analysis of
+these directional data is fraught with dangers.
+   
+</p>
+   <h3 class='sectionHead' id='circular-data'><span class='titlemark'>15.1   </span> <a id='x17-7700015.1'></a>Circular data</h3>
+<!-- l. 13 --><p class='noindent'>Consider the following dataset of directions (in degrees) of thirty glacial striations from
+Madagascar:
+</p>
+<div class='center'>
+<!-- l. 16 --><p class='noindent'>
+</p>
+<div class='tabular'> <table class='tabular' id='TBL-71'><colgroup id='TBL-71-1g'><col id='TBL-71-1' /><col id='TBL-71-2' /><col id='TBL-71-3' /><col id='TBL-71-4' /><col id='TBL-71-5' /><col id='TBL-71-6' /><col id='TBL-71-7' /><col id='TBL-71-8' /><col id='TBL-71-9' /><col id='TBL-71-10' /><col id='TBL-71-11' /><col id='TBL-71-12' /><col id='TBL-71-13' /><col id='TBL-71-14' /><col id='TBL-71-15' /></colgroup><tr id='TBL-71-1-' style='vertical-align:baseline;'><td class='td11' id='TBL-71-1-1' style='white-space:nowrap; text-align:center;'> 44  </td><td class='td11' id='TBL-71-1-2' style='white-space:nowrap; text-align:center;'>  51  </td><td class='td11' id='TBL-71-1-3' style='white-space:nowrap; text-align:center;'>  79  </td><td class='td11' id='TBL-71-1-4' style='white-space:nowrap; text-align:center;'>  65  </td><td class='td11' id='TBL-71-1-5' style='white-space:nowrap; text-align:center;'>  27  </td><td class='td11' id='TBL-71-1-6' style='white-space:nowrap; text-align:center;'> 31  </td><td class='td11' id='TBL-71-1-7' style='white-space:nowrap; text-align:center;'>  4  </td><td class='td11' id='TBL-71-1-8' style='white-space:nowrap; text-align:center;'> 355  </td><td class='td11' id='TBL-71-1-9' style='white-space:nowrap; text-align:center;'>  22  </td><td class='td11' id='TBL-71-1-10' style='white-space:nowrap; text-align:center;'> 352  </td><td class='td11' id='TBL-71-1-11' style='white-space:nowrap; text-align:center;'> 287  </td><td class='td11' id='TBL-71-1-12' style='white-space:nowrap; text-align:center;'>  7  </td><td class='td11' id='TBL-71-1-13' style='white-space:nowrap; text-align:center;'> 287  </td><td class='td11' id='TBL-71-1-14' style='white-space:nowrap; text-align:center;'> 339  </td><td class='td11' id='TBL-71-1-15' style='white-space:nowrap; text-align:center;'>  0   </td>
+</tr><tr id='TBL-71-2-' style='vertical-align:baseline;'><td class='td11' id='TBL-71-2-1' style='white-space:nowrap; text-align:center;'> 276  </td><td class='td11' id='TBL-71-2-2' style='white-space:nowrap; text-align:center;'> 342  </td><td class='td11' id='TBL-71-2-3' style='white-space:nowrap; text-align:center;'> 355  </td><td class='td11' id='TBL-71-2-4' style='white-space:nowrap; text-align:center;'> 334  </td><td class='td11' id='TBL-71-2-5' style='white-space:nowrap; text-align:center;'> 296  </td><td class='td11' id='TBL-71-2-6' style='white-space:nowrap; text-align:center;'>  7  </td><td class='td11' id='TBL-71-2-7' style='white-space:nowrap; text-align:center;'> 17  </td><td class='td11' id='TBL-71-2-8' style='white-space:nowrap; text-align:center;'> 351  </td><td class='td11' id='TBL-71-2-9' style='white-space:nowrap; text-align:center;'> 349  </td><td class='td11' id='TBL-71-2-10' style='white-space:nowrap; text-align:center;'>  37  </td><td class='td11' id='TBL-71-2-11' style='white-space:nowrap; text-align:center;'> 339  </td><td class='td11' id='TBL-71-2-12' style='white-space:nowrap; text-align:center;'> 40  </td><td class='td11' id='TBL-71-2-13' style='white-space:nowrap; text-align:center;'> 324  </td><td class='td11' id='TBL-71-2-14' style='white-space:nowrap; text-align:center;'> 325  </td><td class='td11' id='TBL-71-2-15' style='white-space:nowrap; text-align:center;'> 334  </td>
+</tr></table>                                                                                                       </div></div>
+<!-- l. 23 --><p class='indent'>   These values span a range from 0<span class='mathjax-inline'>\(^{\circ }\)</span> to 360<span class='mathjax-inline'>\(^{\circ }\)</span>, where <span class='mathjax-inline'>\(0^{\circ }=360^{\circ }\)</span>. Plotting the data on a circle:
+</p><!-- l. 26 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/circle1.svg' style='width:25%' />                  </div> <div class='minipage' id='the-directions-of-glacial-striations-the-values-are-roughly-centred-around-zero-but-exhibit-significant-scatter-from-the-northwest-to-the-northeast-'><a id='x17-77001r1'></a>
+<figcaption class='caption'><span class='id'>Figure 15.1:  </span><span class='content'>The  directions  of  30 glacial  striations.  The  values  are
+roughly centred around zero but exhibit significant scatter, from the
+northwest (276<span class='mathjax-inline'>\(^\circ \)</span>) to the northeast (79<span class='mathjax-inline'>\(^\circ \)</span>).
+</span></figcaption><!-- tex4ht:label?: x17-77001r1  -->                                                                                              </div>
+<!-- l. 37 --><p class='indent'>   Computing the arithmetic mean of these angles yields a value of 189.2<span class='mathjax-inline'>\(^{\circ }\)</span>. This is a nonsensical
+result:
+</p><!-- l. 40 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/circle2.svg' style='width:25%' />                  </div> <div class='minipage' id='the-same-glacial-striation-data-of-figureref-figcircle-with-their-arithmetic-mean-shown-as-an-arrow-even-though-the-individual-striations-are-all-pointing-north-their-arithmetic-mean-is-pointing-in-exactly-the-opposite-direction-'><a id='x17-77002r2'></a>
+<figcaption class='caption'><span class='id'>Figure 15.2: </span><span class='content'>The same glacial striation data of Figure <a href='#the-directions-of-glacial-striations-the-values-are-roughly-centred-around-zero-but-exhibit-significant-scatter-from-the-northwest-to-the-northeast-'>15.1<!-- tex4ht:ref: fig:circle1  --></a>, with their
+arithmetic  mean  shown  as  an  arrow.  Even  though  the  individual
+striations are all pointing north, their arithmetic mean is pointing in
+exactly the opposite direction.
+</span></figcaption><!-- tex4ht:label?: x17-77002r2  -->                                                                                              </div>
+<!-- l. 52 --><p class='indent'>   The problem is that directional data are ‘wrapped around’ a circle. The difference between <span class='mathjax-inline'>\(1^{\circ }\)</span> and <span class='mathjax-inline'>\(359^{\circ }\)</span> is
+not <span class='mathjax-inline'>\(358^{\circ }\)</span> but <span class='mathjax-inline'>\(2^{\circ }\)</span>. So the usual rules of arithmetic do not apply to angular measurements. Better results for the
+difference between two angles <span class='mathjax-inline'>\(\theta \)</span> and <span class='mathjax-inline'>\(\phi \)</span> are obtained using the following trigonometric relationship:
+</p><div class='mathjax-env mathjax-equation'>\begin{equation} d[\theta ,\phi ] = \arcsin \left ( \sin [\theta ] \cos [\phi ] - \cos [\theta ] \sin [\phi ] \right ) \label {eq:anglediff} \end{equation}</div><p><a id='x17-77003r1'></a>
+<!-- l. 65 --></p><p class='noindent'>which is valid for angular differences of up to 90<span class='mathjax-inline'>\(^{\circ }\)</span>. Similarly, the mean of 1<span class='mathjax-inline'>\(^\circ \)</span> and 359<span class='mathjax-inline'>\(^\circ \)</span> should not be 180<span class='mathjax-inline'>\(^\circ \)</span>
+but 0<span class='mathjax-inline'>\(^\circ \)</span>. A more sensible definition of the ‘mean direction’ is again obtained using trigonometry, by
+taking the <span class='cmbx-10x-x-109'>vector sum </span>of all the component directions. For example, if <span class='mathjax-inline'>\(\theta = \{\theta _1, \ldots , \theta _i, \ldots \theta _n \}\)</span> are <span class='mathjax-inline'>\(n\)</span> angles, then the resultant
+direction is obtained by summing the horizontal and vertical components of unit vectors pointing in
+these directions: </p><div class='mathjax-env mathjax-equation'>\begin{equation} \overline {\theta } = \mbox {arctan2}\left ( \sum _{i=1}^{n}\sin [\theta _i],\sum _{i=1}^{n}\cos [\theta _i] \right ) \label {eq:averagedirection} \end{equation}</div><p><a id='x17-77004r2'></a>
+<!-- l. 81 --></p><p class='noindent'>where </p><div class='mathjax-env mathjax-equation'>\begin{equation} \mbox {arctan2}(y,x) = \begin {cases} \arctan (y/x) &amp; \mbox {~if~} x&gt;0 \\ \arctan (y/x) + \pi &amp; \mbox {~if~} x&lt;0 \mbox {~and~} y&gt;0 \\ \arctan (y/x) - \pi &amp; \mbox {~if~} x&lt;0 \mbox {~and~} y&lt;0 \end {cases} \label {eq:arctan2} \end{equation}</div><p><a id='x17-77005r3'></a> Applying this formula to the glacial striation data:
+                                                                                       
+                                                                                       
+<!-- l. 93 --></p><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/circle3.svg' style='width:25%' />                  </div> <div class='minipage' id='the-vector-sum-of-the-glacial-striation-measurements-points-in-a-direction-of-which-is-marked-by-the-arrow-and-does-a-much-better-job-at-capturing-the-central-direction-than-the-arithmetic-mean-of-figureref-figcircle-does-'><a id='x17-77006r3'></a>
+<figcaption class='caption'><span class='id'>Figure 15.3: </span><span class='content'>The vector sum of the 30 glacial striation measurements
+points in a direction of 357.6<span class='mathjax-inline'>\(^\circ \)</span>, which is marked by the arrow and does a
+much better job at capturing the ‘central’ direction than the arithmetic
+mean of Figure <a href='#the-same-glacial-striation-data-of-figureref-figcircle-with-their-arithmetic-mean-shown-as-an-arrow-even-though-the-individual-striations-are-all-pointing-north-their-arithmetic-mean-is-pointing-in-exactly-the-opposite-direction-'>15.2<!-- tex4ht:ref: fig:circle2  --></a> does.
+</span></figcaption><!-- tex4ht:label?: x17-77006r3  -->                                                                                              </div>
+<!-- l. 105 --><p class='indent'>   Dividing the length of the vector sum by the number of measurements yields a new summary
+statistic, <span class='mathjax-inline'>\(\bar {R}\)</span>, which is shown as a thick black arrow in Figure <a href='#an-average-direction-dashed-line-is-obtained-by-taking-the-vector-sum-of-four-angular-measurements-thin-black-arrows-scaling-by-the-number-of-measurements-thick-black-arrow-yields-a-measure-of-concentration-r-which-increases-in-length-with-decreasing-angular-dispersion-and-vice-versa-'>15.4<!-- tex4ht:ref: fig:vectorsum  --></a>. </p><div class='mathjax-env mathjax-equation'>\begin{equation} \bar {R} = \sqrt {\left (\sum _{i=1}^{n} \sin [\theta _i]/n\right )^2 + \left ( \sum _{i=1}^{n}\cos [\theta _i]/n \right )^2} \label {eq:circularR} \end{equation}</div><p><a id='x17-77007r4'></a>
+<!-- l. 114 --></p><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/vectorsum.svg' style='width:45%' />                                   </div> <div class='minipage' id='an-average-direction-dashed-line-is-obtained-by-taking-the-vector-sum-of-four-angular-measurements-thin-black-arrows-scaling-by-the-number-of-measurements-thick-black-arrow-yields-a-measure-of-concentration-r-which-increases-in-length-with-decreasing-angular-dispersion-and-vice-versa-'><a id='x17-77008r4'></a>
+<figcaption class='caption'><span class='id'>Figure 15.4:  </span><span class='content'>An  average  direction  (dashed  line)  is
+obtained by taking the vector sum of four angular
+measurements  (thin  black  arrows).  Scaling  by  the
+number of measurements (thick black arrow) yields a
+measure of concentration (<span class='mathjax-inline'>\(0 \leq \bar {R} \leq 1\)</span>), which increases in length
+with decreasing angular dispersion and vice versa.
+</span></figcaption><!-- tex4ht:label?: x17-77008r4  -->                                                                     </div>
+<!-- l. 127 --><p class='indent'>   This arrow shortens with increasing scatter and so <span class='mathjax-inline'>\(\bar {R}\)</span> is not a dispersion parameter like the standard
+deviation, but a <span class='cmti-10x-x-109'>concentration parameter</span>. To create a dispersion parameter, we can use <span class='mathjax-inline'>\(\bar {R}\)</span> to define the
+<span class='cmbx-10x-x-109'>circular standard deviation</span>: </p><div class='mathjax-env mathjax-equation'>\begin{equation} s_c = \sqrt {\ln (1/\bar {R}^2)} \label {eq:circularSD} \end{equation}</div><p><a id='x17-77009r5'></a>
+<!-- l. 136 --></p><p class='indent'>   In the extreme case where all the measurements point in the same direction, <span class='mathjax-inline'>\(\bar {R} = 1\)</span> and <span class='mathjax-inline'>\(s_c = 0\)</span>. If the data are
+evenly distributed around the circle, then <span class='mathjax-inline'>\(\bar {R} = 0\)</span> and <span class='mathjax-inline'>\(s_c = \infty \)</span>.
+</p><!-- l. 140 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/lowconcentration.svg' style='width:20%' />              </div> <div class='minipage' id='when-the-directional-measurements-are-greatly-dispersed-the-normalised-vector-sum-r-is-short-r-in-this-example-and-the-circular-standard-deviation-is-large-sc-'><a id='x17-77010r5'></a>
+<figcaption class='caption'><span class='id'>Figure 15.5: </span><span class='content'>When the directional measurements are greatly dispersed, the
+normalised vector sum <span class='mathjax-inline'>\(\bar {R}\)</span> is short (<span class='mathjax-inline'>\(\bar {R}=0.125\)</span> in this example), and the circular standard
+deviation is large (<span class='mathjax-inline'>\(s_c=2.04\)</span>).
+</span></figcaption><!-- tex4ht:label?: x17-77010r5  -->                                                                                                    </div>
+   
+   <h3 class='sectionHead' id='circular-distributions'><span class='titlemark'>15.2   </span> <a id='x17-7800015.2'></a>Circular distributions</h3>
+<!-- l. 154 --><p class='noindent'>The normal distribution is inappropriate for directional data, for the same reason why it was
+inappropriate for compositional data: its tails go from <span class='mathjax-inline'>\(-\infty \)</span> to <span class='mathjax-inline'>\(+\infty \)</span> and do not fit within the constrained
+data space of the angles. The <span class='cmbx-10x-x-109'>von Mises distribution </span>does not suffer from this problem:
+</p><div class='mathjax-env mathjax-equation'>\begin{equation} f(\theta |\mu ,\kappa ) \propto \exp [\kappa \cos (\theta -\mu )] \label {eq:vonMises} \end{equation}</div><p><a id='x17-78001r6'></a>
+<!-- l. 164 --></p><p class='noindent'>where <span class='mathjax-inline'>\(\mu \)</span> is the location parameter (the mean angle) and <span class='mathjax-inline'>\(\kappa \)</span> is the concentration parameter. As the
+name suggests, large <span class='mathjax-inline'>\(\kappa \)</span>-values correspond to narrow distributions, and small <span class='mathjax-inline'>\(\kappa \)</span>-values to wide
+ones.
+</p><!-- l. 169 --><p class='noindent' id='four-examples-of-the-von-mises-distribution-with-different-values-for-the-mean-and-the-concentration-parameter-wrapped-around-a-grey-circle-the-probability-density-is-proportional-to-the-distance-from-the-circle-to-the-black-line-'><img alt='PIC' class='graphics' src='../figures/vonMises.svg' style='width:100%' /> <a id='x17-78002r6'></a>
+</p>
+<figcaption class='caption'><span class='id'>Figure 15.6: </span><span class='content'>Four examples of the von Mises distribution with different values for the mean <span class='mathjax-inline'>\(\mu \)</span>
+and the concentration parameter <span class='mathjax-inline'>\(\kappa \)</span>, wrapped around a (grey) circle. The probability density is
+proportional to the distance from the circle to the black line.
+</span></figcaption><!-- tex4ht:label?: x17-78002r6  --><p>
+   The parameter <span class='mathjax-inline'>\(\kappa \)</span> is not easy to determine directly, but can be estimated indirectly via the
+concentration parameter <span class='mathjax-inline'>\(\bar {R}\)</span> and the following approximation: </p><div class='mathjax-env mathjax-equation'>\begin{equation} \hat {\kappa } = \bar {R}\,\frac {(p+1-\bar {R}^2)}{1-\bar {R}^2} \label {eq:kappa} \end{equation}</div><p><a id='x17-78003r7'></a>
+<!-- l. 185 --></p><p class='noindent'>where <span class='mathjax-inline'>\(p\)</span> marks the number of parameters, namely <span class='mathjax-inline'>\(p=1\)</span> for circular data and <span class='mathjax-inline'>\(p=2\)</span> for spherical data
+(Section <a href='#spherical-distributions'>15.4<!-- tex4ht:ref: sec:spherical-distributions  --></a>).
+                                                                                       
+                                                                                       
+</p><!-- l. 189 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/R2K.svg' style='width:30%' />                      </div> <div class='minipage' id='r-and-are-two-concentration-parameters-for-circular-data-r-is-easier-to-calculate-than-using-equationref-eqcircularr-and-can-be-converted-to-in-order-to-fit-a-von-mises-distribution-to-the-data-'><a id='x17-78004r7'></a>
+<figcaption class='caption'><span class='id'>Figure 15.7: </span><span class='content'><span class='mathjax-inline'>\(\bar {R}\)</span> and <span class='mathjax-inline'>\(\kappa \)</span> are two concentration parameters for circular
+data. <span class='mathjax-inline'>\(\bar {R}\)</span> is easier to calculate than <span class='mathjax-inline'>\(\kappa \)</span> (using Equation <a href='#x17-77007r4'>15.4<!-- tex4ht:ref: eq:circularR  --></a>), and can
+be converted to <span class='mathjax-inline'>\(\kappa \)</span> in order to fit a von Mises distribution to the data.
+</span></figcaption><!-- tex4ht:label?: x17-78004r7  -->                                                                                       </div>
+<!-- l. 201 --><p class='indent'>   Applying this routine to the glacial striation measurements of Section <a href='#circular-data'>15.1<!-- tex4ht:ref: sec:circular  --></a> yields a value of <span class='mathjax-inline'>\(\bar {R}\)</span> of
+0.78, which corresponds to a <span class='mathjax-inline'>\(\kappa \)</span>-value of 2.8.
+</p><!-- l. 205 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/kappastriations.svg' style='width:40%' />                               </div> <div class='minipage' id='density-plot-and-rug-plot-for-the-glacial-striation-data-the-bell-shaped-density-curve-represents-a-von-mises-distribution-with-concentration-parameter-and-mean-in-contrast-with-figureref-figvonmises-in-which-the-von-mises-distribution-was-wrapped-around-a-circle-here-it-is-stretched-out-along-a-linear-interval-from-to-'><a id='x17-78005r8'></a>
+<figcaption class='caption'><span class='id'>Figure 15.8:  </span><span class='content'>Density  plot  and  rug  plot  for  the  glacial
+striation data. The bell shaped density curve represents
+a von Mises distribution with concentration parameter <span class='mathjax-inline'>\(\kappa =2.8\)</span>
+and mean <span class='mathjax-inline'>\(\mu =357.6^{\circ }\)</span>. In contrast with Figure <a href='#four-examples-of-the-von-mises-distribution-with-different-values-for-the-mean-and-the-concentration-parameter-wrapped-around-a-grey-circle-the-probability-density-is-proportional-to-the-distance-from-the-circle-to-the-black-line-'>15.6<!-- tex4ht:ref: fig:vonMises  --></a>, in which the von
+Mises distribution was wrapped around a circle, here it is
+stretched out along a linear interval from <span class='mathjax-inline'>\(-\pi \)</span> to <span class='mathjax-inline'>\(+\pi \)</span>.
+</span></figcaption><!-- tex4ht:label?: x17-78005r8  -->                                                                           </div>
+   
+   <h3 class='sectionHead' id='spherical-data'><span class='titlemark'>15.3   </span> <a id='x17-7900015.3'></a>Spherical data</h3>
+<!-- l. 222 --><p class='noindent'>The principles of directional statistics can be generalised from the 1-dimensional circular
+line in 2-dimensional space to a 2-dimensional spherical surface in 3-dimensional space.
+The coordinates of data in this space can be expressed as latitude (<span class='mathjax-inline'>\(l\)</span>) and longitude (<span class='mathjax-inline'>\(L\)</span>):
+</p><div class='mathjax-env mathjax-equation'>\begin{equation} \left \{ \begin {split} x &amp; = \cos [l]\sin [L]\\ y &amp; = \sin [l]\\ z &amp; = -\cos [l]\cos [L] \end {split} \right . \label {eq:lL} \end{equation}</div><p><a id='x17-79001r8'></a>
+<!-- l. 237 --></p><p class='noindent'>as strike (S) and dip (D): </p><div class='mathjax-env mathjax-equation'>\begin{equation} \left \{ \begin {split} x &amp; = -\cos [D]\sin [S]\\ y &amp; = \cos [D]\cos [S]\\ z &amp; = \sin [D] \end {split} \right . \label {eq:SD} \end{equation}</div><p><a id='x17-79002r9'></a>
+<!-- l. 249 --></p><p class='noindent'>or as azimuth (A) and dip (D): </p><div class='mathjax-env mathjax-equation'>\begin{equation} \left \{ \begin {split} x &amp; = \cos [D] \cos [A]\\ y &amp; = \cos [D] \sin [A]\\ z &amp; = \sin [D] \end {split} \right . \label {eq:AD} \end{equation}</div><p><a id='x17-79003r10'></a>
+<!-- l. 261 --></p><p class='noindent'>where the <span class='mathjax-inline'>\(x\)</span>-axis points towards the north, the <span class='mathjax-inline'>\(y\)</span>-axis towards the east, and the <span class='mathjax-inline'>\(z\)</span>-axis points downwards.
+Spherical data can be visualised on a 2-dimensional surface by stereographic map projection, using
+either a Wulff equal angle or a Schmidt equal area <span class='cmbx-10x-x-109'>stereonet</span>:
+</p><!-- l. 267 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/wulffschmidt.svg' style='width:60%' />                                                </div> <div class='minipage' id='a-wulff-equal-angle-and-b-schmidt-equal-area-stereonets-with-circles-of-radius-drawn-at-azimuths-of-and-and-dips-of-and-as-the-names-suggest-the-wulff-equal-angle-net-preserves-the-shape-of-the-circles-and-the-schmidt-equal-area-net-their-size-'><a id='x17-79004r9'></a>
+<figcaption class='caption'><span class='id'>Figure 15.9: </span><span class='content'>a) Wulff equal angle and
+b) Schmidt equal area stereonets, with
+circles of <span class='mathjax-inline'>\(10^{\circ }\)</span> radius drawn at azimuths
+of <span class='mathjax-inline'>\(0^{\circ }, 90^{\circ }, 180^{\circ }\)</span> and <span class='mathjax-inline'>\(270^{\circ }\)</span>, and dips of <span class='mathjax-inline'>\(10^{\circ }\)</span> and <span class='mathjax-inline'>\(90^\circ \)</span>. As the
+names suggest, the Wulff equal angle
+net preserves the shape of the circles,
+and the Schmidt equal area net their
+size.
+</span></figcaption><!-- tex4ht:label?: x17-79004r9  -->                                                  </div>
+<!-- l. 280 --><p class='indent'>   The Schmidt net is used in structural geology and the Wulff net in crystallography. Given the
+Cartesian coordinates <span class='mathjax-inline'>\(\{x,y,z\}\)</span>, the stereographic projection proceeds as follows: </p><div class='mathjax-env mathjax-equation'>\begin{equation} \left \{ \begin {split} X &amp; = \tan (\phi ) \sin (\theta ) \\ Y &amp; = \tan (\phi ) \cos (\theta ) \end {split} \right . \end{equation}</div><p><a id='x17-79005r11'></a>
+<!-- l. 292 --></p><p class='noindent'>for the Wulff net, and </p><div class='mathjax-env mathjax-equation'>\begin{equation} \left \{ \begin {split} X &amp; = \sqrt {2}\sin (\phi )\sin (\theta ) \\ Y &amp; = \sqrt {2}\sin (\phi )\cos (\theta ) \end {split} \right . \end{equation}</div><p><a id='x17-79006r12'></a>
+<!-- l. 302 --></p><p class='noindent'>for the Schmidt net, where </p><div class='mathjax-env mathjax-equation'>\begin{equation} \left \{ \begin {split} \phi &amp; = \arccos \left (\sqrt {{x^2+y^2+(z+1)^2}}/{2}\right ) \\ \theta &amp; = \mbox {arctan2}\left ({y},{x}\right ) \end {split} \right . \end{equation}</div><p><a id='x17-79007r13'></a>
+<!-- l. 312 --></p><p class='indent'>   Stereonets can be used to visualise
+</p><!-- l. 315 --><p class='indent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>geographical data:
+                                                                                       
+                                                                                       
+     <!-- l. 318 --><p class='noindent'></p><div class='minipage'><img alt='PIC' class='graphics' src='../figures/Africa.svg' style='width:56.4%' />                                                                 </div> <div class='minipage' id='a-wulff-and-b-schmidt-projection-of-the-african-continent-the-wulff-net-shows-africa-in-its-right-shape-and-the-schmidt-net-shows-it-at-the-right-size-no-two-dimensional-projection-can-achieve-both-goals-at-once-'><a id='x17-79009r10'></a>
+<figcaption class='caption'><span class='id'>Figure 15.10:   </span><span class='content'>a)   Wulff   and   b)
+Schmidt  projection  of  the  African
+continent.  The  Wulff  net  shows
+Africa  in  its  right  shape,  and  the
+Schmidt  net  shows  it  at  the  right
+size. No two dimensional projection
+can achieve both goals at once.
+</span></figcaption><!-- tex4ht:label?: x17-79009r10  -->                                               </div>
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>palaeomagnetic data, such as the following dataset of 10 declination (= azimuth) and inclination
+     (= dip) measurements:
+     <div class='tabular'> <table class='tabular' id='TBL-72'><colgroup id='TBL-72-1g'><col id='TBL-72-1' /></colgroup><colgroup id='TBL-72-2g'><col id='TBL-72-2' /><col id='TBL-72-3' /><col id='TBL-72-4' /><col id='TBL-72-5' /><col id='TBL-72-6' /><col id='TBL-72-7' /><col id='TBL-72-8' /><col id='TBL-72-9' /><col id='TBL-72-10' /><col id='TBL-72-11' /></colgroup><tr id='TBL-72-1-' style='vertical-align:baseline;'><td class='td11' id='TBL-72-1-1' style='white-space:nowrap; text-align:center;'> declination  </td> <td class='td11' id='TBL-72-1-2' style='white-space:nowrap; text-align:center;'> 47.9  </td><td class='td11' id='TBL-72-1-3' style='white-space:nowrap; text-align:center;'> 46.3  </td><td class='td11' id='TBL-72-1-4' style='white-space:nowrap; text-align:center;'> 44.7  </td><td class='td11' id='TBL-72-1-5' style='white-space:nowrap; text-align:center;'> 50.9  </td><td class='td11' id='TBL-72-1-6' style='white-space:nowrap; text-align:center;'> 56.4  </td><td class='td11' id='TBL-72-1-7' style='white-space:nowrap; text-align:center;'> 42.6  </td><td class='td11' id='TBL-72-1-8' style='white-space:nowrap; text-align:center;'> 44.9  </td><td class='td11' id='TBL-72-1-9' style='white-space:nowrap; text-align:center;'> 41.5  </td><td class='td11' id='TBL-72-1-10' style='white-space:nowrap; text-align:center;'> 47.9  </td><td class='td11' id='TBL-72-1-11' style='white-space:nowrap; text-align:center;'> 39.6  </td></tr><tr id='TBL-72-2-' style='vertical-align:baseline;'><td class='td11' id='TBL-72-2-1' style='white-space:nowrap; text-align:center;'> inclination </td> <td class='td11' id='TBL-72-2-2' style='white-space:nowrap; text-align:center;'> 28.6 </td> <td class='td11' id='TBL-72-2-3' style='white-space:nowrap; text-align:center;'> 20.1 </td> <td class='td11' id='TBL-72-2-4' style='white-space:nowrap; text-align:center;'> 15.6 </td> <td class='td11' id='TBL-72-2-5' style='white-space:nowrap; text-align:center;'> 18.1 </td> <td class='td11' id='TBL-72-2-6' style='white-space:nowrap; text-align:center;'> 17.5 </td> <td class='td11' id='TBL-72-2-7' style='white-space:nowrap; text-align:center;'> 28.7 </td> <td class='td11' id='TBL-72-2-8' style='white-space:nowrap; text-align:center;'> 12.2 </td> <td class='td11' id='TBL-72-2-9' style='white-space:nowrap; text-align:center;'> 24.5 </td> <td class='td11' id='TBL-72-2-10' style='white-space:nowrap; text-align:center;'> 20.6 </td> <td class='td11' id='TBL-72-2-11' style='white-space:nowrap; text-align:center;'> 15.0</td>
+</tr></table>                                                                           </div>
+     <!-- l. 337 --><p class='noindent'></p><div class='minipage'><img alt='PIC' class='graphics' src='../figures/palaeomag.svg' style='width:28.2%' />                              </div> <div class='minipage' id='the-palaeomagnetic-declination-azimuth-and-inclination-dip-of-samples-shown-in-a-schmidt-equal-area-diagram-'><a id='x17-79011r11'></a>
+<figcaption class='caption'><span class='id'>Figure 15.11: </span><span class='content'>The palaeomagnetic declination (=azimuth) and
+inclination (=dip) of 10 samples shown in a Schmidt equal area
+diagram.
+</span></figcaption><!-- tex4ht:label?: x17-79011r11  -->                                                                                  </div>
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>structural measurements, such as this set of 10 strikes and dips on a fault plane:
+     <div class='tabular'> <table class='tabular' id='TBL-73'><colgroup id='TBL-73-1g'><col id='TBL-73-1' /></colgroup><colgroup id='TBL-73-2g'><col id='TBL-73-2' /><col id='TBL-73-3' /><col id='TBL-73-4' /><col id='TBL-73-5' /><col id='TBL-73-6' /><col id='TBL-73-7' /><col id='TBL-73-8' /><col id='TBL-73-9' /><col id='TBL-73-10' /><col id='TBL-73-11' /></colgroup><tr id='TBL-73-1-' style='vertical-align:baseline;'><td class='td11' id='TBL-73-1-1' style='white-space:nowrap; text-align:center;'> strike  </td> <td class='td11' id='TBL-73-1-2' style='white-space:nowrap; text-align:center;'> 226  </td><td class='td11' id='TBL-73-1-3' style='white-space:nowrap; text-align:center;'> 220  </td><td class='td11' id='TBL-73-1-4' style='white-space:nowrap; text-align:center;'> 223  </td><td class='td11' id='TBL-73-1-5' style='white-space:nowrap; text-align:center;'> 222  </td><td class='td11' id='TBL-73-1-6' style='white-space:nowrap; text-align:center;'> 233  </td><td class='td11' id='TBL-73-1-7' style='white-space:nowrap; text-align:center;'> 227  </td><td class='td11' id='TBL-73-1-8' style='white-space:nowrap; text-align:center;'> 234  </td><td class='td11' id='TBL-73-1-9' style='white-space:nowrap; text-align:center;'> 229  </td><td class='td11' id='TBL-73-1-10' style='white-space:nowrap; text-align:center;'> 227  </td><td class='td11' id='TBL-73-1-11' style='white-space:nowrap; text-align:center;'> 224  </td></tr><tr id='TBL-73-2-' style='vertical-align:baseline;'><td class='td11' id='TBL-73-2-1' style='white-space:nowrap; text-align:center;'> dip 
+</td> <td class='td11' id='TBL-73-2-2' style='white-space:nowrap; text-align:center;'> 28.4  </td><td class='td11' id='TBL-73-2-3' style='white-space:nowrap; text-align:center;'> 35.3  </td><td class='td11' id='TBL-73-2-4' style='white-space:nowrap; text-align:center;'> 41.0  </td><td class='td11' id='TBL-73-2-5' style='white-space:nowrap; text-align:center;'> 39.6  </td><td class='td11' id='TBL-73-2-6' style='white-space:nowrap; text-align:center;'> 48.3  </td><td class='td11' id='TBL-73-2-7' style='white-space:nowrap; text-align:center;'> 34.7  </td><td class='td11' id='TBL-73-2-8' style='white-space:nowrap; text-align:center;'> 34.5  </td><td class='td11' id='TBL-73-2-9' style='white-space:nowrap; text-align:center;'> 36.0  </td><td class='td11' id='TBL-73-2-10' style='white-space:nowrap; text-align:center;'> 34.2  </td><td class='td11' id='TBL-73-2-11' style='white-space:nowrap; text-align:center;'> 28.7  </td></tr></table></div>
+     <!-- l. 355 --><p class='noindent'></p><div class='minipage'><img alt='PIC' class='graphics' src='../figures/fault.svg' style='width:28.2%' />                              </div> <div class='minipage' id='fault-plane-measurements-shown-on-a-wulff-stereonet-the-white-circles-mark-the-pole-of-the-planar-measurements-ie-a-perpendicular-line-to-the-plane-the-circular-segments-mark-the-intersection-of-the-planes-with-bottom-half-of-a-sphere-shown-in-an-equal-angle-projection-'><a id='x17-79013r12'></a>
+<figcaption class='caption'><span class='id'>Figure 15.12: </span><span class='content'>10 fault plane measurements shown on a Wulff
+stereonet.  The  white  circles  mark  the  ‘pole’  of  the  planar
+measurements,  i.e.  a  perpendicular  line  to  the  plane.  The
+circular  segments  mark  the  intersection  of  the  planes  with
+bottom half of a sphere, shown in an equal angle projection.
+</span></figcaption><!-- tex4ht:label?: x17-79013r12  -->                                                                                  </div>
+     </dd></dl>
+   
+   <h3 class='sectionHead' id='spherical-distributions'><span class='titlemark'>15.4   </span> <a id='x17-8000015.4'></a>Spherical distributions</h3>
+<!-- l. 372 --><p class='noindent'>The statistical analysis of spherical data is similar to that of the circular data in Sections <a href='#circular-data'>15.1<!-- tex4ht:ref: sec:circular  --></a> and
+<a href='#circular-distributions'>15.2<!-- tex4ht:ref: sec:circular-distributions  --></a>. The von Mises – Fisher (vMF) distribution generalises the von-Mises distribution of
+Equation <a href='#x17-78001r6'>15.6<!-- tex4ht:ref: eq:vonMises  --></a>. In three dimensions, the density function for the vMF distribution is given by:
+</p><div class='mathjax-env mathjax-equation'>\begin{equation} f(\{x,y,z\}|\{\mu _x,\mu _y,\mu _z\},\kappa ) = \frac {\kappa \exp [\kappa (x\mu _x+y\mu _y+z\mu _z)]}{2\pi (\exp [\kappa ]-\exp [-\kappa ])} \label {eq:vonMisesFisher} \end{equation}</div><p><a id='x17-80001r14'></a>
+<!-- l. 384 --></p><p class='noindent'>where <span class='mathjax-inline'>\(\mathbf {\mu }=\{\mu _x,\mu _y,\mu _z\}\)</span> is a unit vector representing the mean of the distribution in Cartesian coordinates, and <span class='mathjax-inline'>\(\kappa \)</span> is the
+concentration parameter. <span class='mathjax-inline'>\(\mathbf {\mu }\)</span> and <span class='mathjax-inline'>\(\kappa \)</span> are unknown but can be estimated from the data using the vector sum.
+To average a collection of <span class='mathjax-inline'>\(n\)</span> spherical measurements: </p><div class='mathjax-env mathjax-equation'>\begin{equation} \left \{\bar {x},\bar {y},\bar {z}\right \} = \left \{\sum _{i=1}^{n}\frac {x_i}{n\bar {R}}, \sum _{i=1}^{n}\frac {y_i}{n\bar {R}}, \sum _{i=1}^{n}\frac {z_i}{n\bar {R}} \right \} \label {eq:3Dvectormean} \end{equation}</div><p><a id='x17-80002r15'></a>
+<!-- l. 398 --></p><p class='noindent'>where <span class='mathjax-inline'>\(\{x_i,y_i,z_i\}\)</span> are the Cartesian coordinates computed using Equation <a href='#x17-79001r8'>15.8<!-- tex4ht:ref: eq:lL  --></a>, <a href='#x17-79002r9'>15.9<!-- tex4ht:ref: eq:SD  --></a> or <a href='#x17-79003r10'>15.10<!-- tex4ht:ref: eq:AD  --></a>, and <span class='mathjax-inline'>\(\bar {R}\)</span> is the
+concentration parameter: </p><div class='mathjax-env mathjax-equation'>\begin{equation} \bar {R} = \frac {1}{n} \sqrt {\left (\sum _{i=1}^{n}x_i\right )^2 + \left (\sum _{i=1}^{n}y_i\right )^2 + \left (\sum _{i=1}^{n}z_i\right )^2 } \end{equation}</div><p><a id='x17-80003r16'></a>
+<!-- l. 409 --></p><p class='noindent'>which is related to the (approximate) value for <span class='mathjax-inline'>\(\kappa \)</span> by Equation <a href='#x17-78003r7'>15.7<!-- tex4ht:ref: eq:kappa  --></a> (with <span class='mathjax-inline'>\(p=2\)</span>).
+</p><!-- l. 412 --><p class='indent'>   Then the average latitude and longitude are given by: </p><div class='mathjax-env mathjax-equation'>\begin{equation} \left \{ \begin {split} \bar {L} &amp; = \mbox {arctan2}\left (\bar {x},-\bar {z}\right )\\ \bar {l} &amp; = \arcsin \left (\bar {y}\right ) \end {split} \right . \end{equation}</div><p><a id='x17-80004r17'></a>
+<!-- l. 422 --></p><p class='noindent'>the average strike and dip: </p><div class='mathjax-env mathjax-equation'>\begin{equation} \left \{ \begin {split} \bar {S} &amp; = \mbox {arctan2}\left (-\bar {x},\bar {y}\right )\\ \bar {D} &amp; = \arcsin \left (\bar {z}\right ) \end {split} \right . \end{equation}</div><p><a id='x17-80005r18'></a>
+<!-- l. 432 --></p><p class='noindent'>and the average azimuth and dip: </p><div class='mathjax-env mathjax-equation'>\begin{equation} \left \{ \begin {split} \bar {A} &amp; = \mbox {arctan2}\left (\bar {y},\bar {x}\right )\\ \bar {D} &amp; = \arcsin \left (\bar {z}\right ) \end {split} \right . \end{equation}</div><p><a id='x17-80006r19'></a>
+                                                                                       
+                                                                                       
+<!-- l. 442 --></p><p class='indent'>   Applying this procedure to the palaeomagnetic and structural datasets:
+</p><!-- l. 444 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/sphericalmean.svg' style='width:60%' />                                                </div> <div class='minipage' id='a-the-palaeomagnetic-data-of-figureref-figpalaeomag-shown-in-grey-with-their-vector-mean-marked-as-a-black-square-b-the-fault-data-of-figureref-figfault-in-grey-with-the-vector-mean-as-a-black-square-and-great-circle-respectively-'><a id='x17-80007r13'></a>
+<figcaption class='caption'><span class='id'>Figure 15.13:  </span><span class='content'>a)  the  palaeomagnetic
+data  of  Figure <a href='#the-palaeomagnetic-declination-azimuth-and-inclination-dip-of-samples-shown-in-a-schmidt-equal-area-diagram-'>15.11<!-- tex4ht:ref: fig:palaeomag  --></a>  shown  in  grey,
+with  their  vector  mean  marked  as  a
+black  square.  b)  the  fault  data  of
+Figure <a href='#fault-plane-measurements-shown-on-a-wulff-stereonet-the-white-circles-mark-the-pole-of-the-planar-measurements-ie-a-perpendicular-line-to-the-plane-the-circular-segments-mark-the-intersection-of-the-planes-with-bottom-half-of-a-sphere-shown-in-an-equal-angle-projection-'>15.12<!-- tex4ht:ref: fig:fault  --></a> in grey with the vector
+mean  as  a  black  square  and  great
+circle, respectively.
+</span></figcaption><!-- tex4ht:label?: x17-80007r13  -->                                                  </div>
+   
+   <h3 class='sectionHead' id='orientations'><span class='titlemark'>15.5   </span> <a id='x17-8100015.5'></a>Orientations</h3>
+<!-- l. 458 --><p class='noindent'>It is important to make a distinction between <span class='cmti-10x-x-109'>directions </span>such as ‘north’ or ‘east’ and <span class='cmti-10x-x-109'>orientations</span>
+such as ‘north–south’ and ‘east-west’. The glacial striations of Section <a href='#circular-data'>15.1<!-- tex4ht:ref: sec:circular  --></a> are a clear
+example of directional data: on average, the striations point towards the north, suggesting a
+southerly ice source. In contrast, consider the following dataset of 20 pebble orientations on a
+beach:
+</p>
+<div class='center'>
+<!-- l. 466 --><p class='noindent'>
+</p>
+<div class='tabular'> <table class='tabular' id='TBL-74'><colgroup id='TBL-74-1g'><col id='TBL-74-1' /><col id='TBL-74-2' /><col id='TBL-74-3' /><col id='TBL-74-4' /><col id='TBL-74-5' /><col id='TBL-74-6' /><col id='TBL-74-7' /><col id='TBL-74-8' /><col id='TBL-74-9' /><col id='TBL-74-10' /><col id='TBL-74-11' /><col id='TBL-74-12' /><col id='TBL-74-13' /><col id='TBL-74-14' /><col id='TBL-74-15' /></colgroup><tr id='TBL-74-1-' style='vertical-align:baseline;'><td class='td11' id='TBL-74-1-1' style='white-space:nowrap; text-align:center;'> 32  </td><td class='td11' id='TBL-74-1-2' style='white-space:nowrap; text-align:center;'>  33  </td><td class='td11' id='TBL-74-1-3' style='white-space:nowrap; text-align:center;'>  34  </td><td class='td11' id='TBL-74-1-4' style='white-space:nowrap; text-align:center;'>  37  </td><td class='td11' id='TBL-74-1-5' style='white-space:nowrap; text-align:center;'>  40  </td><td class='td11' id='TBL-74-1-6' style='white-space:nowrap; text-align:center;'>  41  </td><td class='td11' id='TBL-74-1-7' style='white-space:nowrap; text-align:center;'>  42  </td><td class='td11' id='TBL-74-1-8' style='white-space:nowrap; text-align:center;'>  43  </td><td class='td11' id='TBL-74-1-9' style='white-space:nowrap; text-align:center;'>  45  </td><td class='td11' id='TBL-74-1-10' style='white-space:nowrap; text-align:center;'>  53  </td>
+</tr><tr id='TBL-74-2-' style='vertical-align:baseline;'><td class='td11' id='TBL-74-2-1' style='white-space:nowrap; text-align:center;'> 210  </td><td class='td11' id='TBL-74-2-2' style='white-space:nowrap; text-align:center;'> 212  </td><td class='td11' id='TBL-74-2-3' style='white-space:nowrap; text-align:center;'> 214  </td><td class='td11' id='TBL-74-2-4' style='white-space:nowrap; text-align:center;'> 217  </td><td class='td11' id='TBL-74-2-5' style='white-space:nowrap; text-align:center;'> 220  </td><td class='td11' id='TBL-74-2-6' style='white-space:nowrap; text-align:center;'> 221  </td><td class='td11' id='TBL-74-2-7' style='white-space:nowrap; text-align:center;'> 222  </td><td class='td11' id='TBL-74-2-8' style='white-space:nowrap; text-align:center;'> 223  </td><td class='td11' id='TBL-74-2-9' style='white-space:nowrap; text-align:center;'> 226  </td><td class='td11' id='TBL-74-2-10' style='white-space:nowrap; text-align:center;'> 230  </td></tr></table>           </div></div>
+<!-- l. 473 --><p class='indent'>   Unlike the striations, there are not one but two ways to measure the pebble orientations.
+For example, an angle of 45<span class='mathjax-inline'>\(^\circ \)</span> degrees is equivalent to an angle of 225<span class='mathjax-inline'>\(^\circ \)</span>. However, the vector
+mean (Equation <a href='#x17-77004r2'>15.2<!-- tex4ht:ref: eq:averagedirection  --></a>) assumes that they are distinct angles. This can produce nonsensical
+results:
+</p><!-- l. 479 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/pebbles.svg' style='width:25%' />                  </div> <div class='minipage' id='pebbles-in-a-sedimentary-bed-are-aligned-in-a-nesw-direction-half-of-the-measurements-were-recorded-as-northeasterly-and-the-other-half-as-southwesterly-both-angles-are-equivalent-the-white-circle-marks-the-vector-mean-which-points-in-a-southeasterly-direction-'><a id='x17-81001r14'></a>
+<figcaption class='caption'><span class='id'>Figure 15.14: </span><span class='content'>20 pebbles in a sedimentary bed are aligned in a NE–SW
+direction. Half of the measurements were recorded as northeasterly and
+the other half as southwesterly. Both angles are equivalent. The white
+circle marks the vector mean, which points in a southeasterly direction.
+</span></figcaption><!-- tex4ht:label?: x17-81001r14  -->                                                                                              </div>
+<!-- l. 491 --><p class='indent'>   A better way to average orientational data is to minimise the <span class='cmbx-10x-x-109'>moment of inertia</span>. Suppose that
+the circle of Figure <a href='#pebbles-in-a-sedimentary-bed-are-aligned-in-a-nesw-direction-half-of-the-measurements-were-recorded-as-northeasterly-and-the-other-half-as-southwesterly-both-angles-are-equivalent-the-white-circle-marks-the-vector-mean-which-points-in-a-southeasterly-direction-'>15.14<!-- tex4ht:ref: fig:pebbles  --></a> is a ring, and that the tick marks have a physical weight attached to them. If
+we were to spin this ring around the y-axis, it would wobble significantly. The wobble can be
+eliminated by changing the spin axis to the direction that minimises the moment of inertia of the
+spinning ring.
+                                                                                       
+                                                                                       
+</p><!-- l. 499 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/inertia.svg' style='width:25%' />                  </div> <div class='minipage' id='the-diagonal-line-tilts-at-an-angle-of-it-marks-the-direction-that-minimises-the-moment-of-inertia-of-a-circle-with-point-masses-attached-to-the-angular-measurements-marked-by-the-radial-ticks-if-the-circle-and-the-point-masses-were-spun-around-this-line-then-they-would-do-so-without-wobbling-the-same-is-true-for-the-perpendicular-direction-which-maximises-the-moment-of-inertia-'><a id='x17-81002r15'></a>
+<figcaption class='caption'><span class='id'>Figure 15.15: </span><span class='content'>The diagonal line tilts at an angle of 40<span class='mathjax-inline'>\(^\circ \)</span>. It marks the
+direction that minimises the moment of inertia of a circle with point
+masses attached to the angular measurements marked by the radial ticks.
+If the circle and the point masses were spun around this line, then they
+would do so without wobbling. The same is true for the perpendicular
+direction, which maximises the moment of inertia.
+</span></figcaption><!-- tex4ht:label?: x17-81002r15  -->                                                                                              </div>
+<!-- l. 513 --><p class='indent'>   The moment of inertia can be minimised by calculating the Cartesian coordinates of the angular
+data, and calculating their covariance matrix:
+</p>
+   <div class='mathjax-env mathjax-equation'>\begin{equation} \begin {split} \Sigma = &amp; \left [ \begin {array}{@{}cc@{}} s_x^2 &amp; s_{x,y} \\ s_{y,x} &amp; s_y^2 \end {array} \right ] = \left [ \begin {array}{@{}cc@{}} \frac {1}{n}\sum \limits _{i=1}^{n} (x_i-0)^2 &amp; \frac {1}{n}\sum \limits _{i=1}^{n} (x_i-0)(y_i-0) \\ \frac {1}{n}\sum \limits _{i=1}^{n} (y_i-0)(x_i-0) &amp; \frac {1}{n}\sum \limits _{i=1}^{n} (y_i-0)^2 \end {array} \right ] \\ ~ &amp; = \frac {1}{n} \left [ \begin {array}{@{}cc@{}} \sum \limits _{i=1}^{n} x_i^2 &amp; \sum \limits _{i=1}^{n} x_iy_i \\ \sum \limits _{i=1}^{n} x_iy_i &amp; \sum \limits _{i=1}^{n} y_i^2 \end {array} \right ] = \frac {1}{n} \sum \limits _{i=1}^{n} \left [ \begin {array}{@{}c@{}} x_i \\ y_i \end {array} \right ] \left [ \begin {array}{@{}cc@{}} x_i &amp; y_i \end {array} \right ] \end {split} \label {eq:sphericalsigma} \end{equation}</div><p><a id='x17-81003r20'></a>
+<!-- l. 560 --></p><p class='indent'>   For the pebble data: </p><div class='mathjax-block'>\[ \Sigma = \left [ \begin {array}{@{}cc@{}} 0.59 &amp; 0.48 \\ 0.48 &amp; 0.41 \end {array} \right ] \]</div>
+<!-- l. 571 --><p class='indent'>   Subjecting their covariance matrix to an eigendecomposition (see Equation <a href='geostatsch12.html#x14-63010r4'>12.4<!-- tex4ht:ref: eq:eigen  --></a>) yields two
+eigenvalues and eigenvectors: </p><div class='mathjax-block'>\[ \Sigma = Q \Lambda Q^{-1} = \left [ \begin {array}{@{}cc@{}} -0.77 &amp; 0.64 \\ -0.64 &amp; -0.77 \end {array} \right ] \left [ \begin {array}{@{}cc@{}} 0.989 &amp; 0 \\ 0 &amp; 0.011 \end {array} \right ] \left [ \begin {array}{@{}cc@{}} -0.77 &amp; -0.64 \\ 0.64 &amp; -0.77 \end {array} \right ] \]</div>
+<!-- l. 595 --><p class='indent'>   The first eigenvector defines a direction of <span class='mathjax-inline'>\(\bar {\theta } = \mbox {atan}(-0.64/-0.77) = 0.70 = 40^\circ \)</span> (see Figure <a href='#the-diagonal-line-tilts-at-an-angle-of-it-marks-the-direction-that-minimises-the-moment-of-inertia-of-a-circle-with-point-masses-attached-to-the-angular-measurements-marked-by-the-radial-ticks-if-the-circle-and-the-point-masses-were-spun-around-this-line-then-they-would-do-so-without-wobbling-the-same-is-true-for-the-perpendicular-direction-which-maximises-the-moment-of-inertia-'>15.15<!-- tex4ht:ref: fig:inertia  --></a>). It accounts for 98.9% of the data
+variance, as indicated by the first eigenvalue.
+</p><!-- l. 600 --><p class='indent'>   The same procedure can be used to average orientational data on a sphere. For example, consider a
+structural dataset for a subhorizontal bed. Suppose that some measured surfaces dip gently to the
+north and others gently to the south:
+</p>
+<div class='center'>
+<!-- l. 605 --><p class='noindent'>
+</p>
+<div class='tabular'> <table class='tabular' id='TBL-75'><colgroup id='TBL-75-1g'><col id='TBL-75-1' /></colgroup><colgroup id='TBL-75-2g'><col id='TBL-75-2' /><col id='TBL-75-3' /><col id='TBL-75-4' /><col id='TBL-75-5' /><col id='TBL-75-6' /><col id='TBL-75-7' /><col id='TBL-75-8' /><col id='TBL-75-9' /><col id='TBL-75-10' /><col id='TBL-75-11' /></colgroup><tr id='TBL-75-1-' style='vertical-align:baseline;'><td class='td11' id='TBL-75-1-1' style='white-space:nowrap; text-align:center;'> strike  </td><td class='td11' id='TBL-75-1-2' style='white-space:nowrap; text-align:center;'> 77.1  </td><td class='td11' id='TBL-75-1-3' style='white-space:nowrap; text-align:center;'> 94.9  </td><td class='td11' id='TBL-75-1-4' style='white-space:nowrap; text-align:center;'> 73.2  </td><td class='td11' id='TBL-75-1-5' style='white-space:nowrap; text-align:center;'> 122.8  </td><td class='td11' id='TBL-75-1-6' style='white-space:nowrap; text-align:center;'> 97.3  </td><td class='td11' id='TBL-75-1-7' style='white-space:nowrap; text-align:center;'> 254.7  </td><td class='td11' id='TBL-75-1-8' style='white-space:nowrap; text-align:center;'> 280.4  </td><td class='td11' id='TBL-75-1-9' style='white-space:nowrap; text-align:center;'> 285.6  </td><td class='td11' id='TBL-75-1-10' style='white-space:nowrap; text-align:center;'> 282.5  </td><td class='td11' id='TBL-75-1-11' style='white-space:nowrap; text-align:center;'> 264.0  </td>
+</tr><tr id='TBL-75-2-' style='vertical-align:baseline;'><td class='td11' id='TBL-75-2-1' style='white-space:nowrap; text-align:center;'>  dip    </td><td class='td11' id='TBL-75-2-2' style='white-space:nowrap; text-align:center;'>  5.6  </td><td class='td11' id='TBL-75-2-3' style='white-space:nowrap; text-align:center;'>  1.9  </td><td class='td11' id='TBL-75-2-4' style='white-space:nowrap; text-align:center;'> 10.1  </td><td class='td11' id='TBL-75-2-5' style='white-space:nowrap; text-align:center;'>  7.8   </td><td class='td11' id='TBL-75-2-6' style='white-space:nowrap; text-align:center;'>  3.2  </td><td class='td11' id='TBL-75-2-7' style='white-space:nowrap; text-align:center;'>  0.0   </td><td class='td11' id='TBL-75-2-8' style='white-space:nowrap; text-align:center;'>  8.5   </td><td class='td11' id='TBL-75-2-9' style='white-space:nowrap; text-align:center;'>  2.3   </td><td class='td11' id='TBL-75-2-10' style='white-space:nowrap; text-align:center;'>  3.4   </td><td class='td11' id='TBL-75-2-11' style='white-space:nowrap; text-align:center;'>  6.7   </td></tr></table></div></div>
+<!-- l. 613 --><p class='indent'>   Calculating the vector mean with Equation <a href='#x17-80002r15'>15.15<!-- tex4ht:ref: eq:3Dvectormean  --></a> yields a nonsensical (subvertical!)
+result:
+</p><!-- l. 616 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/subhorizontal.svg' style='width:35%' />                           </div> <div class='minipage' id='open-circles-and-grey-lines-shows-strike-and-dip-measurements-of-a-subhorizontal-bed-the-vector-mean-of-these-measurements-is-shown-as-a-filled-square-and-black-line-it-is-perpendicular-to-the-bed-which-is-clearly-wrong-the-large-open-square-marks-the-direction-that-minimises-the-moment-of-inertia-of-the-poles-this-is-a-much-more-sensible-orientational-average-'><a id='x17-81004r16'></a>
+<figcaption class='caption'><span class='id'>Figure 15.16: </span><span class='content'>Open circles and grey lines shows 10 strike and
+dip measurements of a subhorizontal bed. The vector mean of
+these measurements is shown as a filled square and black line.
+It is perpendicular to the bed, which is clearly wrong. The large
+open square marks the direction that minimises the moment of
+inertia of the poles. This is a much more sensible orientational
+average.
+</span></figcaption><!-- tex4ht:label?: x17-81004r16  -->                                                                                 </div>
+<!-- l. 630 --><p class='indent'>   The moment of inertia can be minimised for spherical data by generalising Equation <a href='#x17-81003r20'>15.20<!-- tex4ht:ref: eq:sphericalsigma  --></a> from
+two to three dimensions and subjecting the resulting covariance matrix to an eigendecomposition.
+                                                                                       
+                                                                                       
+</p>
+   <!-- l. 1 --><div class='crosslinks'><p class='noindent'>[<a href='geostatsch16.html'>next</a>] [<a href='geostatsch14.html'>prev</a>] [<a href='geostatsch14.html#tailgeostatsch14.html'>prev-tail</a>] [<a href='geostatsch15.html'>front</a>] [<a href='index.html#geostatsch15.html'>up</a>] </p></div>
+<!-- l. 1 --><p class='indent'>   <a id='tailgeostatsch15.html'></a>  </p> 
+</body> 
+</html>

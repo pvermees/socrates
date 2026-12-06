@@ -1,0 +1,251 @@
+<!DOCTYPE html> 
+<html lang='en-US' xml:lang='en-US'> 
+<head><title>7 The normal distribution</title> 
+<meta charset='utf-8' /> 
+<meta content='TeX4ht (https://tug.org/tex4ht/)' name='generator' /> 
+<meta content='width=device-width,initial-scale=1' name='viewport' /> 
+<link href='geostats.css' rel='stylesheet' type='text/css' /> 
+<meta content='geostats.tex' name='src' /> 
+<script>window.MathJax = { tex: { packages: {"[+]": ["tagformat"]}, tags: "ams", tagformat: { number: function (n) { var chapter = parseInt(document.title); return isNaN(chapter) ? String(n) : chapter + "." + n; } }, macros: { gap: "\\hspace{4pt}", tgap: "\\hspace{1pt}" } } }</script> 
+<script async='async' id='MathJax-script' src='https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js' type='text/javascript'></script>  
+</head><body>
+   <!-- l. 1 --><div class='crosslinks'><p class='noindent'>[<a href='geostatsch8.html'>next</a>] [<a href='geostatsch6.html'>prev</a>] [<a href='geostatsch6.html#tailgeostatsch6.html'>prev-tail</a>] [<a href='#tailgeostatsch7.html'>tail</a>] [<a href='index.html#geostatsch7.html'>up</a>] </p></div>
+   <h2 class='chapterHead' id='the-normal-distribution'><span class='titlemark'>Chapter 7</span><br /><a id='x9-320007'></a>The normal distribution</h2>
+<!-- l. 4 --><p class='noindent'>The binomial (Chapter <a href='geostatsch5.html#the-binomial-distribution'>5<!-- tex4ht:ref: ch:binomial  --></a>) and Poisson (Chapter <a href='geostatsch6.html#the-poisson-distribution'>6<!-- tex4ht:ref: ch:poisson  --></a>) distributions are just two of countless possible
+distributions. Here are a few examples of other distributions that are relevant to Earth
+scientists:
+</p>
+     <ul class='itemize1'>
+     <li class='itemize'>
+     <!-- l. 11 --><p class='noindent'><span class='cmbx-10x-x-109'>The negative binomial distribution </span>models the number of successes (or failures) in a
+     sequence of Bernoulli trials before a specified number of failures (or successes) occurs. For
+     example, it describes the number of dry holes <span class='mathjax-inline'>\(x\)</span> that are drilled before <span class='mathjax-inline'>\(r\)</span> petroleum discoveries are
+     made given a probability of discovery <span class='mathjax-inline'>\(p\)</span>: </p><div class='mathjax-env mathjax-equation'>\begin{equation} P(x|r,p) = \binom {r+x-1}{x} (1-p)^x p^r \end{equation}</div><a id='x9-32001r1'></a>
+     </li>
+     <li class='itemize'>
+     <!-- l. 20 --><p class='noindent'><span class='cmbx-10x-x-109'>The multinomial distribution </span>is an extension of the binomial distribution where more than
+     two outcomes are possible. For example, it describes the point counts of multiple minerals in a
+     thin section. Let <span class='mathjax-inline'>\(p_1,p_2,\ldots ,p_m\)</span> be the relative proportions of <span class='mathjax-inline'>\(m\)</span> minerals (where <span class='mathjax-inline'>\(\sum _{i=1}^{m}p_i=1\)</span>), and let <span class='mathjax-inline'>\(k_1,k_2,\ldots ,k_m\)</span> be their respective
+     counts in the thin section (where <span class='mathjax-inline'>\(\sum _{i=1}^{m}k_i=n\)</span>). Then: </p><div class='mathjax-env mathjax-equation'>\begin{equation} P(k_1,k_2,\ldots ,k_m|p_1,p_2,\ldots ,p_m) = \frac {n!}{\prod \limits _{i=1}^{m}k_i!} \prod \limits _{i=1}^{m}p_i^{k_i} \end{equation}</div><a id='x9-32002r2'></a>
+     <!-- l. 32 --><p class='noindent'>The binomial and Poisson distributions are <span class='cmbx-10x-x-109'>univariate </span>distributions that aim to describe
+     one-dimensional datasets. However the multinomial distribution is an example of a <span class='cmbx-10x-x-109'>multivariate</span>
+     probability distribution, which describes multi-dimensional datasets.
+     </p></li>
+     <li class='itemize'>
+     <!-- l. 38 --><p class='noindent'><span class='cmbx-10x-x-109'>The uniform distribution </span>is the simplest example of a <span class='cmbx-10x-x-109'>continuous distribution</span>. For any
+     number <span class='mathjax-inline'>\(x\)</span> between the minimum <span class='mathjax-inline'>\(a\)</span> and maximum <span class='mathjax-inline'>\(b\)</span>: </p><div class='mathjax-env mathjax-equation'>\begin{equation} f(x|a,b) = \begin {cases} \frac {1}{b-a} &amp; \mbox {~if~} a \leq x \leq b\\ 0 &amp; \mbox {~otherwise} \end {cases} \end{equation}</div><a id='x9-32003r3'></a>
+     <!-- l. 49 --><p class='noindent'><span class='mathjax-inline'>\(x\)</span> does not have to be an integer but is free to take any decimal value. Therefore, <span class='mathjax-inline'>\(f(x|a,b)\)</span> is not referred to
+     as a probability mass function (PMF) but as a <span class='cmbx-10x-x-109'>probability density function </span>(PDF). Whereas
+     PMFs are represented by the letter <span class='mathjax-inline'>\(P\)</span>, we use the letter <span class='mathjax-inline'>\(f\)</span> to represent PDFs. This is because
+     the probability of observing any particular value <span class='mathjax-inline'>\(x\)</span> is actually zero. For continuous
+     variables, calculating probabilities requires integration between two values. For example:
+     </p><div class='mathjax-env mathjax-equation'>\begin{equation} P({c}\leq {x}\leq {d}) = \int \limits _{c}^{d} f(x|a,b) dx \end{equation}</div><a id='x9-32004r4'></a>
+     <!-- l. 61 --><p class='noindent'>The cumulative density function (CDF) of a continuous variable is also obtained by integration
+     rather than summation. For the uniform distribution: </p><div class='mathjax-env mathjax-equation'>\begin{equation} P(X\leq {x}) = \begin {cases} 0 &amp; \mbox {~if~} x &lt; a\\ \int _{a}^{x} \frac {1}{b-a} dX = \frac {x-a}{b-a} &amp; \mbox {~if~} a \leq x \leq b\\ 1 &amp; \mbox {~if~} x &gt; b \end {cases} \end{equation}</div><a id='x9-32005r5'></a>
+     <!-- l. 73 --><p class='noindent'>Earthquakes follow a uniform distribution across the day, because they are equally
+     likely to occur at 3:27:05 in the morning as they are at 17:02:58 in the afternoon,
+     say.
+     </p><!-- l. 77 --><p class='noindent' id='the-time-of-day-for-all-magnitude-or-greater-earthquakes-of-figureref-figdeclusteredquakes'><img alt='PIC' class='graphics' src='../figures/quakerug.svg' style='width:94%' /> <a id='x9-32006r1'></a>
+</p>
+<figcaption class='caption'><span class='id'>Figure 7.1: </span><span class='content'>The time of day for all 543 magnitude 5.0 or greater earthquakes of Figure <a href='geostatsch6.html#the-number-of-us-earthquakes-of-magnitude-or-greater-per-year-between-and-with-aftershocks-removed-'>6.1<!-- tex4ht:ref: fig:declusteredquakes  --></a>.
+</span></figcaption><!-- tex4ht:label?: x9-32006r1  -->
+     </li></ul>
+<!-- l. 84 --><p class='indent'>   We will not discuss these, or most other distributions, in any detail. Instead, we will
+focus our attention on one distribution, the Gaussian distribution, which is so common
+that it is also known as the <span class='cmbx-10x-x-109'>normal </span>distribution, implying that all other distributions are
+‘abnormal’.
+                                                                                       
+                                                                                       
+   
+</p>
+   <h3 class='sectionHead' id='the-central-limit-theorem'><span class='titlemark'>7.1   </span> <a id='x9-330007.1'></a>The Central Limit Theorem</h3>
+<!-- l. 93 --><p class='noindent'>Let us revisit the Old Faithful dataset of Figure <a href='geostatsch2.html#old-faithful-eruption-measurements-the-dataset-records-observations-of-variables-the-duration-of-each-eruption-and-the-waiting-time-between-them-both-variables-are-expressed-in-minutes-the-lower-left-panel-shows-the-bivariate-measurements-as-grey-circles-the-contour-lines-represent-a-dimensional-kde-the-marginal-distributions-of-the-waiting-times-top-and-eruption-durations-right-are-shown-as-dimensional-kdes'>2.15<!-- tex4ht:ref: fig:KDE2D  --></a>.
+</p><!-- l. 95 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/CLTfaithful1.svg' style='width:35%' />                           </div> <div class='minipage' id='the-kde-and-rug-plot-of-old-faithful-eruption-durations-is-the-marginal-distribution-of-figureref-figkded-this-distribution-has-two-modes-at-and-minutes'><a id='x9-33001r2'></a>
+<figcaption class='caption'><span class='id'>Figure 7.2: </span><span class='content'>The KDE and rug plot of 272 Old Faithful eruption
+durations  is  the  marginal  distribution  of  Figure <a href='geostatsch2.html#old-faithful-eruption-measurements-the-dataset-records-observations-of-variables-the-duration-of-each-eruption-and-the-waiting-time-between-them-both-variables-are-expressed-in-minutes-the-lower-left-panel-shows-the-bivariate-measurements-as-grey-circles-the-contour-lines-represent-a-dimensional-kde-the-marginal-distributions-of-the-waiting-times-top-and-eruption-durations-right-are-shown-as-dimensional-kdes'>2.15<!-- tex4ht:ref: fig:KDE2D  --></a>.  This
+distribution has two modes at 2 and 4.5 minutes.
+</span></figcaption><!-- tex4ht:label?: x9-33001r2  -->                                                                                 </div>
+<!-- l. 106 --><p class='indent'>   The next three figures derive three new distributions by taking the sum of <span class='mathjax-inline'>\(n\)</span> randomly selected
+values from the geyser eruption durations:
+</p><!-- l. 110 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/CLTfaithful2.svg' style='width:35%' />                           </div> <div class='minipage' id='collect-n-randomly-chosen-events-from-the-original-dataset-of-geyser-eruptions-with-replacement-and-add-their-durations-together-repeat-to-create-a-new-dataset-of-n-values-the-kde-of-this-distribution-has-not-two-but-three-modes-at-and-minutes-respectively'><a id='x9-33002r3'></a>
+<figcaption class='caption'><span class='id'>Figure 7.3: </span><span class='content'>Collect <span class='mathjax-inline'>\(n=2\)</span> randomly chosen events from the original
+dataset of geyser eruptions with replacement and add their
+durations together. Repeat to create a new dataset of <span class='mathjax-inline'>\(N=500\)</span> values.
+The KDE of this distribution has not two but three modes at
+4 (<span class='mathjax-inline'>\(=2\times {2}\)</span>), 6.5 (<span class='mathjax-inline'>\(=2+4.5\)</span>), and 9 (<span class='mathjax-inline'>\(=2\times {4.5}\)</span>) minutes, respectively.
+</span></figcaption><!-- tex4ht:label?: x9-33002r3  -->                                                                                 </div>
+<!-- l. 123 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/CLTfaithful3.svg' style='width:35%' />                           </div> <div class='minipage' id='collect-n-randomly-chosen-events-from-the-geyser-eruption-dataset-and-add-their-durations-together-repeat-n-times-to-create-a-third-dataset-the-kde-of-this-distribution-has-four-visible-modes-including-peaks-at-and-minutes-'><a id='x9-33003r4'></a>
+<figcaption class='caption'><span class='id'>Figure 7.4: </span><span class='content'>Collect <span class='mathjax-inline'>\(n=3\)</span> randomly chosen events from the geyser
+eruption dataset and add their durations together. Repeat <span class='mathjax-inline'>\(N=500\)</span>
+times to create a third dataset. The KDE of this distribution
+has four visible modes, including peaks at 6 (<span class='mathjax-inline'>\(=3\times {2}\)</span>), 8.5 (<span class='mathjax-inline'>\(=2\times {2}+4.5\)</span>), 11 (<span class='mathjax-inline'>\(=2+2\times {4.5}\)</span>)
+and 13.5 (<span class='mathjax-inline'>\(=3\times {4.5}\)</span>) minutes.
+</span></figcaption><!-- tex4ht:label?: x9-33003r4  -->                                                                                 </div>
+<!-- l. 136 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/CLTfaithful10.svg' style='width:35%' />                           </div> <div class='minipage' id='taking-n-samples-of-n-randomly-selected-eruptions-and-summing-their-durations-produces-a-fourth-dataset-whose-kde-has-a-single-mode-with-symmetric-tails-towards-lower-and-higher-values'><a id='x9-33004r5'></a>
+<figcaption class='caption'><span class='id'>Figure 7.5: </span><span class='content'>Taking <span class='mathjax-inline'>\(N=500\)</span> samples of <span class='mathjax-inline'>\(n=10\)</span> randomly selected eruptions
+and summing their durations produces a fourth dataset whose
+KDE has a single mode with symmetric tails towards lower
+and higher values.
+</span></figcaption><!-- tex4ht:label?: x9-33004r5  -->                                                                                 </div>
+<!-- l. 147 --><p class='indent'>   Figure <a href='#taking-n-samples-of-n-randomly-selected-eruptions-and-summing-their-durations-produces-a-fourth-dataset-whose-kde-has-a-single-mode-with-symmetric-tails-towards-lower-and-higher-values'>7.5<!-- tex4ht:ref: fig:CLTfaithful10  --></a> has the characteristic <span class='cmti-10x-x-109'>bell shape </span>of a Gaussian distribution, which is described by the
+following PDF: </p><div class='mathjax-env mathjax-equation'>\begin{equation} f(x|\mu ,\sigma ) = \frac {1}{\sigma \sqrt {2\pi }} \exp \!\left [-\frac {(x-\mu )^2}{2\sigma ^2}\right ] \label {eq:gauss} \end{equation}</div><p><a id='x9-33005r6'></a>
+<!-- l. 156 --></p><p class='noindent'>where <span class='mathjax-inline'>\(\mu \)</span> is the <span class='cmbx-10x-x-109'>mean </span>and <span class='mathjax-inline'>\(\sigma \)</span> is the <span class='cmbx-10x-x-109'>standard deviation</span>. It can be mathematically proven that the <span class='cmti-10x-x-109'>sum </span>of
+<span class='mathjax-inline'>\(n\)</span> randomly selected values converges to a Gaussian distribution, provided that <span class='mathjax-inline'>\(n\)</span> is large enough. This
+convergence is guaranteed <span class='cmti-10x-x-109'>regardless of the distribution of the original data</span>, provided that
+this distribution has a finite variance. This mathematical law is called the <span class='cmbx-10x-x-109'>Central Limit
+Theorem</span>.
+</p><!-- l. 164 --><p class='indent'>   The Gaussian distribution is known as the normal distribution because it naturally arises from
+<span class='cmti-10x-x-109'>additive processes</span>, which are very common in nature. It is easy to create normally distributed values in
+a laboratory environment. There even exists a machine that generates normally distributed
+numbers:
+                                                                                       
+                                                                                       
+</p><!-- l. 170 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/galtonsbeanmachine.svg' style='width:55%' />                                            </div> <div class='minipage' id='galtons-bean-machine-is-a-mechanical-device-that-simulates-additive-physical-processes-it-consists-of-a-triangular-arrangement-of-pegs-above-a-linear-array-of-containers-when-a-bead-enters-the-machine-from-the-top-it-bounces-off-the-pegs-on-its-way-down-to-the-containers-the-probability-of-bouncing-to-the-left-is-the-same-as-the-probability-of-bouncing-to-the-right-after-n-bounces-the-bead-lands-in-one-of-the-containers-forming-a-bell-shaped-binomial-distribution-with-increasing-n-this-distribution-converges-to-a-gaussian-form'><a id='x9-33006r6'></a>
+<figcaption class='caption'><span class='id'>Figure 7.6:  </span><span class='content'>Galton’s  bean  machine  is  a
+mechanical device that simulates additive
+physical               processes.               It
+consists of a triangular arrangement of pegs
+above a linear array of containers. When a
+bead enters the machine from the top, it
+bounces off the pegs on its way down to the
+containers. The probability of bouncing to
+the left is the same as the probability of
+bouncing to the right. After <span class='mathjax-inline'>\(n\)</span> bounces, the
+bead lands in one of the containers, forming
+a bell shaped (binomial) distribution. With
+increasing <span class='mathjax-inline'>\(n\)</span>, this distribution converges to a
+Gaussian form.
+</span></figcaption><!-- tex4ht:label?: x9-33006r6  -->                                                        </div>
+<!-- l. 186 --><p class='indent'>   Additive processes are very common in physics. For example, when a drop of ink disperses in a
+volume of water, the ink molecules spread by colliding with the water molecules. This <span class='cmti-10x-x-109'>Brownian
+motion </span>creates a Gaussian distribution, in which most ink molecules remain near the original location
+(<span class='mathjax-inline'>\(\mu \)</span>), with wide tails in other directions.
+   
+</p>
+   <h3 class='sectionHead' id='the-multivariate-normal-distribution'><span class='titlemark'>7.2   </span> <a id='x9-340007.2'></a>The multivariate normal distribution</h3>
+<!-- l. 196 --><p class='noindent'>The binomial, Poisson, negative binomial, multinomial, uniform and univariate normal distributions
+are but a small selection from an infinite space of probability distributions. These particular
+distributions were given a specific name because they commonly occur in nature. However the majority
+of probability distributions do not fall into a specific parametric category. For example, the
+bivariate distribution of Old Faithful eruption gaps and durations (Figure <a href='geostatsch2.html#old-faithful-eruption-measurements-the-dataset-records-observations-of-variables-the-duration-of-each-eruption-and-the-waiting-time-between-them-both-variables-are-expressed-in-minutes-the-lower-left-panel-shows-the-bivariate-measurements-as-grey-circles-the-contour-lines-represent-a-dimensional-kde-the-marginal-distributions-of-the-waiting-times-top-and-eruption-durations-right-are-shown-as-dimensional-kdes'>2.15<!-- tex4ht:ref: fig:KDE2D  --></a>) is not
+really captured by any of the aforementioned distributions. In fact, it is quite easy to invent
+one’s own distributions. Here are four examples of such creations in two-dimensional data
+space:
+</p><!-- l. 208 --><p class='noindent' id='four-synthetic-bivariate-continuous-distributions-defined-by-black-areas-and-lines-white-areas-are-excluded-from-the-distributions-'><img alt='PIC' class='graphics' src='../figures/pop2d.svg' style='width:100%' /> <a id='x9-34001r7'></a>
+</p>
+<figcaption class='caption'><span class='id'>Figure 7.7: </span><span class='content'>Four synthetic bivariate continuous distributions, defined by black areas and lines.
+White areas are excluded from the distributions.
+</span></figcaption><!-- tex4ht:label?: x9-34001r7  --><p>
+   Let us collect <span class='mathjax-inline'>\(n=100\)</span> random <span class='mathjax-inline'>\((X,Y)\)</span> samples from these four distributions and plot them as four scatter
+plots:
+<!-- l. 218 --></p><p class='noindent' id='it-is-easy-to-recognise-the-probability-distributions-of-figureref-figpopd-in-the-scatter-plots-of-n-random-points-selected-from-them-'><img alt='PIC' class='graphics' src='../figures/rand2d.svg' style='width:100%' /> <a id='x9-34002r8'></a>
+</p>
+<figcaption class='caption'><span class='id'>Figure 7.8: </span><span class='content'>It is easy to recognise the probability distributions of Figure <a href='#four-synthetic-bivariate-continuous-distributions-defined-by-black-areas-and-lines-white-areas-are-excluded-from-the-distributions-'>7.7<!-- tex4ht:ref: fig:pop2d  --></a> in the scatter plots
+of <span class='mathjax-inline'>\(n=100\)</span> random points selected from them.
+</span></figcaption><!-- tex4ht:label?: x9-34002r8  --><p>
+   Next, we can calculate the sum of all the sampled points in each of the four panels in Figure <a href='#it-is-easy-to-recognise-the-probability-distributions-of-figureref-figpopd-in-the-scatter-plots-of-n-random-points-selected-from-them-'>7.8<!-- tex4ht:ref: fig:rand2d  --></a>.
+This gives rise to four new pairs of coordinates. Repeating this experiment <span class='mathjax-inline'>\(N=200\)</span> times and plotting the four
+resulting datasets as scatter plots:
+<!-- l. 230 --></p><p class='noindent' id='four-scatter-plots-with-n-points-each-of-which-represents-the-sum-of-a-random-sample-of-n-points-drawn-from-figureref-figpopd-'><img alt='PIC' class='graphics' src='../figures/rand2dsum.svg' style='width:100%' /> <a id='x9-34003r9'></a>
+                                                                                       
+                                                                                       
+</p>
+<figcaption class='caption'><span class='id'>Figure 7.9: </span><span class='content'>Four scatter plots with <span class='mathjax-inline'>\(N=200\)</span> points, each of which represents the sum of a random sample
+of <span class='mathjax-inline'>\(n=100\)</span> points drawn from Figure <a href='#four-synthetic-bivariate-continuous-distributions-defined-by-black-areas-and-lines-white-areas-are-excluded-from-the-distributions-'>7.7<!-- tex4ht:ref: fig:pop2d  --></a>.
+</span></figcaption><!-- tex4ht:label?: x9-34003r9  --><p>
+   Despite the completely different appearance of the four parent distributions (Figure <a href='#four-synthetic-bivariate-continuous-distributions-defined-by-black-areas-and-lines-white-areas-are-excluded-from-the-distributions-'>7.7<!-- tex4ht:ref: fig:pop2d  --></a>) and
+samples (Figure <a href='#it-is-easy-to-recognise-the-probability-distributions-of-figureref-figpopd-in-the-scatter-plots-of-n-random-points-selected-from-them-'>7.8<!-- tex4ht:ref: fig:rand2d  --></a>), the distributions of their sums (Figure <a href='#four-scatter-plots-with-n-points-each-of-which-represents-the-sum-of-a-random-sample-of-n-points-drawn-from-figureref-figpopd-'>7.9<!-- tex4ht:ref: fig:rand2sum  --></a>) all look very similar. They consist of
+an elliptical point cloud that is dense in the middle and thins out towards the edges. The density
+of the points per unit area is accurately described by a bivariate Gaussian distribution:
+</p><div class='mathjax-env mathjax-equation'>\begin{equation} f(x,y|\mu _x,\mu _y,\sigma _x,\sigma _y,\sigma _{x,y}) = \frac { \exp \left (- \left [\begin {array}{@{}cc@{}} (x-\mu _x) &amp; (y-\mu _y) \end {array}\right ] \left [\begin {array}{@{}c@{}c@{}} \sigma ^2_x &amp; \sigma _{x,y}\\ \sigma _{x,y} &amp; \sigma ^2_y \end {array}\right ]^{-1} \left [\begin {array}{@{}c@{}} x-\mu _x\\ y-\mu _y \end {array}\right ] \biggl / 2 \right ) }{2\pi \sqrt { \left |\begin {array}{@{}c@{}c@{}} \sigma ^2_x &amp; \sigma _{x,y}\\ \sigma _{x,y} &amp; \sigma ^2_y \end {array}\right | }} \label {eq:2dgauss} \end{equation}</div><p><a id='x9-34004r7'></a>
+<!-- l. 268 --></p><p class='indent'>   This matrix expression is completely described by five parameters: the means <span class='mathjax-inline'>\(\mu _x\)</span> and <span class='mathjax-inline'>\(\mu _y\)</span>, the standard
+deviations <span class='mathjax-inline'>\(\sigma _x\)</span> and <span class='mathjax-inline'>\(\sigma _y\)</span>, and the covariance <span class='mathjax-inline'>\(\sigma _{x,y}\)</span>. One-dimensional projections of the data on the X- and Y-axis
+yield two univariate Gaussian distributions.
+</p><!-- l. 274 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/norm2dmarginal.svg' style='width:45%' />                                   </div> <div class='minipage' id='the-main-panel-shows-population-of-figureref-figrandsum-as-grey-circles-and-the-best-fitting-bivariate-gaussian-distribution-as-contours-the-side-panels-show-the-marginal-distributions-of-the-x-and-yvariable-which-are-both-univariate-gaussian-the-means-and-standard-deviations-of-the-marginal-distributions-equal-the-means-and-the-standard-deviations-of-the-bivariate-distribution-the-bivariate-distribution-has-a-fifth-parameter-the-covariance-xy-which-controls-the-angle-at-which-the-elliptical-contours-are-rotated-relative-to-the-axes-of-the-diagram-the-significance-of-these-parameters-is-further-explored-in-sectionref-secnormalproperties'><a id='x9-34005r10'></a>
+<figcaption class='caption'><span class='id'>Figure 7.10:  </span><span class='content'>The  main  panel  shows  population  4
+of  Figure <a href='#four-scatter-plots-with-n-points-each-of-which-represents-the-sum-of-a-random-sample-of-n-points-drawn-from-figureref-figpopd-'>7.9<!-- tex4ht:ref: fig:rand2sum  --></a>  as  grey  circles,  and  the  best  fitting
+bivariate  Gaussian  distribution  as  contours.  The
+side panels show the marginal distributions of the <span class='mathjax-inline'>\(X\)</span>-
+and <span class='mathjax-inline'>\(Y\)</span>-variable, which are both univariate Gaussian.
+The means and standard deviations of the marginal
+distributions  equal  the  means  and  the  standard
+deviations of the bivariate distribution. The bivariate
+distribution  has  a  fifth  parameter,  the  covariance
+<span class='mathjax-inline'>\(\sigma _{x,y}\)</span>,  which  controls  the  angle  at  which  the  elliptical
+contours  are  rotated  relative  to  the  axes  of  the
+diagram.  The  significance  of  these  parameters  is
+further explored in Section <a href='#properties'>7.3<!-- tex4ht:ref: sec:normalproperties  --></a>.
+</span></figcaption><!-- tex4ht:label?: x9-34005r10  -->                                                                     </div>
+   
+   <h3 class='sectionHead' id='properties'><span class='titlemark'>7.3   </span> <a id='x9-350007.3'></a>Properties</h3>
+<!-- l. 295 --><p class='noindent'>The univariate normal distribution is completely controlled by two parameters:
+</p><!-- l. 299 --><p class='indent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>The <span class='cmbx-10x-x-109'>mean </span><span class='mathjax-inline'>\(\mu \)</span> controls the <span class='cmbx-10x-x-109'>location </span>of the distribution. Because the normal distribution is
+     unimodal and symmetric, the mean also equals the median and the mode.
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>The <span class='cmbx-10x-x-109'>standard deviation </span><span class='mathjax-inline'>\(\sigma \)</span> quantifies the <span class='cmbx-10x-x-109'>dispersion </span>of the distribution.</dd></dl>
+<!-- l. 306 --><p class='noindent' id='pdfs-of-the-univariate-normal-distribution-for-different-values-of-and-controls-the-position-and-the-width-of-the-distribution-by-definition-the-area-under-the-pdf-always-remains-the-same-ie-fxdx-'><img alt='PIC' class='graphics' src='../figures/musigma.svg' style='width:100%' /> <a id='x9-35003r11'></a>
+</p>
+<figcaption class='caption'><span class='id'>Figure 7.11: </span><span class='content'>PDFs of the univariate normal distribution for different values of <span class='mathjax-inline'>\(\mu \)</span> and <span class='mathjax-inline'>\(\sigma \)</span>. <span class='mathjax-inline'>\(\mu \)</span> controls
+the position and <span class='mathjax-inline'>\(\sigma \)</span> the width of the distribution. By definition, the area under the PDF always
+remains the same (i.e. <span class='mathjax-inline'>\(\int _{-\infty }^{+\infty }f(x)~dx = 1\)</span>).
+</span></figcaption><!-- tex4ht:label?: x9-35003r11  --><p>
+   The interval from <span class='mathjax-inline'>\(\mu -\sigma \)</span> to <span class='mathjax-inline'>\(\mu +\sigma \)</span> covers 68.27% of the area under the PDF, and the interval from <span class='mathjax-inline'>\(\mu -2\sigma \)</span> to <span class='mathjax-inline'>\(\mu +2\sigma \)</span> covers
+95.45%. Conversely 95% of the area under the normal PDF is contained within an interval of
+<span class='mathjax-inline'>\(\mu \pm {1.96}\sigma \)</span>.
+<!-- l. 320 --></p><p class='noindent' id='pdf-a-and-cdf-b-of-the-normal-distribution-the-and-intervals-cover-and-of-the-distribution-respectively-'><img alt='PIC' class='graphics' src='../figures/2sigma.svg' style='width:100%' /> <a id='x9-35004r12'></a>
+</p>
+                                                                                       
+                                                                                       
+<figcaption class='caption'><span class='id'>Figure 7.12: </span><span class='content'>PDF (a) and CDF (b) of the normal distribution. The <span class='mathjax-inline'>\(\mu \pm \sigma \)</span> and <span class='mathjax-inline'>\(\mu \pm {2}\sigma \)</span> intervals cover <span class='mathjax-inline'>\(\sim \)</span>68%
+and <span class='mathjax-inline'>\(\sim \)</span>95% of the distribution, respectively.
+</span></figcaption><!-- tex4ht:label?: x9-35004r12  -->
+     <dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>The <span class='cmbx-10x-x-109'>covariance </span><span class='mathjax-inline'>\(\sigma _{x,y}\)</span> controls the degree of <span class='cmbx-10x-x-109'>correlation </span>between two variables (<span class='mathjax-inline'>\(x,y\)</span>) in a bivariate
+     normal distribution.</dd></dl>
+<!-- l. 334 --><p class='noindent' id='the-standard-deviations-x-and-y-and-covariance-xy-control-the-shape-and-dispersion-of-the-bivariate-normal-distribution-'><img alt='PIC' class='graphics' src='../figures/cov.svg' style='width:100%' /> <a id='x9-35006r13'></a>
+</p>
+<figcaption class='caption'><span class='id'>Figure 7.13: </span><span class='content'>The standard deviations <span class='mathjax-inline'>\(\sigma _x\)</span> and <span class='mathjax-inline'>\(\sigma _y\)</span>, and covariance <span class='mathjax-inline'>\(\sigma _{x,y}\)</span> control the shape and dispersion
+of the bivariate normal distribution.
+</span></figcaption><!-- tex4ht:label?: x9-35006r13  --><p>
+   The 1<span class='mathjax-inline'>\(\sigma \)</span> contour around the mean of a bivariate normal distribution only covers 39% of the
+probability instead of <span class='mathjax-inline'>\(68\%\)</span> for the univariate normal distribution, and the 2<span class='mathjax-inline'>\(\sigma \)</span> interval covers 86% of the
+probability instead of the 95% of the univariate distribution.
+   
+   </p><h3 class='sectionHead' id='parameter-estimation2'><span class='titlemark'>7.4   </span> <a id='x9-360007.4'></a>Parameter estimation</h3>
+<!-- l. 350 --><p class='noindent'><span class='mathjax-inline'>\(\mu \)</span> and <span class='mathjax-inline'>\(\sigma \)</span> are <span class='cmti-10x-x-109'>unknown </span>but can be <span class='cmti-10x-x-109'>estimated </span>from the data. Just like the binomial parameter <span class='mathjax-inline'>\(p\)</span> (Section <a href='geostatsch5.html#parameter-estimation'>5.1<!-- tex4ht:ref: sec:binompar  --></a>)
+and the Poisson parameter <span class='mathjax-inline'>\(\lambda \)</span> (Section <a href='geostatsch6.html#parameter-estimation1'>6.2<!-- tex4ht:ref: sec:poispar  --></a>), this can be done using the method of maximum likelihood.
+Given <span class='mathjax-inline'>\(n\)</span> data points <span class='mathjax-inline'>\(\{x_1, x_2, \ldots , x_n\}\)</span>, and using the multiplication rule, we can formulate the normal likelihood function
+as </p><div class='mathjax-env mathjax-equation'>\begin{equation} \mathcal {L}(\mu ,\sigma |x_1,x_2,\ldots ,x_n) = \prod \limits _{i=1}^{n}f(x_i|\mu ,\sigma ) \label {eq:Lnorm} \end{equation}</div><p><a id='x9-36001r8'></a>
+<!-- l. 363 --></p><p class='indent'>   <span class='mathjax-inline'>\(\mu \)</span> and <span class='mathjax-inline'>\(\sigma \)</span> can be estimated by maximising the likelihood or, equivalently, the log-likelihood:
+</p><div class='mathjax-env mathjax-equation'>\begin{equation} \begin {split} \mathcal {LL}(\mu ,\sigma |x_1,x_2,\ldots ,x_n) &amp; = \sum \limits _{i=1}^{n}\ln \left [f(x_i|\mu ,\sigma )\right ] \\ &amp; = \sum \limits _{i=1}^{n} -\ln [\sigma ] - \frac {1}{2}\ln [2\pi ] - \frac {(x_i-\mu )^2}{2\sigma ^2} \end {split} \label {eq:LLnorm} \end{equation}</div><p><a id='x9-36002r9'></a>
+<!-- l. 375 --></p><p class='indent'>   Taking the derivative of <span class='mathjax-inline'>\(\mathcal {LL}\)</span> with respect to <span class='mathjax-inline'>\(\mu \)</span> and setting it to zero: </p><div class='mathjax-env mathjax-equation'>\begin{equation} \begin {split} \left .\frac {\partial {\mathcal {LL}}}{\partial {\mu }}\right |_{\hat {\mu }} &amp; = \sum \limits _{i=1}^{n} \frac {x_i-\hat {\mu }}{\sigma ^2} = 0 \\ &amp; \Rightarrow n\hat {\mu } - \sum \limits _{i=1}^{n} x_i = 0 \\ &amp; \Rightarrow \hat {\mu } = \frac {1}{n}\sum \limits _{i=1}^{n}x_i \end {split} \end{equation}</div><p><a id='x9-36003r10'></a>
+<!-- l. 386 --></p><p class='noindent'>which is the same as Equation <a href='geostatsch3.html#x5-11002r1'>3.1<!-- tex4ht:ref: eq:mean  --></a>. Using the same strategy to estimate <span class='mathjax-inline'>\(\sigma \)</span>: </p><div class='mathjax-env mathjax-equation'>\begin{equation} \label {eq:stdevgivenmu} \begin {split} \left .\frac {\partial {\mathcal {LL}}}{\partial {\sigma }}\right |_{\hat {\sigma }} &amp; = \sum \limits _{i=1}^{n} - \frac {1}{\hat {\sigma }} + \frac {(x_i-\mu )^2}{\hat {\sigma }^3} = 0\\ &amp; \Rightarrow \sum \limits _{i=1}^{n} \frac {(x_i-\mu )^2}{\hat {\sigma }^3} = \frac {n}{\hat {\sigma }} \\ &amp; \Rightarrow \hat {\sigma } = \sqrt {\frac {1}{n}\sum \limits _{i=1}^{n}(x_i-\mu )^2}\\ \end {split} \end{equation}</div><p><a id='x9-36004r11'></a>
+<!-- l. 401 --></p><p class='noindent'>which is <span class='cmti-10x-x-109'>almost </span>the same as the formula for the standard deviation that we saw in Section <a href='geostatsch3.html#dispersion'>3.2<!-- tex4ht:ref: sec:dispersion  --></a>
+(Equation <a href='geostatsch3.html#x5-12002r3'>3.3<!-- tex4ht:ref: eq:stdev  --></a>): </p><div class='mathjax-env mathjax-equation'>\begin{equation} s[x] = \sqrt {\frac {1}{n-1}\sum \limits _{i=1}^{n}(x_i-\bar {x})^2} \label {eq:stdevrepeat} \end{equation}</div><p><a id='x9-36005r12'></a>
+<!-- l. 409 --></p><p class='indent'>   There are just two differences between Equations <a href='geostatsch3.html#x5-12002r3'>3.3<!-- tex4ht:ref: eq:stdev  --></a>/<a href='#x9-36005r12'>7.12<!-- tex4ht:ref: eq:stdevrepeat  --></a> and Equation <a href='#x9-36004r11'>7.11<!-- tex4ht:ref: eq:stdevgivenmu  --></a>:
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>Equation <a href='#x9-36004r11'>7.11<!-- tex4ht:ref: eq:stdevgivenmu  --></a> uses the population mean <span class='mathjax-inline'>\(\mu \)</span>, whereas Equation <a href='geostatsch3.html#x5-12002r3'>3.3<!-- tex4ht:ref: eq:stdev  --></a> uses the sample mean <span class='mathjax-inline'>\(\bar {x}\)</span>.
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>Equation <a href='#x9-36004r11'>7.11<!-- tex4ht:ref: eq:stdevgivenmu  --></a> divides the sum of the squared differences between the measurements and
+     the mean by <span class='mathjax-inline'>\(n\)</span>, whereas Equation <a href='geostatsch3.html#x5-12002r3'>3.3<!-- tex4ht:ref: eq:stdev  --></a> divides it by (<span class='mathjax-inline'>\(n-1\)</span>).</dd></dl>
+<!-- l. 420 --><p class='indent'>   The two differences are related to each other. The subtraction of 1 from <span class='mathjax-inline'>\(n\)</span> is called the <span class='cmbx-10x-x-109'>Bessel
+correction </span>and accounts for the fact that by using an estimate of the mean (<span class='mathjax-inline'>\(\bar {x}\)</span>), rather than the true
+value of the mean (<span class='mathjax-inline'>\(\mu \)</span>), we introduce an additional source of uncertainty in the estimate of the standard
+deviation. This additional uncertainty is accounted for by subtracting one <span class='cmbx-10x-x-109'>degree of freedom </span>from
+the model fit.
+</p><!-- l. 428 --><p class='indent'>   Finally, for multivariate normal datasets, we can show that (proof omitted): </p><div class='mathjax-env mathjax-equation'>\begin{equation} \hat {\sigma }_{x,y} = \sum \limits _{i=1}^{n}\frac {1}{n}(x_i-\mu _x)(y_i-\mu _y) \end{equation}</div><p><a id='x9-36008r13'></a>
+<!-- l. 434 --></p><p class='noindent'>or, if <span class='mathjax-inline'>\(\mu _x\)</span> and <span class='mathjax-inline'>\(\mu _y\)</span> are unknown and must be estimated from the data as well: </p><div class='mathjax-env mathjax-equation'>\begin{equation} s[x,y] = \sum \limits _{i=1}^{n}\frac {1}{n-1}(x_i-\bar {x})(y_i-\bar {y}) \label {eq:sxy} \end{equation}</div><p><a id='x9-36009r14'></a>
+                                                                                       
+                                                                                       
+   <!-- l. 1 --></p><div class='crosslinks'><p class='noindent'>[<a href='geostatsch8.html'>next</a>] [<a href='geostatsch6.html'>prev</a>] [<a href='geostatsch6.html#tailgeostatsch6.html'>prev-tail</a>] [<a href='geostatsch7.html'>front</a>] [<a href='index.html#geostatsch7.html'>up</a>] </p></div>
+<!-- l. 1 --><p class='indent'>   <a id='tailgeostatsch7.html'></a>  </p> 
+</body> 
+</html>

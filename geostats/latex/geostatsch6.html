@@ -1,0 +1,256 @@
+<!DOCTYPE html> 
+<html lang='en-US' xml:lang='en-US'> 
+<head><title>6 The Poisson distribution</title> 
+<meta charset='utf-8' /> 
+<meta content='TeX4ht (https://tug.org/tex4ht/)' name='generator' /> 
+<meta content='width=device-width,initial-scale=1' name='viewport' /> 
+<link href='geostats.css' rel='stylesheet' type='text/css' /> 
+<meta content='geostats.tex' name='src' /> 
+<script>window.MathJax = { tex: { packages: {"[+]": ["tagformat"]}, tags: "ams", tagformat: { number: function (n) { var chapter = parseInt(document.title); return isNaN(chapter) ? String(n) : chapter + "." + n; } }, macros: { gap: "\\hspace{4pt}", tgap: "\\hspace{1pt}" } } }</script> 
+<script async='async' id='MathJax-script' src='https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js' type='text/javascript'></script>  
+</head><body>
+   <!-- l. 1 --><div class='crosslinks'><p class='noindent'>[<a href='geostatsch7.html'>next</a>] [<a href='geostatsch5.html'>prev</a>] [<a href='geostatsch5.html#tailgeostatsch5.html'>prev-tail</a>] [<a href='#tailgeostatsch6.html'>tail</a>] [<a href='index.html#geostatsch6.html'>up</a>] </p></div>
+   <h2 class='chapterHead' id='the-poisson-distribution'><span class='titlemark'>Chapter 6</span><br /><a id='x8-260006'></a>The Poisson distribution</h2>
+<!-- l. 4 --><p class='noindent'><span class='underline'><span class='cmbx-10x-x-109'>Example 1</span></span>
+</p><!-- l. 6 --><p class='indent'>   A <span class='cmti-10x-x-109'>declustered </span>earthquake catalog<span class='footnote-mark'><a href='#fn1x78' id='fn1x78-bk'><sup class='textsuperscript'>1</sup></a></span><a id='x8-26001f1'></a>
+of the western United States contains 543 events of magnitude 5.0 and greater that occurred between
+1917 and 2016:
+</p><!-- l. 12 --><p class='noindent' id='the-number-of-us-earthquakes-of-magnitude-or-greater-per-year-between-and-with-aftershocks-removed-'><img alt='PIC' class='graphics' src='../figures/declusteredquakes.svg' style='width:100%' /> <a id='x8-26003r1'></a>
+</p>
+<figcaption class='caption'><span class='id'>Figure 6.1: </span><span class='content'>The number of US earthquakes of magnitude 5.0 or greater per year between 1917
+and 2016, with aftershocks removed.
+</span></figcaption><!-- tex4ht:label?: x8-26003r1  --><p>
+   The number of earthquakes in each bin forms a new dataset of 100 numbers, which has the
+following summary statistics:
+<!-- l. 22 --></p><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/declusteredquakesperyear.svg' style='width:40%' />                               </div> <div class='minipage' id='histogram-of-the-earthquake-counts-shown-in-figureref-figdeclusteredquakes-mean-standard-deviation-variance-'><a id='x8-26004r2'></a>
+<figcaption class='caption'><span class='id'>Figure 6.2: </span><span class='content'>Histogram of the earthquake counts shown in
+Figure <a href='#the-number-of-us-earthquakes-of-magnitude-or-greater-per-year-between-and-with-aftershocks-removed-'>6.1<!-- tex4ht:ref: fig:declusteredquakes  --></a>. <br class='newline' /><span class='cmbx-10x-x-109'>mean: 5.43</span><br class='newline' />standard deviation: 2.50<br class='newline' /><span class='cmbx-10x-x-109'>variance: 6.24</span>
+</span></figcaption><!-- tex4ht:label?: x8-26004r2  -->                                                                 </div>
+<!-- l. 37 --><p class='indent'>   Note how the mean and the variance of this dataset are similar.
+</p><!-- l. 39 --><p class='noindent'><span class='underline'><span class='cmbx-10x-x-109'>Example 2</span></span>
+</p><!-- l. 41 --><p class='indent'>   5000 grains of sand have been mounted in an uncovered thin section and imaged with a scanning
+electron microscope (SEM). The SEM has identified the locations of zircon (ZrSiO<sub class='textsubscript'><span class='cmr-10'>4</span></sub>) crystals that are
+suitable for geochronological dating:
+</p><!-- l. 46 --><p class='noindent' id='pointcounting-results-for-zircon-in-sand-black-squares-mark-zircons-and-grey-circles-other-minerals-'><img alt='PIC' class='graphics' src='../figures/zircons.svg' style='width:100%' /> <a id='x8-26005r3'></a>
+</p>
+<figcaption class='caption'><span class='id'>Figure 6.3: </span><span class='content'>Point-counting results for zircon in sand. Black squares mark zircons and grey circles
+other minerals.
+</span></figcaption><!-- tex4ht:label?: x8-26005r3  --><p>
+   Counting the number of zircons in the graticule:
+<!-- l. 54 --></p><p class='noindent' id='the-number-of-zircons-counted-in-each-square-of-figureref-figzircons-'><img alt='PIC' class='graphics' src='../figures/zirconcounts.svg' style='width:100%' /> <a id='x8-26006r4'></a>
+</p>
+<figcaption class='caption'><span class='id'>Figure 6.4: </span><span class='content'>The number of zircons counted in each square of Figure <a href='#pointcounting-results-for-zircon-in-sand-black-squares-mark-zircons-and-grey-circles-other-minerals-'>6.3<!-- tex4ht:ref: fig:zircons  --></a>.
+</span></figcaption><!-- tex4ht:label?: x8-26006r4  --><p>
+   and tallying the number of zircons per square in a histogram:
+<!-- l. 61 --></p><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/zirconhist.svg' style='width:30%' />                      </div> <div class='minipage' id='histogram-of-the-zircon-counts-shown-in-figureref-figzirconcounts-mean-standard-deviation-variance-'><a id='x8-26007r5'></a>
+<figcaption class='caption'><span class='id'>Figure 6.5: </span><span class='content'>Histogram of the zircon counts shown in Figure <a href='#the-number-of-zircons-counted-in-each-square-of-figureref-figzircons-'>6.4<!-- tex4ht:ref: fig:zirconcounts  --></a>. <br class='newline' /><span class='cmbx-10x-x-109'>mean: 3.50</span><br class='newline' />standard deviation: 1.85<br class='newline' /><span class='cmbx-10x-x-109'>variance: 3.40</span>
+</span></figcaption><!-- tex4ht:label?: x8-26007r5  -->                                                                            </div>
+<!-- l. 75 --><p class='indent'>   Like the earthquake example, also this zircon example is characterised by similar values for
+the mean and the variance. This turns out to be a characteristic property of the Poisson
+distribution.
+   
+                                                                                       
+                                                                                       
+</p>
+   <h3 class='sectionHead' id='probability-mass-function'><span class='titlemark'>6.1   </span> <a id='x8-270006.1'></a>Probability mass function</h3>
+<!-- l. 82 --><p class='noindent'>The Poisson distribution expresses the probability of a given number of events occurring in a
+fixed interval of time or space if these events occur with a <span class='cmbx-10x-x-109'>constant mean rate </span>and are
+<span class='cmbx-10x-x-109'>independent </span>of the time since the last event. Examples of Poisson variables include the number
+of
+</p><!-- l. 89 --><p class='indent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>people killed by lightning per year;
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>mutations in DNA per generation;
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>radioactive disintegrations per unit time;
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>mass extinctions per 100 million years.</dd></dl>
+<!-- l. 95 --><p class='indent'>   The number of earthquakes including aftershocks and the number of floods per year are <span class='cmti-10x-x-109'>not</span>
+Poisson variables, because they are clustered in time. The Poisson distribution predicts the
+probability of observing the number of ‘successes’ <span class='mathjax-inline'>\(k\)</span> given the long term average of successes <span class='mathjax-inline'>\(\lambda \)</span>:
+</p><div class='mathjax-env mathjax-equation'>\begin{equation} P(k|\lambda ) = \frac {\lambda ^k e^{-\lambda }}{k!} \label {eq:poispmf} \end{equation}</div><p><a id='x8-27005r1'></a>
+<!-- l. 105 --></p><p class='indent'>   Thus the Poisson distribution is characterised by a single parameter, <span class='mathjax-inline'>\(\lambda \)</span>. Exploring the distribution
+for different values of this parameter:
+</p><!-- l. 109 --><p class='noindent' id='pmf-top-and-cdf-bottom-of-the-poisson-distribution-for-different-values-of-the-parameter-as-marked-by-the-dashed-lines-'><img alt='PIC' class='graphics' src='../figures/increasinglambda.svg' style='width:100%' /> <a id='x8-27006r6'></a>
+</p>
+<figcaption class='caption'><span class='id'>Figure 6.6: </span><span class='content'>PMF (top) and CDF (bottom) of the Poisson distribution for different values of the
+parameter <span class='mathjax-inline'>\(\lambda \)</span>, as marked by the dashed lines.
+</span></figcaption><!-- tex4ht:label?: x8-27006r6  --><p>
+   The Poisson distribution is positively skewed but becomes more symmetric with increasing <span class='mathjax-inline'>\(\lambda \)</span>. In this
+respect it is similar to the binomial distribution (Figure <a href='geostatsch5.html#a-c-pmfs-of-the-binomial-null-distribution-with-p-h-grey-and-white-flipped-bottom-and-alternative-distributions-ha-black-and-white-upright-top-with-a-p-b-p-and-c-p-sample-size-is-n-for-all-cases-d-f-cdfs-for-the-null-distribution-grey-and-the-alternative-distribution-black-the-horizontal-dotted-lines-mark-their-intersections-with-the-cdf-of-the-null-distribution-are-marked-by-vertical-dotted-lines-the-areas-to-the-left-of-these-lines-define-the-rejection-region-under-a-onesided-test-and-are-marked-in-black-in-the-pmfs-of-the-alternative-distributions-a-c-the-dashed-horizontal-lines-mark-the-intersection-of-the-rejection-boundary-with-the-cdf-of-the-alternative-distribution-they-mark-the-power-of-the-statistical-test-power-increases-as-the-alternative-distribution-drifts-away-from-the-null-distribution'>5.8<!-- tex4ht:ref: fig:binompower1  --></a>). In fact the Poisson and binomial
+distributions are closely related to each other. Recall that the binomial distribution depends on two
+parameters: <span class='mathjax-inline'>\(n\)</span> and <span class='mathjax-inline'>\(p\)</span>. It can be shown that the binomial distribution converges to the Poisson distribution
+with increasing <span class='mathjax-inline'>\(n\)</span> and decreasing <span class='mathjax-inline'>\(p\)</span>. In the limit of <span class='mathjax-inline'>\(n \rightarrow \infty \)</span> and <span class='mathjax-inline'>\(p \rightarrow 0\)</span>, the binomial distribution simplifies to a Poisson
+distribution with <span class='mathjax-inline'>\(\lambda = {n}{p}\)</span>. The next table illustrates this empirically by evaluating the probability
+of observing <span class='mathjax-inline'>\(k=2\)</span> successes under a binomial distribution with <span class='mathjax-inline'>\(np=5\)</span> for different values of <span class='mathjax-inline'>\(n\)</span> and
+<span class='mathjax-inline'>\(p\)</span>:
+</p><div class='center' id='binomial-probability-of-successes-after-n-trials-for-different-values-of-p-where-np-in-the-limit-of-n-and-p-the-probability-pk-converges-to-a-value-of-this-equals-the-probability-of-successes-under-a-poisson-distribution-with-'>
+<!-- l. 128 --><p class='noindent'>
+</p>
+<div class='tabular'> <table class='tabular' id='TBL-13'><colgroup id='TBL-13-1g'><col id='TBL-13-1' /></colgroup><colgroup id='TBL-13-2g'><col id='TBL-13-2' /><col id='TBL-13-3' /><col id='TBL-13-4' /><col id='TBL-13-5' /><col id='TBL-13-6' /><col id='TBL-13-7' /><col id='TBL-13-8' /><col id='TBL-13-9' /></colgroup><tr id='TBL-13-1-' style='vertical-align:baseline;'><td class='td11' id='TBL-13-1-1' style='white-space:nowrap; text-align:right;'> <span class='mathjax-inline'>\(n\)</span> </td><td class='td11' id='TBL-13-1-2' style='white-space:nowrap; text-align:left;'> 10       </td><td class='td11' id='TBL-13-1-3' style='white-space:nowrap; text-align:left;'> 20       </td><td class='td11' id='TBL-13-1-4' style='white-space:nowrap; text-align:left;'> 50       </td><td class='td11' id='TBL-13-1-5' style='white-space:nowrap; text-align:left;'> 100     </td><td class='td11' id='TBL-13-1-6' style='white-space:nowrap; text-align:left;'> 200     </td><td class='td11' id='TBL-13-1-7' style='white-space:nowrap; text-align:left;'> 500     </td><td class='td11' id='TBL-13-1-8' style='white-space:nowrap; text-align:left;'> 1,000   </td><td class='td11' id='TBL-13-1-9' style='white-space:nowrap; text-align:left;'> 10,000  </td>
+</tr><tr id='TBL-13-2-' style='vertical-align:baseline;'><td class='td11' id='TBL-13-2-1' style='white-space:nowrap; text-align:right;'>  <span class='mathjax-inline'>\(p\)</span> </td><td class='td11' id='TBL-13-2-2' style='white-space:nowrap; text-align:left;'> 0.5      </td><td class='td11' id='TBL-13-2-3' style='white-space:nowrap; text-align:left;'> 0.25     </td><td class='td11' id='TBL-13-2-4' style='white-space:nowrap; text-align:left;'> 0.1      </td><td class='td11' id='TBL-13-2-5' style='white-space:nowrap; text-align:left;'> 0.05     </td><td class='td11' id='TBL-13-2-6' style='white-space:nowrap; text-align:left;'> 0.025   </td><td class='td11' id='TBL-13-2-7' style='white-space:nowrap; text-align:left;'> 0.01     </td><td class='td11' id='TBL-13-2-8' style='white-space:nowrap; text-align:left;'> 0.005   </td><td class='td11' id='TBL-13-2-9' style='white-space:nowrap; text-align:left;'> 0.0005  </td>
+</tr><tr id='TBL-13-3-' style='vertical-align:baseline;'><td class='td11' id='TBL-13-3-1' style='white-space:nowrap; text-align:right;'>  <span class='mathjax-inline'>\(P(k=2)\)</span> </td><td class='td11' id='TBL-13-3-2' style='white-space:nowrap; text-align:left;'> 0.0439  </td><td class='td11' id='TBL-13-3-3' style='white-space:nowrap; text-align:left;'> 0.0669  </td><td class='td11' id='TBL-13-3-4' style='white-space:nowrap; text-align:left;'> 0.0779  </td><td class='td11' id='TBL-13-3-5' style='white-space:nowrap; text-align:left;'> 0.0812  </td><td class='td11' id='TBL-13-3-6' style='white-space:nowrap; text-align:left;'> 0.0827  </td><td class='td11' id='TBL-13-3-7' style='white-space:nowrap; text-align:left;'> 0.0836  </td><td class='td11' id='TBL-13-3-8' style='white-space:nowrap; text-align:left;'> 0.0839  </td><td class='td11' id='TBL-13-3-9' style='white-space:nowrap; text-align:left;'> 0.0842  </td></tr></table></div>
+<a id='x8-27007r1'></a>
+<figcaption class='caption'><span class='id'>Table 6.1: </span><span class='content'>Binomial probability of 2 successes after <span class='mathjax-inline'>\(n\)</span> trials for different values of <span class='mathjax-inline'>\(p\)</span>, where <span class='mathjax-inline'>\(np=5\)</span>. In the
+limit of <span class='mathjax-inline'>\(n \rightarrow {\infty }\)</span> and <span class='mathjax-inline'>\(p \rightarrow {0}\)</span>, the probability <span class='mathjax-inline'>\(P(k=2)\)</span> converges to a value of 0.0842. This equals the probability of 2
+successes under a Poisson distribution with <span class='mathjax-inline'>\(\lambda = 5\)</span>.
+</span></figcaption><!-- tex4ht:label?: x8-27007r1  -->
+</div>
+                                                                                       
+                                                                                       
+   
+   <h3 class='sectionHead' id='parameter-estimation1'><span class='titlemark'>6.2   </span> <a id='x8-280006.2'></a>Parameter estimation</h3>
+<!-- l. 145 --><p class='noindent'>The Poisson distribution has one unknown parameter, <span class='mathjax-inline'>\(\lambda \)</span>. This parameter can be estimated using the
+method of maximum likelihood, just like the parameter <span class='mathjax-inline'>\(p\)</span> of the binomial distribution (Section <a href='geostatsch5.html#parameter-estimation'>5.1<!-- tex4ht:ref: sec:binompar  --></a>). As
+before, the likelihood function is obtained by swapping the parameter (<span class='mathjax-inline'>\(\lambda \)</span>) and the data (<span class='mathjax-inline'>\(k\)</span>) in the PMF
+function (Equation <a href='#x8-27005r1'>6.1<!-- tex4ht:ref: eq:poispmf  --></a>): </p><div class='mathjax-env mathjax-equation'>\begin{equation} \mathcal {L}(\lambda |k) = \frac {\lambda ^k e^{-\lambda }}{k!} \label {eq:poislik} \end{equation}</div><p><a id='x8-28001r2'></a>
+<!-- l. 156 --></p><p class='indent'>   And as before, we can estimate <span class='mathjax-inline'>\(\lambda \)</span> by maximising the likelihood function. Thus, we take the
+derivative of <span class='mathjax-inline'>\(\mathcal {L}\)</span> with respect to <span class='mathjax-inline'>\(\lambda \)</span> and set it to zero: </p><div class='mathjax-env mathjax-equation'>\begin{equation} \frac {\partial {\mathcal {L}}}{\partial {\lambda }} = 0 \end{equation}</div><p><a id='x8-28002r3'></a>
+<!-- l. 163 --></p><p class='indent'>   Alternatively, we can also maximise the <span class='cmbx-10x-x-109'>log-likelihood</span>: </p><div class='mathjax-env mathjax-equation'>\begin{equation} \mathcal {LL}(\lambda |k) = k \ln [\lambda ] - \lambda - \sum \limits _{i=1}^{k}\ln [i] \label {eq:poisLL} \end{equation}</div><p><a id='x8-28003r4'></a>
+<!-- l. 169 --></p><p class='noindent'>and set its derivative w.r.t. <span class='mathjax-inline'>\(\lambda \)</span> to zero: </p><div class='mathjax-env mathjax-equation'>\begin{equation} \frac {\partial {\mathcal {LL}}}{\partial {\lambda }} = 0 \end{equation}</div><p><a id='x8-28004r5'></a>
+<!-- l. 174 --></p><p class='indent'>   Both approaches give exactly the same result because any parameter value <span class='mathjax-inline'>\(\hat {\lambda }\)</span> that maximises <span class='mathjax-inline'>\(\mathcal {L}\)</span> also
+maximises <span class='mathjax-inline'>\(\mathcal {LL}\)</span>. Thus: </p><div class='mathjax-env mathjax-equation'>\begin{equation} \left .\frac {\partial {\mathcal {LL}}}{\partial {\lambda }}\right |_{\hat {\lambda }} = \frac {k}{\hat {\lambda }} - 1 = 0 \end{equation}</div><p><a id='x8-28005r6'></a>
+<!-- l. 182 --></p><p class='noindent'>which leads to </p><div class='mathjax-env mathjax-equation'>\begin{equation} \frac {k}{\hat {\lambda }} = 1 \end{equation}</div><p><a id='x8-28006r7'></a>
+<!-- l. 187 --></p><p class='noindent'>and, hence </p><div class='mathjax-env mathjax-equation'>\begin{equation} \hat {\lambda } = k \label {eq:lambda=k} \end{equation}</div><p><a id='x8-28007r8'></a>
+<!-- l. 193 --></p><p class='indent'>   In other words, the measurement itself equals the ‘most likely’ estimate for the parameter.
+However, this does not mean that all other values of <span class='mathjax-inline'>\(\lambda \)</span> are unlikely. In fact, other values of <span class='mathjax-inline'>\(\lambda \)</span> may also be
+compatible with <span class='mathjax-inline'>\(k\)</span>, and <span class='cmti-10x-x-109'>vice versa</span>. The next section explores which values of <span class='mathjax-inline'>\(\lambda \)</span> are reconcilable with a
+given value of <span class='mathjax-inline'>\(k\)</span>.
+   
+</p>
+   <h3 class='sectionHead' id='hypothesis-tests1'><span class='titlemark'>6.3   </span> <a id='x8-290006.3'></a>Hypothesis tests</h3>
+<!-- l. 203 --><p class='noindent'>Hypothesis testing for Poisson variables proceeds in exactly the same way as for binomial variables
+(Section <a href='geostatsch5.html#hypothesis-tests'>5.2<!-- tex4ht:ref: sec:binomH  --></a>). For example:
+</p><!-- l. 207 --><p class='indent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>Consider the following one-sided pair of hypotheses:
+     <!-- l. 209 --><p class='noindent'></p><div class='minipage'><span class='mathjax-inline'>\(H_0\)</span> (<span class='cmbx-10x-x-109'>null hypothesis</span>)
+<!-- l. 214 --><p class='noindent'><span class='mathjax-inline'>\(H_{\!A}\)</span> (<span class='cmbx-10x-x-109'>alternative hypothesis</span>):            </p></div> <div class='minipage'></div> <div class='minipage'><span class='mathjax-inline'>\(\lambda = 3.5\)</span>
+<!-- l. 223 --><p class='noindent'><span class='mathjax-inline'>\(\lambda &gt;{3.5}\)</span>                         </p></div> <div class='minipage'></div>
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>Like for the binomial case, the test statistic is the number of ‘successes’. Suppose that we have
+     observed <span class='mathjax-inline'>\(k=9\)</span> successes.
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>The null distribution of the test statistic is a Poisson distribution with <span class='mathjax-inline'>\(\lambda ={3.5}\)</span>:
+     <div class='tabular'> <table class='tabular' id='TBL-14'><colgroup id='TBL-14-1g'><col id='TBL-14-1' /><col id='TBL-14-2' /><col id='TBL-14-3' /><col id='TBL-14-4' /><col id='TBL-14-5' /><col id='TBL-14-6' /><col id='TBL-14-7' /><col id='TBL-14-8' /><col id='TBL-14-9' /><col id='TBL-14-10' /><col id='TBL-14-11' /><col id='TBL-14-12' /></colgroup><tr id='TBL-14-1-' style='vertical-align:baseline;'><td class='td10' id='TBL-14-1-1' style='white-space:nowrap; text-align:center;'> k </td><td class='td00' id='TBL-14-1-2' style='white-space:nowrap; text-align:center;'>  0    </td><td class='td00' id='TBL-14-1-3' style='white-space:nowrap; text-align:center;'>  1    </td><td class='td00' id='TBL-14-1-4' style='white-space:nowrap; text-align:center;'>  2    </td><td class='td00' id='TBL-14-1-5' style='white-space:nowrap; text-align:center;'>  3    </td><td class='td00' id='TBL-14-1-6' style='white-space:nowrap; text-align:center;'>  4    </td><td class='td00' id='TBL-14-1-7' style='white-space:nowrap; text-align:center;'>  5    </td><td class='td00' id='TBL-14-1-8' style='white-space:nowrap; text-align:center;'>  6    </td><td class='td00' id='TBL-14-1-9' style='white-space:nowrap; text-align:center;'>  7    </td><td class='td00' id='TBL-14-1-10' style='white-space:nowrap; text-align:center;'>  8    </td><td class='td00' id='TBL-14-1-11' style='white-space:nowrap; text-align:center;'>  <span class='cmti-10x-x-109'>9   </span> </td><td class='td01' id='TBL-14-1-12' style='white-space:nowrap; text-align:center;'> 10    </td></tr><tr class='hline'><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr id='TBL-14-2-' style='vertical-align:baseline;'><td class='td10' id='TBL-14-2-1' style='white-space:nowrap; text-align:center;'> <span class='mathjax-inline'>\(P(T=k)\)</span>  </td> <td class='td00' id='TBL-14-2-2' style='white-space:nowrap; text-align:center;'>0.030 </td> <td class='td00' id='TBL-14-2-3' style='white-space:nowrap; text-align:center;'>0.106 </td> <td class='td00' id='TBL-14-2-4' style='white-space:nowrap; text-align:center;'>0.185 </td> <td class='td00' id='TBL-14-2-5' style='white-space:nowrap; text-align:center;'>0.216 </td> <td class='td00' id='TBL-14-2-6' style='white-space:nowrap; text-align:center;'>0.189 </td> <td class='td00' id='TBL-14-2-7' style='white-space:nowrap; text-align:center;'>0.132 </td> <td class='td00' id='TBL-14-2-8' style='white-space:nowrap; text-align:center;'>0.077 </td> <td class='td00' id='TBL-14-2-9' style='white-space:nowrap; text-align:center;'>0.039 </td> <td class='td00' id='TBL-14-2-10' style='white-space:nowrap; text-align:center;'>0.017 </td> <td class='td00' id='TBL-14-2-11' style='white-space:nowrap; text-align:center;'><span class='cmti-10x-x-109'>0.007</span> </td> <td class='td01' id='TBL-14-2-12' style='white-space:nowrap; text-align:center;'>0.002</td>
+</tr><tr id='TBL-14-3-' style='vertical-align:baseline;'><td class='td10' id='TBL-14-3-1' style='white-space:nowrap; text-align:center;'>  <span class='mathjax-inline'>\(P({T}\geq {k})\)</span>  </td><td class='td00' id='TBL-14-3-2' style='white-space:nowrap; text-align:center;'>1.000 </td><td class='td00' id='TBL-14-3-3' style='white-space:nowrap; text-align:center;'>0.970 </td><td class='td00' id='TBL-14-3-4' style='white-space:nowrap; text-align:center;'>0.864 </td><td class='td00' id='TBL-14-3-5' style='white-space:nowrap; text-align:center;'>0.679 </td><td class='td00' id='TBL-14-3-6' style='white-space:nowrap; text-align:center;'>0.463 </td><td class='td00' id='TBL-14-3-7' style='white-space:nowrap; text-align:center;'>0.275 </td><td class='td00' id='TBL-14-3-8' style='white-space:nowrap; text-align:center;'>0.142 </td><td class='td00' id='TBL-14-3-9' style='white-space:nowrap; text-align:center;'>0.065 </td><td class='td00' id='TBL-14-3-10' style='white-space:nowrap; text-align:center;'>0.027 </td><td class='td00' id='TBL-14-3-11' style='white-space:nowrap; text-align:center;'><span class='cmti-10x-x-109'>0.010</span> </td><td class='td01' id='TBL-14-3-12' style='white-space:nowrap; text-align:center;'>0.003  </td></tr><tr id='TBL-14-4-' style='vertical-align:baseline;'><td class='td10' id='TBL-14-4-1' style='white-space:nowrap; text-align:center;'>  </td>
+</tr></table>                                                                                                                                         </div>
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>We will use the same significance level as always, i.e. <span class='mathjax-inline'>\(\alpha =0.05\)</span>.
+     </dd><dt class='enumerate-enumitem'>
+   5. </dt><dd class='enumerate-enumitem'>Marking the rejection region in bold:
+     <div class='tabular'> <table class='tabular' id='TBL-15'><colgroup id='TBL-15-1g'><col id='TBL-15-1' /><col id='TBL-15-2' /><col id='TBL-15-3' /><col id='TBL-15-4' /><col id='TBL-15-5' /><col id='TBL-15-6' /><col id='TBL-15-7' /><col id='TBL-15-8' /><col id='TBL-15-9' /><col id='TBL-15-10' /><col id='TBL-15-11' /><col id='TBL-15-12' /></colgroup><tr id='TBL-15-1-' style='vertical-align:baseline;'><td class='td10' id='TBL-15-1-1' style='white-space:nowrap; text-align:center;'> k </td><td class='td00' id='TBL-15-1-2' style='white-space:nowrap; text-align:center;'>  0    </td><td class='td00' id='TBL-15-1-3' style='white-space:nowrap; text-align:center;'>  1    </td><td class='td00' id='TBL-15-1-4' style='white-space:nowrap; text-align:center;'>  2    </td><td class='td00' id='TBL-15-1-5' style='white-space:nowrap; text-align:center;'>  3    </td><td class='td00' id='TBL-15-1-6' style='white-space:nowrap; text-align:center;'>  4    </td><td class='td00' id='TBL-15-1-7' style='white-space:nowrap; text-align:center;'>  5    </td><td class='td00' id='TBL-15-1-8' style='white-space:nowrap; text-align:center;'>  6    </td><td class='td00' id='TBL-15-1-9' style='white-space:nowrap; text-align:center;'>  7    </td><td class='td00' id='TBL-15-1-10' style='white-space:nowrap; text-align:center;'>  <span class='cmbx-10x-x-109'>8   </span> </td><td class='td00' id='TBL-15-1-11' style='white-space:nowrap; text-align:center;'>  <span class='cmbxti-10x-x-109'>9   </span> </td><td class='td01' id='TBL-15-1-12' style='white-space:nowrap; text-align:center;'> <span class='cmbx-10x-x-109'>10   </span></td></tr><tr class='hline'><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr id='TBL-15-2-' style='vertical-align:baseline;'><td class='td10' id='TBL-15-2-1' style='white-space:nowrap; text-align:center;'> <span class='mathjax-inline'>\(P(T=k)\)</span>  </td> <td class='td00' id='TBL-15-2-2' style='white-space:nowrap; text-align:center;'>0.030 </td> <td class='td00' id='TBL-15-2-3' style='white-space:nowrap; text-align:center;'>0.106 </td> <td class='td00' id='TBL-15-2-4' style='white-space:nowrap; text-align:center;'>0.185 </td> <td class='td00' id='TBL-15-2-5' style='white-space:nowrap; text-align:center;'>0.216 </td> <td class='td00' id='TBL-15-2-6' style='white-space:nowrap; text-align:center;'>0.189 </td> <td class='td00' id='TBL-15-2-7' style='white-space:nowrap; text-align:center;'>0.132 </td> <td class='td00' id='TBL-15-2-8' style='white-space:nowrap; text-align:center;'>0.077 </td> <td class='td00' id='TBL-15-2-9' style='white-space:nowrap; text-align:center;'>0.039 </td> <td class='td00' id='TBL-15-2-10' style='white-space:nowrap; text-align:center;'> 0.017  </td> <td class='td00' id='TBL-15-2-11' style='white-space:nowrap; text-align:center;'> <span class='cmti-10x-x-109'>0.007 </span> </td> <td class='td01' id='TBL-15-2-12' style='white-space:nowrap; text-align:center;'> 0.002</td>
+</tr><tr id='TBL-15-3-' style='vertical-align:baseline;'><td class='td10' id='TBL-15-3-1' style='white-space:nowrap; text-align:center;'>  <span class='mathjax-inline'>\(P({T}\geq {k})\)</span>  </td><td class='td00' id='TBL-15-3-2' style='white-space:nowrap; text-align:center;'>1.000 </td><td class='td00' id='TBL-15-3-3' style='white-space:nowrap; text-align:center;'>0.970 </td><td class='td00' id='TBL-15-3-4' style='white-space:nowrap; text-align:center;'>0.864 </td><td class='td00' id='TBL-15-3-5' style='white-space:nowrap; text-align:center;'>0.679 </td><td class='td00' id='TBL-15-3-6' style='white-space:nowrap; text-align:center;'>0.463 </td><td class='td00' id='TBL-15-3-7' style='white-space:nowrap; text-align:center;'>0.275 </td><td class='td00' id='TBL-15-3-8' style='white-space:nowrap; text-align:center;'>0.142 </td><td class='td00' id='TBL-15-3-9' style='white-space:nowrap; text-align:center;'>0.065 </td><td class='td00' id='TBL-15-3-10' style='white-space:nowrap; text-align:center;'><span class='cmbx-10x-x-109'>0.027</span> </td><td class='td00' id='TBL-15-3-11' style='white-space:nowrap; text-align:center;'><span class='cmbxti-10x-x-109'>0.010</span> </td><td class='td01' id='TBL-15-3-12' style='white-space:nowrap; text-align:center;'><span class='cmbx-10x-x-109'>0.003 </span></td></tr><tr id='TBL-15-4-' style='vertical-align:baseline;'><td class='td10' id='TBL-15-4-1' style='white-space:nowrap; text-align:center;'>  </td>
+</tr></table>                                                                                                                                            </div>
+                                                                                       
+                                                                                       
+     </dd><dt class='enumerate-enumitem'>
+   6. </dt><dd class='enumerate-enumitem'><a id='x8-290066'></a> The rejection region is <span class='mathjax-inline'>\(R = \{8,9,10,\ldots ,\infty \}\)</span>, which includes our observation <span class='mathjax-inline'>\(k=9\)</span>. Therefore, our null hypothesis is
+     rejected.
+     </dd></dl>
+<!-- l. 263 --><p class='indent'>   Displaying the rejection region graphically:
+</p><!-- l. 265 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/poishyp.svg' style='width:60%' />                                                </div> <div class='minipage' id='a-pmf-and-b-cdf-of-a-poissonian-null-distribution-with-the-rejection-region-is-marked-in-black-on-a-the-horizontal-dotted-line-in-b-shows-the-mark-the-horizontal-dashed-line-in-the-cdf-marks-the-cumulative-probability-for-k-the-probability-of-observing-k-is-pt-f-which-is-less-than-therefore-the-onesided-null-hypothesis-is-rejected'><a id='x8-29007r7'></a>
+<figcaption class='caption'><span class='id'>Figure 6.7:  </span><span class='content'>a)  PMF  and  b)  CDF  of
+a  Poissonian  null  distribution  with
+<span class='mathjax-inline'>\(\lambda =3.5\)</span>.  The  rejection  region  is  marked  in
+black  on  a).  The  horizontal  dotted
+line  in  b)  shows  the  <span class='mathjax-inline'>\(1-\alpha =0.95\)</span>  mark.  The
+horizontal  dashed  line  in  the  CDF
+marks the cumulative probability for <span class='mathjax-inline'>\(k=9\)</span>.
+The probability of observing <span class='mathjax-inline'>\(k\geq {9}\)</span> is <span class='mathjax-inline'>\(P(T\geq {9})=1-F(8)=0.010\)</span>, which
+is less than <span class='mathjax-inline'>\(\alpha =0.05\)</span>. Therefore the one-sided
+null hypothesis is rejected.
+</span></figcaption><!-- tex4ht:label?: x8-29007r7  -->                                                  </div>
+   
+   <h3 class='sectionHead' id='multiple-testing'><span class='titlemark'>6.4   </span> <a id='x8-300006.4'></a>Multiple testing</h3>
+<!-- l. 283 --><p class='noindent'>The observant reader may have noticed that the hypothesis test of Section <a href='#hypothesis-tests1'>6.3<!-- tex4ht:ref: sec:poishyp  --></a> referred to the zircon
+counting example of Figures <a href='#pointcounting-results-for-zircon-in-sand-black-squares-mark-zircons-and-grey-circles-other-minerals-'>6.3<!-- tex4ht:ref: fig:zircons  --></a> – <a href='#the-number-of-zircons-counted-in-each-square-of-figureref-figzircons-'>6.4<!-- tex4ht:ref: fig:zirconcounts  --></a>. The average number of observations per bin in this example was
+3.5. Therefore, according to Section <a href='#parameter-estimation1'>6.2<!-- tex4ht:ref: sec:poispar  --></a>, the maximum likelihood estimate for <span class='mathjax-inline'>\(\lambda \)</span> is 3.5 as well.
+According to our hypothesis test, a value of <span class='mathjax-inline'>\(k=9\)</span> is incompatible with a parameter value of <span class='mathjax-inline'>\(\lambda =3.5\)</span>.
+Yet the observant reader may also have noticed that a value of <span class='mathjax-inline'>\(k=9\)</span> appears in the dataset
+(Figure <a href='#the-number-of-zircons-counted-in-each-square-of-figureref-figzircons-'>6.4<!-- tex4ht:ref: fig:zirconcounts  --></a>)!
+</p><!-- l. 294 --><p class='indent'>   Does this mean that our data do not follow a Poisson distribution?
+</p><!-- l. 296 --><p class='indent'>   The answer is no. The apparent contradiction between the point-counting data and the hypothesis
+test is a result of multiple hypothesis testing. To understand this problem, we need to go back to the
+multiplicative rule of page <a href='#x6-15003r4'>33<!-- tex4ht:ref: page:multiplication  --></a>. The probability of incurring a type-I error is <span class='mathjax-inline'>\(\alpha \)</span>. Therefore, the probability
+of not making a type-I error <span class='mathjax-inline'>\(1-\alpha =0.95\)</span>. But this is only true for one test. If we perform two tests, then the
+probability of twice avoiding a type-I error is <span class='mathjax-inline'>\((1-\alpha )^2=0.9025\)</span>. If we do <span class='mathjax-inline'>\(N\)</span> tests, then the probability of not
+making a type-I error reduces to <span class='mathjax-inline'>\((1-\alpha )^N\)</span>. Hence, the probability of making a type-I error increases
+to <span class='mathjax-inline'>\(1-(1-\alpha )^N\)</span>. Figure <a href='#the-number-of-zircons-counted-in-each-square-of-figureref-figzircons-'>6.4<!-- tex4ht:ref: fig:zirconcounts  --></a> contains <span class='mathjax-inline'>\({4}\times {12}=48\)</span> squares. Therefore, the likelihood of a type-I error is not <span class='mathjax-inline'>\(\alpha \)</span> but
+<span class='mathjax-inline'>\(1-(1-\alpha )^{48}=0.915\)</span>.
+</p><!-- l. 310 --><p class='indent'>   In other words, there is a 91.5% chance of committing a type-I error when performing 48
+simultaneous tests. One way to address this issue is to reduce the significance level of the hypothesis
+test from <span class='mathjax-inline'>\(\alpha \)</span> to <span class='mathjax-inline'>\(\alpha /N\)</span>, where <span class='mathjax-inline'>\(N\)</span> equals the number of tests. This is called a <span class='cmbx-10x-x-109'>Bonferroni correction</span>. In the case
+of our zircon example, the significance level would be reduced from <span class='mathjax-inline'>\(\alpha =0.05\)</span> to <span class='mathjax-inline'>\(\alpha =0.05/48=0.00104\)</span> (<span class='mathjax-inline'>\(1-\alpha =0.99896\)</span>). It turns out that the 99.896
+percentile of a Poisson distribution with parameter <span class='mathjax-inline'>\(\lambda =3.5\)</span> is 10. So the observed outcome of <span class='mathjax-inline'>\(k=9\)</span> zircons in the
+48 square graticule is in fact not in contradiction with the null hypothesis, but falls within the
+expected range of values.
+</p><!-- l. 322 --><p class='indent'>   Multiple testing is a common problem in science, and a frequent source of spurious scientific
+‘discoveries’. For example, consider a dataset of 50 chemical elements measured in 100 samples.
+Suppose that you test the degree of correlation between each of these elements and the gold content of
+the samples. Then it is inevitable that one of the elements will yield a ‘statistically significant’ result.
+                                                                                       
+                                                                                       
+Without a multi-comparison correction, this result will likely be spurious. In that case, repetition of
+the same experiment on 100 new samples would not show the same correlation. Poorly conducted
+experiments of this kind are called statistical <span class='cmti-10x-x-109'>fishing expeditions</span>, <span class='cmti-10x-x-109'>data dredging </span>or <span class='cmti-10x-x-109'>p-hacking</span>. Sadly they
+are quite common in the geological literature, and it is good to keep a sceptical eye out for
+them.
+   
+</p>
+   <h3 class='sectionHead' id='confidence-intervals1'><span class='titlemark'>6.5   </span> <a id='x8-310006.5'></a>Confidence intervals</h3>
+<!-- l. 339 --><p class='noindent'>The construction of confidence intervals for the Poisson parameter <span class='mathjax-inline'>\(\lambda \)</span> proceeds in pretty much the same
+way as it did for the binomial parameter <span class='mathjax-inline'>\(p\)</span>. Let us construct a 95% confidence interval for <span class='mathjax-inline'>\(\lambda \)</span>
+given the observation that <span class='mathjax-inline'>\(k=5\)</span> magnitude 5.0 or greater earthquakes occurred in the US in
+2016.
+</p><!-- l. 345 --><p class='indent'>   The lower limit of a 95% confidence interval for the number of earthquakes per year is marked by
+the value of <span class='mathjax-inline'>\(\lambda \)</span> that is more than 2.5% likely to produce an observation of <span class='mathjax-inline'>\(k=5\)</span> or greater. This turns out to
+be <span class='mathjax-inline'>\(\lambda =1.62\)</span>. The upper limit of the confidence interval is marked by the value of <span class='mathjax-inline'>\(\lambda \)</span> that is more than 97.5%
+likely to produce an observation of <span class='mathjax-inline'>\(k=5\)</span> or smaller. This value is <span class='mathjax-inline'>\(\lambda =11.7\)</span>. Hence, the 95% confidence
+interval is <span class='mathjax-inline'>\([1.62, 11.7]\)</span>. Note that this interval includes the average of all the 100 preceding years.
+</p><!-- l. 355 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/poisci.svg' style='width:60%' />                                                </div> <div class='minipage' id='confidence-interval-for-the-poisson-parameter-given-a-single-observation-of-k-events-the-lower-grey-and-upper-limits-of-the-confidence-interval-are-shown-as-a-pmfs-and-b-cdfs-dotted-horizontal-lines-mark-the-and-confidence-levels'><a id='x8-31001r8'></a>
+<figcaption class='caption'><span class='id'>Figure 6.8:  </span><span class='content'>95%  confidence  interval
+for  the  Poisson  parameter  <span class='mathjax-inline'>\(\lambda \)</span>  given  a
+single  observation  of  <span class='mathjax-inline'>\(k=5\)</span>  events.  The
+lower  (<span class='mathjax-inline'>\(\lambda =1.62\)</span>,  grey)  and  upper  (<span class='mathjax-inline'>\(\lambda =11.67\)</span>)  limits
+of  the  confidence  interval  are  shown
+as  a)  PMFs  and  b)  CDFs.  Dotted
+horizontal  lines  mark  the  0.025  and
+0.975 confidence levels.
+</span></figcaption><!-- tex4ht:label?: x8-31001r8  -->                                                  </div>
+<!-- l. 367 --><p class='indent'>   Repeating the exercise for all observations in Figure <a href='#the-number-of-us-earthquakes-of-magnitude-or-greater-per-year-between-and-with-aftershocks-removed-'>6.1<!-- tex4ht:ref: fig:declusteredquakes  --></a> yields the following set of 100 confidence
+intervals for <span class='mathjax-inline'>\(\lambda \)</span>:
+</p><!-- l. 371 --><p class='noindent' id='poisson-confidence-intervals-for-all-the-years-in-the-declustered-earthquake-database-the-horizontal-dotted-line-marks-the-average-of-all-the-years-outliers-are-marked-in-black-'><img alt='PIC' class='graphics' src='../figures/poiserrbars.svg' style='width:100%' /> <a id='x8-31002r9'></a>
+</p>
+<figcaption class='caption'><span class='id'>Figure 6.9: </span><span class='content'>95% Poisson confidence intervals for all the years in the declustered earthquake
+database. The horizontal dotted line marks the average of all the years (<span class='mathjax-inline'>\(\hat {\lambda }=5.43\)</span>). ‘outliers’ are marked
+in black.
+</span></figcaption><!-- tex4ht:label?: x8-31002r9  --><p>
+   Three years (1941, 1954 and 1984) stand out because their 95% confidence intervals do
+not overlap with the long term average value of 5.43. Does this mean that the earthquake
+statistics did not fit the Poisson distribution during those years? The answer to this question
+is no, for the same reasons as given in Section <a href='#multiple-testing'>6.4<!-- tex4ht:ref: sec:multipletesting  --></a>. When a large number of confidence
+intervals are drawn, it is inevitable that some of these do not include the true parameter
+value. In fact it would be suspicious if all the error bars overlapped with the long term
+average.
+<!-- l. 388 --></p><p class='indent'>   With a significance level of <span class='mathjax-inline'>\(\alpha =0.05\)</span>, there should be a 5% chance of committing a type-I error. Therefore,
+we would expect 5% of the samples to be rejected, and 5% of the error bars to exclude the true
+parameter value. The observed number of rejected samples (3/100) is in line with those
+                                                                                       
+                                                                                       
+expectations.
+                                                                                       
+                                                                                       
+</p>
+   <div class='footnotes'><a id='x8-26002x6'></a>
+<!-- l. 8 --><p class='indent'>     <span class='footnote-mark'><a href='#fn1x78-bk' id='fn1x78'><sup class='textsuperscript'>1</sup></a></span><span class='cmr-9'>Mueller, C.S., 2019. Earthquake catalogs for the USGS national seismic hazard maps. </span><span class='cmti-9'>Seismological Research
+Letters</span><span class='cmr-9'>, 90(1), pp.251-261.</span></p>                                                                                                                 </div>
+<!-- l. 1 --><div class='crosslinks'><p class='noindent'>[<a href='geostatsch7.html'>next</a>] [<a href='geostatsch5.html'>prev</a>] [<a href='geostatsch5.html#tailgeostatsch5.html'>prev-tail</a>] [<a href='geostatsch6.html'>front</a>] [<a href='index.html#geostatsch6.html'>up</a>] </p></div>
+<!-- l. 1 --><p class='indent'>   <a id='tailgeostatsch6.html'></a>  </p> 
+</body> 
+</html>

@@ -8,31 +8,15 @@
 .cmtt-12{font-size:109%;font-family: monospace,monospace;}
 .cmtt-12{font-family: monospace,monospace;}
 .cmtt-12{font-family: monospace,monospace;}
+.cmr-6{font-size:54%;}
 .cmtt-10x-x-109{font-family: monospace,monospace;}
 .cmtt-10x-x-109{font-family: monospace,monospace;}
 .cmtt-10x-x-109{font-family: monospace,monospace;}
-.cmr-8{font-size:72%;}
-.cmr-6{padding-right:1em;font-size:54%;}
-.cmmi-10x-x-109{font-style: italic;}
-.cmmi-8{font-size:72%;font-style: italic;}
-.cmmi-6{font-size:54%;font-style: italic;}
-.cmsy-10x-x-109{}
-.cmsy-8{font-size:72%;}
-.cmsy-6{font-size:54%;}
-.cmex-10x-x-109{}
-.cmex-8{font-size:72%;}
 .cmti-10x-x-109{ font-style: italic;}
 .cmbxti-10x-x-109{ font-weight: bold; font-style: italic;}
 .cmbx-10x-x-109{ font-weight: bold;}
-.cmbx-10x-x-109{ font-weight: bold;}
 .cmr-9{font-size:81%;}
 .cmti-9{font-size:81%; font-style: italic;}
-.cmmi-9{font-size:81%;font-style: italic;}
-.cmsy-9{font-size:81%;}
-.cmbx-8{font-size:72%; font-weight: bold;}
-.cmbx-8{ font-weight: bold;}
-.ifsym-10x-x-109{}
-.cmmib-10x-x-109{font-style: italic; font-weight: bold;}
 .cmtt-9{font-size:81%;font-family: monospace,monospace;}
 .cmtt-9{font-family: monospace,monospace;}
 .cmtt-9{font-family: monospace,monospace;}
@@ -96,6 +80,8 @@ div.flushleft {text-align: left;}
 .framebox-r {text-align:right;}
 span.thank-mark{ vertical-align: super }
 span.footnote-mark sup.textsuperscript, span.footnote-mark a sup.textsuperscript{ font-size:80%; }
+div.footnotes{border-top:solid 1px black; border-bottom:solid 1px black; padding-bottom:1ex; padding-top:0.5ex; margin-right:15%; margin-top:2ex; font-style:italic; font-size:85%;}
+div.footnotes p{margin-top:0; margin-bottom:0; text-indent:0;}
 code.verb{font-family:monospace,monospace;}
 div.tabular, div.center div.tabular {text-align: center; margin-top:0.5em; margin-bottom:0.5em; }
 table.tabular td p{margin-top:0em;}
@@ -157,7 +143,6 @@ h2.titleHead{text-align:center;}
 div.maketitle{ margin-bottom: 2em; }
 div.author, div.date {text-align:center;}
 div.thanks{text-align:left; margin-left:10%; font-size:85%; font-style:italic; }
-div.author{white-space: nowrap;}
 h1.partHead{text-align: center}
  .chapterToc, .likechapterToc {margin-left:0em;}
  .likesectionToc, .sectionToc {margin-left:1em;}
@@ -187,6 +172,10 @@ div.gather-star {text-align:center;}
 .rotatebox{display: inline-block;}
 dl.enumerate-enumitem{display:grid; grid-template-columns: 3ch 1fr; align-items: top; row-gap:1ch;}
 pre.fancyvrb {white-space: pre-wrap; margin:0em;font-family:monospace,monospace;}
+body{max-width:50em;margin:0 auto;padding:0 1em;line-height:1.4;}
+img{max-width:100%;height:auto;}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;}
+pre.fancyvrb{overflow-x:auto;}
 #TBL-1-2{border-right:1px solid black;}
 #TBL-1-4{border-right:1px solid black;}
 #TBL-1-6{border-right:1px solid black;}

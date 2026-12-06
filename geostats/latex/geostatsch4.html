@@ -1,0 +1,151 @@
+<!DOCTYPE html> 
+<html lang='en-US' xml:lang='en-US'> 
+<head><title>4 Probability</title> 
+<meta charset='utf-8' /> 
+<meta content='TeX4ht (https://tug.org/tex4ht/)' name='generator' /> 
+<meta content='width=device-width,initial-scale=1' name='viewport' /> 
+<link href='geostats.css' rel='stylesheet' type='text/css' /> 
+<meta content='geostats.tex' name='src' /> 
+<script>window.MathJax = { tex: { packages: {"[+]": ["tagformat"]}, tags: "ams", tagformat: { number: function (n) { var chapter = parseInt(document.title); return isNaN(chapter) ? String(n) : chapter + "." + n; } }, macros: { gap: "\\hspace{4pt}", tgap: "\\hspace{1pt}" } } }</script> 
+<script async='async' id='MathJax-script' src='https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js' type='text/javascript'></script>  
+</head><body>
+   <!-- l. 1 --><div class='crosslinks'><p class='noindent'>[<a href='geostatsch5.html'>next</a>] [<a href='geostatsch3.html'>prev</a>] [<a href='geostatsch3.html#tailgeostatsch3.html'>prev-tail</a>] [<a href='#tailgeostatsch4.html'>tail</a>] [<a href='index.html#geostatsch4.html'>up</a>] </p></div>
+   <h2 class='chapterHead' id='probability'><span class='titlemark'>Chapter 4</span><br /><a id='x6-150004'></a>Probability</h2>
+<!-- l. 4 --><p class='noindent'>Probability is a numerical description of how likely it is for an event to occur or how likely it is for a
+proposition to be true. In the context of a random experiment, in which all outcomes are equally likely,
+the probability of an outcome <span class='mathjax-inline'>\(A\)</span> can be defined as: </p><div class='mathjax-env mathjax-equation'>\begin{equation} P(A) = \frac {\mbox {the number of ways }A\mbox { can occur}} {\mbox {the total number of outcomes}} \end{equation}</div><p><a id='x6-15001r1'></a>
+<!-- l. 13 --></p><p class='indent'>   For example, the probability of tossing an unbiased coin and observing a head (<span class='mathjax-inline'>\(H\)</span>) is
+</p><div class='mathjax-block'>\[ \frac { \{H\} }{ \{H\}\{T\} } = \frac {1}{2} = 0.5 \]</div>
+<!-- l. 23 --><p class='indent'>   The probability of tossing the same coin three times and obtaining two heads and one tail (<span class='mathjax-inline'>\(T\)</span>) is:
+</p><div class='mathjax-env mathjax-equation'>\begin{equation} P(H,H,T) = \frac { \{THH\}\{HTH\}\{HHT\} }{ \{HHH\}\{THH\}\{HTH\}\{HHT\}\{TTH\}\{THT\}\{HTT\}\{TTT\} } = \frac {3}{8} \label {eq:2H1T} \end{equation}</div><p><a id='x6-15002r2'></a>
+<!-- l. 35 --></p><p class='indent'>   Similarly, the probability of throwing two fair dice and obtaining a two (⚁) and a six (⚅) is:
+</p><div class='mathjax-env mathjax-equation'>\begin{equation} P\!\left (\mbox {⚁,⚅}\right ) = \frac { { \big \{⚁ ⚅\big \}\big \{⚅ ⚁\big \} } }{ \begin {array}{c} { \big \{⚀ ⚀\big \}\big \{⚁ ⚀\big \}\big \{⚂ ⚀\big \}\big \{⚃ ⚀\big \}\big \{⚄ ⚀\big \}\big \{⚅ ⚀\big \} }\\ { \big \{⚀ ⚁\big \}\big \{⚁ ⚁\big \}\big \{⚂ ⚁\big \}\big \{⚃ ⚁\big \}\big \{⚄ ⚁\big \}\big \{⚅ ⚁\big \} }\\ { \big \{⚀ ⚂\big \}\big \{⚁ ⚂\big \}\big \{⚂ ⚂\big \}\big \{⚃ ⚂\big \}\big \{⚄ ⚂\big \}\big \{⚅ ⚂\big \} }\\ { \big \{⚀ ⚃\big \}\big \{⚁ ⚃\big \}\big \{⚂ ⚃\big \}\big \{⚃ ⚃\big \}\big \{⚄ ⚃\big \}\big \{⚅ ⚃\big \} }\\ { \big \{⚀ ⚄\big \}\big \{⚁ ⚄\big \}\big \{⚂ ⚄\big \}\big \{⚃ ⚄\big \}\big \{⚄ ⚄\big \}\big \{⚅ ⚄\big \} }\\ { \big \{⚀ ⚅\big \}\big \{⚁ ⚅\big \}\big \{⚂ ⚅\big \}\big \{⚃ ⚅\big \}\big \{⚄ ⚅\big \}\big \{⚅ ⚅\big \} } \end {array} } = \frac {2}{36} = \frac {1}{18} \label {eq:1116} \end{equation}</div><p><a id='x6-15003r3'></a>
+<!-- l. 69 --></p><p class='indent'>   The <span class='cmbx-10x-x-109'>multiplicative rule of probability </span>states that the probability of two combined
+<span class='cmti-10x-x-109'>independent</span><span class='footnote-mark'><a href='#fn1x40' id='fn1x40-bk'><sup class='textsuperscript'>1</sup></a></span><a id='x6-15004f1'></a>
+experiments is given by the product of their respective probabilities. Thus, if one were to carry out a
+coin tossing <span class='cmti-10x-x-109'>and </span>a dice throwing experiment, then the probability of obtaining two heads and one
+tail for the first experiment <span class='cmti-10x-x-109'>and </span>throwing a two and a six in the second experiment is:
+</p><div class='mathjax-block'>\[ P\!\left (H,H,T \cap \mbox {⚁,⚅} \right ) = \frac {3}{8}\frac {1}{18} = \frac {3}{144} = 0.021 \]</div>
+<!-- l. 86 --><p class='noindent'>where <span class='mathjax-inline'>\(\cap \)</span> stands for ‘and’ in the sense of “the intersection of two sets of outcomes”. Similarly, the
+likelihood of throwing an unbiased coin twice and obtaining two heads can be calculated as:
+</p><div class='mathjax-block'>\[ P(H \cap H) = \frac {1}{2}\frac {1}{2} = \frac {1}{4} \]</div>
+<!-- l. 94 --><p class='indent'>   The <span class='cmbx-10x-x-109'>additive rule of probability </span>states that the probability of observing <span class='cmti-10x-x-109'>either </span>of two outcomes <span class='mathjax-inline'>\(A\)</span>
+and <span class='mathjax-inline'>\(B\)</span> is given by: </p><div class='mathjax-env mathjax-equation'>\begin{equation} P({A}\cup {B}) = P(A) + P(B) - P({A}\cap {B}) \label {eq:additive} \end{equation}</div><p><a id='x6-15006r4'></a>
+<!-- l. 102 --></p><p class='indent'>   For example the probability of observing two heads and one tail for the first experiment <span class='cmti-10x-x-109'>or</span>
+throwing a two and a six in the second experiment is: </p><div class='mathjax-block'>\[ P\left (H,H,T \cup \mbox {⚁,⚅}\right ) = \frac {3}{8} + \frac {1}{18} - \frac {3}{144} = \frac {59}{144} = 0.410 \]</div>
+<!-- l. 110 --><p class='indent'>   For two mutually exclusive outcomes, the third term in Equation <a href='#x6-15006r4'>4.4<!-- tex4ht:ref: eq:additive  --></a> disappears. For
+example, the probability of obtaining two heads and one tail <span class='cmti-10x-x-109'>or </span>throwing three heads is:
+</p><div class='mathjax-block'>\[ P\left (H,H,T \cup H,H,H\right ) = \frac {3}{8} + \frac {1}{8} = \frac {4}{8} = 0.5 \]</div>
+   
+   <h3 class='sectionHead' id='permutations'><span class='titlemark'>4.1   </span> <a id='x6-160004.1'></a>Permutations</h3>
+<!-- l. 120 --><p class='noindent'>A permutation is an ordered arrangement of objects. These objects can be selected in one of two
+ways:
+</p><!-- l. 124 --><p class='indent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'><span class='cmbx-10x-x-109'>sampling with replacement. </span>Consider an urn with <span class='mathjax-inline'>\(n\)</span> balls that are numbered 1 through <span class='mathjax-inline'>\(n\)</span>. Draw
+     a ball from the urn and write down its number. There are <span class='mathjax-inline'>\(n\)</span> possible outcomes for this experiment.
+     Then place the ball back in the urn, thoroughly mix the balls and draw a second one. Write
+     down its number. There are <span class='mathjax-inline'>\(n\)</span> possible outcomes for the second experiment. Using the
+     multiplicative rule of probability, there are <span class='mathjax-inline'>\((n\times {n})\)</span> possible outcomes for the two numbers. Repeat
+     until you have drawn <span class='mathjax-inline'>\(k\)</span> balls. Then the number of possible sequences of numbers is
+     <div class='mathjax-env mathjax-equation'>\begin{equation} \overset {k \mbox {~times}}{\overbrace {n\times {n}\times {\ldots }\times {n}}} = n^k \label {eq:withreplacement} \end{equation}</div><a id='x6-16002r5'></a>
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'><span class='cmbx-10x-x-109'>sampling without replacement. </span>Consider the same urn as before and draw a first number.
+     Like before, there are <span class='mathjax-inline'>\(n\)</span> possible outcomes. However this time we do not put the ball back into the
+     urn. With the first ball removed, draw a second number. This time there are only <span class='mathjax-inline'>\((n - 1)\)</span> possible
+     outcomes. Thus, the total number of outcomes for the first two numbers is <span class='mathjax-inline'>\(n \times (n-1)\)</span>. Continuing the
+     experiment until you have drawn <span class='mathjax-inline'>\(k\)</span> balls (where <span class='mathjax-inline'>\(k \leq n\)</span>) yields <div class='mathjax-env mathjax-equation'>\begin{equation} n\times (n-1)\times (n-2)\times {\ldots }\times (n-k+1) = \frac {n!}{(n-k)!} \label {eq:withoutreplacement} \end{equation}</div><a id='x6-16004r6'></a> possible sequences, where ‘!’ is the
+                                                                                       
+                                                                                       
+     factorial operator.
+     </dd></dl>
+<!-- l. 154 --><p class='indent'>   Let us apply these two formulas to a classic statistical problem: “<span class='cmti-10x-x-109'>what is the probability that at least
+two students in a classroom of k celebrate their birthdays on the same day?</span>”. The solution is as
+follows.
+</p><!-- l. 160 --><p class='indent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>There are (<span class='mathjax-inline'>\(n=\)</span>) 365 possible days on which the first person might celebrate their birthday.
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>There are 365 possible days on which the second person might celebrate their birthday,
+     but only 364 of these do not overlap with the first person’s birthday.
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>There are another 365 possible days on which the third person might celebrate their
+     birthday, but only 363 of these do not overlap with the birthdays of the first two people.
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>For <span class='mathjax-inline'>\(k\)</span> people, there are <span class='mathjax-inline'>\(365^k\)</span> possible sets of birthdays (sampling with replacement), but only <span class='mathjax-inline'>\(365\times {364}\times {\ldots }\times (n-k+1) = 365!/(365-k)!\)</span>
+     of these sets do not overlap (sampling without replacement).
+     </dd><dt class='enumerate-enumitem'>
+   5. </dt><dd class='enumerate-enumitem'>Therefore, the probability that no two people’s birthdays overlap is given by <div class='mathjax-block'>\[ P(\mbox {no overlapping birthdays}) = \frac {365!}{(365-k)!\,365^k} \]</div>
+     </dd><dt class='enumerate-enumitem'>
+   6. </dt><dd class='enumerate-enumitem'>And the probability that at least two people’s birthdays overlap is <div class='mathjax-block'>\[ P(&gt;1~\mbox {overlapping birthdays}) = 1 - \frac {365!}{(365-k)!\,365^k} \]</div></dd></dl>
+<!-- l. 184 --><p class='indent'>   If <span class='mathjax-inline'>\(k = 23\)</span>, then <span class='mathjax-inline'>\(P(&gt;1~\mbox {overlapping birthdays}) = 0.507\)</span>. In other words, there is a greater than 50% chance that at least two students will share
+the same birthday in a classroom of 23.
+   
+</p>
+   <h3 class='sectionHead' id='combinations'><span class='titlemark'>4.2   </span> <a id='x6-170004.2'></a>Combinations</h3>
+<!-- l. 191 --><p class='noindent'>Having considered coins, dice and lottery balls, we will now (literally!) deal with a fourth archetypal
+source of statistical experiments, namely playing cards. Equation <a href='#x6-16004r6'>4.6<!-- tex4ht:ref: eq:withoutreplacement  --></a> showed that there are <span class='mathjax-inline'>\(52!/49!=132600\)</span> unique
+possible ways to select three cards from a deck. Suppose that we have drawn the following cards:
+</p><div class='mathjax-block'>\[ \raisebox {-6pt}{\usymH {1F0A1}{20pt}}, \raisebox {-6pt}{\usymH {1F0C6}{20pt}}, \raisebox {-6pt}{\usymH {1F0BE}{20pt}} \]</div>
+<!-- l. 203 --><p class='noindent'>then there are <span class='mathjax-inline'>\(3!=6\)</span> ways to order these cards: </p><div class='mathjax-block'>\[ \left \{ \raisebox {-6pt}{\usymH {1F0A1}{20pt}}~ \raisebox {-6pt}{\usymH {1F0C6}{20pt}}~ \raisebox {-6pt}{\usymH {1F0BE}{20pt}} \right \} \left \{ \raisebox {-6pt}{\usymH {1F0A1}{20pt}}~ \raisebox {-6pt}{\usymH {1F0BE}{20pt}}~ \raisebox {-6pt}{\usymH {1F0C6}{20pt}} \right \} \left \{ \raisebox {-6pt}{\usymH {1F0C6}{20pt}}~ \raisebox {-6pt}{\usymH {1F0A1}{20pt}}~ \raisebox {-6pt}{\usymH {1F0BE}{20pt}} \right \} \left \{ \raisebox {-6pt}{\usymH {1F0C6}{20pt}}~ \raisebox {-6pt}{\usymH {1F0BE}{20pt}}~ \raisebox {-6pt}{\usymH {1F0A1}{20pt}} \right \} \left \{ \raisebox {-6pt}{\usymH {1F0BE}{20pt}}~ \raisebox {-6pt}{\usymH {1F0A1}{20pt}}~ \raisebox {-6pt}{\usymH {1F0C6}{20pt}} \right \} \left \{ \raisebox {-6pt}{\usymH {1F0BE}{20pt}}~ \raisebox {-6pt}{\usymH {1F0C6}{20pt}}~ \raisebox {-6pt}{\usymH {1F0A1}{20pt}} \right \} \]</div>
+<!-- l. 237 --><p class='indent'>   Suppose that we don’t care in which order the objects (cards) appear. How many different
+<span class='cmbx-10x-x-109'>unordered </span>samples (hands) are possible?
+</p>
+<div class='center'>
+<!-- l. 241 --><p class='noindent'>
+</p><!-- l. 242 --><p class='noindent'>(# ordered samples) = (# unordered samples) <span class='mathjax-inline'>\(\times \)</span> (# ways to order the samples)</p></div>
+<!-- l. 246 --><p class='indent'>   There are <span class='mathjax-inline'>\(n!/(n-k)!\)</span> ways to select <span class='mathjax-inline'>\(k\)</span> objects from a collection of <span class='mathjax-inline'>\(n\)</span>, and there are <span class='mathjax-inline'>\(k!\)</span> ways to order these <span class='mathjax-inline'>\(k\)</span> objects.
+Therefore </p><div class='mathjax-block'>\[ \mbox { (\# unordered samples)} = \frac {\mbox {(\# ordered samples)}}{\mbox {(\# ways to order the samples)} } = \frac {n!}{(n-k)!k!} \]</div>
+                                                                                       
+                                                                                       
+<!-- l. 256 --><p class='indent'>   The formula on the right hand side of this equation gives the number of combinations of <span class='mathjax-inline'>\(k\)</span> elements
+among a collection of <span class='mathjax-inline'>\(n\)</span>. This formula is also known as the <span class='cmbx-10x-x-109'>binomial coefficient </span>and is often written as
+<span class='mathjax-inline'>\(\binom {n}{k}\)</span> (pronounce “n choose k”): </p><div class='mathjax-env mathjax-equation'>\begin{equation} \binom {n}{k} = \frac {n!}{(n-k)!k!} \label {eq:nchoosek} \end{equation}</div><p><a id='x6-17001r7'></a>
+<!-- l. 265 --></p><p class='indent'>   Applying this formula to the card dealing example, the number of ways to draw three cards from a
+deck of 52 is </p><div class='mathjax-block'>\[ \binom {52}{3} = \frac {52!}{49!3!} = \frac {52\times {51}\times {50}}{3\times {2}} = 22100 \]</div>
+<!-- l. 272 --><p class='indent'>   Revisiting the two examples at the start of this chapter, the number of ways to arrange two heads
+among three coins is </p><div class='mathjax-block'>\[ \binom {3}{2} = \frac {3!}{1!2!} = \frac {6}{2} = 3 \]</div>
+<!-- l. 278 --><p class='noindent'>which is the numerator of Equation <a href='#x6-15002r2'>4.2<!-- tex4ht:ref: eq:2H1T  --></a>; and the number of combinations of one <span class='mathjax-inline'>\(⚁\)</span> and one <span class='mathjax-inline'>\(⚅\)</span> is
+</p><div class='mathjax-block'>\[ \binom {2}{1} = \frac {2!}{1!1!} = 2 \]</div>
+<!-- l. 285 --><p class='noindent'>which is the numerator of Equation <a href='#x6-15003r3'>4.3<!-- tex4ht:ref: eq:1116  --></a>.
+   
+</p>
+   <h3 class='sectionHead' id='conditional-probability'><span class='titlemark'>4.3   </span> <a id='x6-180004.3'></a>Conditional probability</h3>
+<!-- l. 290 --><p class='noindent'>So far we have assumed that all experiments (coin tosses, throws of a dice) were done <span class='cmti-10x-x-109'>independently</span>, so
+that the outcome of one experiment did not affect that of the other. However this is not always the
+case in geology. Sometimes one event depends on another one. We can capture this phenomenon with
+the following definition: </p><div class='mathjax-env mathjax-equation'>\begin{equation} P(A|B) = \mbox {``The conditional probability of}~A~\mbox {given}~B\mbox {''} \end{equation}</div><p><a id='x6-18001r8'></a>
+<!-- l. 299 --></p><p class='indent'>   Let <span class='mathjax-inline'>\(P(A)\)</span> be the probability that a sedimentary deposit contains <span class='cmti-10x-x-109'>ammonite </span>fossils. And let <span class='mathjax-inline'>\(P(B)\)</span> be the
+proportion of our field area that is covered by sedimentary rocks of <span class='cmti-10x-x-109'>Bajocian </span>age (170.3 – 168.3 Ma).
+Then <span class='mathjax-inline'>\(P(A|B)\)</span> is the probability that a given Bajocian deposit contains ammonite fossils. Conversely, <span class='mathjax-inline'>\(P(B|A)\)</span> is the
+probability that an ammonite fossil came from a Bajocian deposit.<br class='newline' />
+</p><!-- l. 307 --><p class='indent'>   The <span class='cmbx-10x-x-109'>multiplication law </span>states that: </p><div class='mathjax-env mathjax-equation'>\begin{equation} P({A}\cap {B}) = P(A|B) P(B) = P(B|A) P(A) = P({B}\cap {A}) \label {eq:PA&amp;B} \end{equation}</div><p><a id='x6-18002r9'></a>
+<!-- l. 313 --></p><p class='indent'>   Suppose that 70% of our field area is covered by Bajocian deposits (<span class='mathjax-inline'>\(P(B)=0.7\)</span>), and that 20% of
+those Bajocian deposits contain ammonite fossils (<span class='mathjax-inline'>\(P(A|B)=0.2\)</span>). Then there is a 14% (<span class='mathjax-inline'>\(=0.7\times {0.2}\)</span>) chance that a
+randomly selected part of the field area consists of Bajocian deposits that contain ammonite
+fossils.<br class='newline' />
+</p><!-- l. 319 --><p class='indent'>   The <span class='cmbx-10x-x-109'>law of total probability </span>states that, given <span class='mathjax-inline'>\(n\)</span> mutually exclusive and exhaustive scenarios <span class='mathjax-inline'>\(B_i\)</span> (for
+<span class='mathjax-inline'>\(1\leq {i}\leq {n}\)</span>): </p><div class='mathjax-env mathjax-equation'>\begin{equation} P(A) = \sum \limits _{i=1}^{n} P(A|B_i) P(B_i) \label {eq:totalprob} \end{equation}</div><p><a id='x6-18003r10'></a>
+<!-- l. 326 --></p><p class='indent'>   Consider a river whose catchment contains 70% Bajocian deposits (<span class='mathjax-inline'>\(P(B_1)=0.7\)</span>) and 30%
+<span class='cmti-10x-x-109'>Bathonian</span><span class='footnote-mark'><a href='#fn2x40' id='fn2x40-bk'><sup class='textsuperscript'>2</sup></a></span><a id='x6-18004f2'></a>
+deposits (<span class='mathjax-inline'>\(P(B_2)=0.3\)</span>). Recall that the Bajocian is 20% likely to contain ammonite fossils (<span class='mathjax-inline'>\(P(A|B_1)=0.2\)</span>), and suppose that the
+Bathonian is 50% likely to contain such fossils (<span class='mathjax-inline'>\(P(A|B_2)=0.5\)</span>). How likely is it that the river catchment contains
+ammonites? Using Equation <a href='#x6-18003r10'>4.10<!-- tex4ht:ref: eq:totalprob  --></a>: </p><div class='mathjax-block'>\[ P(A) = P(A|B_1) P(B_1) + P(A|B_2) P(B_2) = 0.2 \times 0.7 + 0.5 \times 0.3 = 0.29 \]</div>
+<!-- l. 339 --><p class='indent'>   Equation <span class='cmbx-10x-x-109'>??</span> can be rearranged to form <span class='cmbx-10x-x-109'>Bayes’ Rule</span>: </p><div class='mathjax-env mathjax-equation'>\begin{equation} P(B|A) = \frac {P(A|B) P(B)}{P(A)} \label {eq:Bayes} \end{equation}</div><p><a id='x6-18006r11'></a>
+<!-- l. 345 --></p><p class='noindent'>or, combining Equation <a href='#x6-18006r11'>4.11<!-- tex4ht:ref: eq:Bayes  --></a> with Equation <a href='#x6-18003r10'>4.10<!-- tex4ht:ref: eq:totalprob  --></a>: </p><div class='mathjax-env mathjax-equation'>\begin{equation} P(B_j|A) = \frac {P(A|B_j) P(B_j)}{\sum \limits _{i=1}^{n}P(A|B_i) P(B_i)} \label {eq:totalBayes} \end{equation}</div><p><a id='x6-18007r12'></a>
+<!-- l. 352 --></p><p class='indent'>   Suppose that we have found an ammonite fossil in the river bed. What is its likely age?
+Using Equation <a href='#x6-18007r12'>4.12<!-- tex4ht:ref: eq:totalBayes  --></a>, the probability that the unknown fossil is Bajocian (<span class='mathjax-inline'>\(B_1\)</span>) is given by:
+</p><div class='mathjax-block'>\[ P(B_1|A) = \frac {P(A|B_1) P(B_1)}{P(A|B_1) P(B_1) + P(A|B_2) P(B_2)} = \frac {0.2 \times 0.7}{0.2 \times 0.7 + 0.5 \times 0.3} = 0.48 \]</div>
+<!-- l. 360 --><p class='indent'>   Thus there is a 48% chance that the fossil is Bajocian, and a 52% chance that it is
+Bathonian.
+                                                                                       
+                                                                                       
+</p>
+   <div class='footnotes'><a id='x6-15005x4'></a>
+<!-- l. 74 --><p class='indent'>     <span class='footnote-mark'><a href='#fn1x40-bk' id='fn1x40'><sup class='textsuperscript'>1</sup></a></span><span class='cmr-9'>Independent means that the outcome of the first experiment does not depend on the outcome of the second. The
+case of non-independent experiments will be discussed in Section </span><a href='#conditional-probability'><span class='cmr-9'>4.3</span><!-- tex4ht:ref: sec:conditionalprobability  --></a><span class='cmr-9'>.</span></p><a id='x6-18005x4.3'></a>
+<!-- l. 328 --><p class='indent'>      <span class='footnote-mark'><a href='#fn2x40-bk' id='fn2x40'><sup class='textsuperscript'>2</sup></a></span><span class='cmr-9'>the Bathonian immediately overlies the Bajocian and is dated 168.3 – 166.1 Ma</span></p>                               </div>
+<!-- l. 1 --><div class='crosslinks'><p class='noindent'>[<a href='geostatsch5.html'>next</a>] [<a href='geostatsch3.html'>prev</a>] [<a href='geostatsch3.html#tailgeostatsch3.html'>prev-tail</a>] [<a href='geostatsch4.html'>front</a>] [<a href='index.html#geostatsch4.html'>up</a>] </p></div>
+<!-- l. 1 --><p class='indent'>   <a id='tailgeostatsch4.html'></a>  </p> 
+</body> 
+</html>

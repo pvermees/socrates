@@ -1,0 +1,216 @@
+<!DOCTYPE html> 
+<html lang='en-US' xml:lang='en-US'> 
+<head><title>3 Summary statistics</title> 
+<meta charset='utf-8' /> 
+<meta content='TeX4ht (https://tug.org/tex4ht/)' name='generator' /> 
+<meta content='width=device-width,initial-scale=1' name='viewport' /> 
+<link href='geostats.css' rel='stylesheet' type='text/css' /> 
+<meta content='geostats.tex' name='src' /> 
+<script>window.MathJax = { tex: { packages: {"[+]": ["tagformat"]}, tags: "ams", tagformat: { number: function (n) { var chapter = parseInt(document.title); return isNaN(chapter) ? String(n) : chapter + "." + n; } }, macros: { gap: "\\hspace{4pt}", tgap: "\\hspace{1pt}" } } }</script> 
+<script async='async' id='MathJax-script' src='https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js' type='text/javascript'></script>  
+</head><body>
+   <!-- l. 1 --><div class='crosslinks'><p class='noindent'>[<a href='geostatsch4.html'>next</a>] [<a href='geostatsch2.html'>prev</a>] [<a href='geostatsch2.html#tailgeostatsch2.html'>prev-tail</a>] [<a href='#tailgeostatsch3.html'>tail</a>] [<a href='index.html#geostatsch3.html'>up</a>] </p></div>
+   <h2 class='chapterHead' id='summary-statistics'><span class='titlemark'>Chapter 3</span><br /><a id='x5-100003'></a>Summary statistics</h2>
+<!-- l. 4 --><p class='noindent'>After a purely qualitative inspection of the data, we can now move on to a more quantitative
+description. This chapter will introduce a number of <span class='cmti-10x-x-109'>summary statistics </span>to summarise larger datasets
+using just a few numerical values, including:
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>a measure of <span class='cmti-10x-x-109'>location</span>, representing the ‘average’ of the data;
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>a measure of statistical <span class='cmti-10x-x-109'>dispersion</span>, quantifying the spread of the data; and
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>a measure of the <span class='cmti-10x-x-109'>shape </span>of the distribution.</dd></dl>
+<!-- l. 17 --><p class='indent'>   Before proceeding with this topic, it is useful to bear in mind that these summary statistics have
+limitations. The Anscombe quartet of Table <a href='geostatsch2.html#anscombes-quartet-of-bivariate-data-pairs'>2.1<!-- tex4ht:ref: tab:anscombe  --></a> and Figure <a href='geostatsch2.html#anscombes-quartet-shown-as-bivariate-scatter-plots-'>2.1<!-- tex4ht:ref: fig:anscombe  --></a> showed that very different looking
+datasets can have identical summary statistics. But with this caveat in mind, summary statistics are
+an essential component of data analysis provided that they are preceded by a visual inspection of the
+data.
+   
+</p>
+   <h3 class='sectionHead' id='location'><span class='titlemark'>3.1   </span> <a id='x5-110003.1'></a>Location</h3>
+<!-- l. 28 --><p class='noindent'>There are many ways to define the ‘average’ value of a multi-value dataset. In this chapter, we will
+introduce three of these but later chapters will introduce a few more.
+</p><!-- l. 33 --><p class='indent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'><span class='cmbx-10x-x-109'>Mean. </span>Given a dataset <span class='mathjax-inline'>\(x = \{x_1,\ldots ,x_i,\ldots , x_n\}\)</span> comprising <span class='mathjax-inline'>\(n\)</span> values, the arithmetic mean (<span class='mathjax-inline'>\(\bar {x}\)</span>) is defined as:
+     <div class='mathjax-env mathjax-equation'>\begin{equation} \bar {x} = \frac {1}{n}\sum \limits _{i=1}^{n}x_i \label {eq:mean} \end{equation}</div><a id='x5-11002r1'></a>
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'><span class='cmbx-10x-x-109'>Median. </span>The median is obtained by ranking the observations according to size, and selecting the
+     middle value. If <span class='mathjax-inline'>\(n\)</span> is an odd number, then: <div class='mathjax-env mathjax-equation'>\begin{equation} \mbox {med}(x) = x_1 &lt; \ldots &lt; {\bf x_{(n+1)/2}} &lt; \ldots &lt; x_n \end{equation}</div><a id='x5-11004r2'></a>
+     <!-- l. 47 --><p class='noindent'>If <span class='mathjax-inline'>\(n\)</span> is an even number, then the median is the average of the two numbers on either side of the
+     middle. Graphically, the median can be identified as the value that corresponds to the halfway
+     point of the ECDF.
+     </p></dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'><span class='cmbx-10x-x-109'>Mode. </span>For discrete datasets, the mode is the most frequently occurring value. For continuous
+     datasets, it can be roughly identified as the steepest region on the ECDF, or as the highest point
+     on a histogram or KDE. Note that the outcome of the latter procedure may depend on the
+     histogram bin width or KDE bandwidth.</dd></dl>
+<!-- l. 60 --><p class='indent'>   Applying these three concepts to the pH data, the mean is given by: </p><div class='mathjax-env mathjax-equation*'>\begin{equation*} \bar {x} = \frac { \begin {array}{c} 6.2+4.4+5.6+5.2+4.5+5.4+4.8+5.9+3.8+4.0+ \\ 5.0+4.1+5.2+5.5+5.3+4.6+5.7+4.6+4.6+5.6 \end {array} }{20} = 5.00 \end{equation*}</div>
+<!-- l. 70 --><p class='indent'>   The median is obtained by ranking the values in increasing order, and marking the two middle
+values in bold:
+</p>
+<div class='center'>
+                                                                                       
+                                                                                       
+<!-- l. 73 --><p class='noindent'>
+</p><!-- l. 74 --><p class='noindent'>3.8, 4.0, 4.1, 4.4, 4.5, 4.6, 4.6, 4.6, 4.8, <span class='cmbx-10x-x-109'>5.0</span>, <span class='cmbx-10x-x-109'>5.2</span>, 5.2, 5.3, 5.4, 5.5, 5.6, 5.6, 5.7, 5.9, 6.2</p></div>
+<!-- l. 78 --><p class='indent'>   Then the median is the average of these two values (median[x] = 5.1). The most frequently
+occurring pH value in the dataset is 4.6, but this is a rounded value from a continuous
+distribution. If instead we use a KDE to identify the mode, then this yields a value of
+5.4:
+</p><!-- l. 83 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/pHlocation.svg' style='width:50%' />                                        </div> <div class='minipage' id='kde-top-and-ecdf-bottom-of-the-ph-data-mean-median-mode-the-dashdot-line-on-the-bottom-panel-marks-halfway-mark-of-the-ecdf-the-intersection-of-this-line-with-the-ecdf-marks-the-median-for-this-dataset-all-three-measures-of-location-are-closely-spaced-together-in-the-densest-sampling-area'><a id='x5-11006r1'></a>
+<figcaption class='caption'><span class='id'>Figure 3.1:  </span><span class='content'>KDE  (top)  and  ECDF  (bottom)
+of  the  pH  data  (mean  =  5.0,  median  =  5.1,
+mode = 5.4). The dash-dot line on the bottom
+panel marks halfway mark of the ECDF. The
+intersection of this line with the ECDF marks
+the median. For this dataset, all three measures
+of  location  are  closely  spaced  together  in  the
+densest sampling area.
+</span></figcaption><!-- tex4ht:label?: x5-11006r1  -->                                                              </div>
+<!-- l. 95 --><p class='indent'>   Calculating the same three summary statistics for the Ca/Mg data:
+</p><!-- l. 97 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/CaMglocation.svg' style='width:50%' />                                        </div> <div class='minipage' id='kde-and-ecdf-of-the-camg-data-mean-median-mode-as-in-figureref-figlogkde-the-kde-and-its-mode-were-estimated-from-the-logtransformed-data-the-mean-is-strongly-affected-by-the-long-tail-of-large-outliers-it-is-times-greater-than-the-mode-only-out-of-catchments-are-larger-than-the-mean-of-the-distribution-and-only-is-smaller-than-the-mode'><a id='x5-11007r2'></a>
+<figcaption class='caption'><span class='id'>Figure 3.2: </span><span class='content'>KDE and ECDF of the Ca/Mg data
+(mean = 3.2, median = 2.1, mode = 0.45). As
+in  Figure <a href='geostatsch2.html#a-kde-of-the-camg-ratio-measurements-after-applying-a-logarithmic-transformation-note-how-the-distribution-has-become-more-symmetric-compared-to-the-linear-scale-of-figureref-fignegativekde-b-the-same-kde-mapped-back-to-the-linear-scale-unlike-figureref-fignegativekde-the-mapped-distribution-does-not-cross-over-into-negative-values-'>2.12<!-- tex4ht:ref: fig:logKDE  --></a>,  the  KDE  and  its  mode  were
+estimated from the log-transformed data. The
+mean is strongly affected by the long ‘tail’ of
+large  outliers.  It  is  7  times  greater  than  the
+mode. Only 6 out of 20 catchments (30%) are
+larger  than  the  mean  of  the  distribution  and
+only 1 (5%) is smaller than the mode.
+</span></figcaption><!-- tex4ht:label?: x5-11007r2  -->                                                              </div>
+<!-- l. 110 --><p class='indent'>   Finally, repeating the exercise one more time for the vegetation and geyser eruption
+data:
+</p><!-- l. 113 --><p class='noindent' id='kde-and-ecdf-of-a-the-vegetation-data-mean-median-mode-where-the-kde-and-its-mode-were-estimated-from-the-logittransformed-data-as-in-figureref-figlogitkde-and-b-the-geyser-eruption-data-mean-median-mode-both-of-these-distributions-are-bimodal-meaning-that-they-have-two-peaks-in-the-kde-corresponding-to-two-steep-segments-in-the-ecdfs-the-dotted-lines-mark-the-highest-one-of-them-and-ignores-the-other-one-the-mean-and-median-fall-in-between-the-two-modes-and-are-not-representative-of-the-data-'><img alt='PIC' class='graphics' src='../figures/vegetationlocation.svg' style='width:50%' /> <img alt='PIC' class='graphics' src='../figures/eruptionslocation.svg' style='width:50%' /> <a id='x5-11008r3'></a>
+</p>
+<figcaption class='caption'><span class='id'>Figure 3.3: </span><span class='content'>KDE and ECDF of a) the vegetation data (mean = 51%, median = 55%, mode
+= 97%, where the KDE and its mode were estimated from the logit-transformed data, as in
+Figure <a href='geostatsch2.html#a-kde-of-the-vegetation-data-after-applying-a-logistic-transformation-note-the-two-horizontal-axes-the-top-axis-marks-the-transformed-values-on-a-linear-scale-that-extends-from-to-the-bottom-axis-is-labelled-by-the-actual-vegetation-values-on-a-nonlinear-scale-that-extends-from-to-b-the-same-distribution-mapped-back-to-the-interval-'>2.14<!-- tex4ht:ref: fig:logitKDE  --></a>); and b) the geyser eruption data (mean = 3.5, median = 4.0, mode = 4.4). Both of
+these distributions are ‘bimodal’, meaning that they have two ‘peaks’ in the KDE, corresponding
+to two steep segments in the ECDFs. The dotted lines mark the highest one of them and ignores
+the other one. The mean and median fall in between the two modes and are not representative
+of the data.
+</span></figcaption><!-- tex4ht:label?: x5-11008r3  --><p>
+   Comparing the three sets of examples leads to the following conclusions:
+<!-- l. 132 --></p><p class='indent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>the mean is a meaningful measure of location for unimodal and symmetric distribution;
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>the mean is strongly affected by outliers whereas the median is not;
+                                                                                       
+                                                                                       
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>therefore the median is a more robust estimator of location for asymmetric datasets than
+     the mean;
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>multimodal datasets cannot be adequately summarised with a single location parameter.</dd></dl>
+   
+   <h3 class='sectionHead' id='dispersion'><span class='titlemark'>3.2   </span> <a id='x5-120003.2'></a>Dispersion</h3>
+<!-- l. 145 --><p class='noindent'>It is rare for all the observations in a dataset to be exactly the same. In most cases they are spread out
+over a range of values. The amount of spread can be defined in a number of ways, the most common of
+which are:
+</p><!-- l. 151 --><p class='indent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'><span class='cmbx-10x-x-109'>Standard deviation. </span>Given <span class='mathjax-inline'>\(n\)</span> measurements <span class='mathjax-inline'>\(x_i\)</span> (for <span class='mathjax-inline'>\(1 \leq i \leq n\)</span>), the standard deviation is defined as:
+     <div class='mathjax-env mathjax-equation'>\begin{equation} s[x] = \sqrt {\frac {1}{n-1}\sum \limits _{i=1}^{n}(x_i-\bar {x})^2} \label {eq:stdev} \end{equation}</div><a id='x5-12002r3'></a>
+     <!-- l. 159 --><p class='noindent'>where <span class='mathjax-inline'>\(\bar {x}\)</span> is the arithmetic mean (Equation <a href='#x5-11002r1'>3.1<!-- tex4ht:ref: eq:mean  --></a>). The square of the standard deviation (i.e. <span class='mathjax-inline'>\(s[x]^2\)</span>) is also
+     known as the <span class='cmbx-10x-x-109'>variance</span>.
+     </p></dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'><span class='cmbx-10x-x-109'>Median Absolute Deviation (MAD). </span>Whereas the standard deviation quantifies
+     the dispersion around the mean, MAD quantifies the dispersion around the median:
+     <div class='mathjax-env mathjax-equation'>\begin{equation} \mbox {MAD} = \mbox {median}|x_i - \mbox {median}(x)| \label {eq:MAD} \end{equation}</div><a id='x5-12004r4'></a>
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'><span class='cmbx-10x-x-109'>Interquartile range (IQR). </span>The ECDF can be used to define the <span class='cmbx-10x-x-109'>quantiles </span>of a sample
+     distribution. For example, the 0.1 quantile (or 10<sup class='textsuperscript'><span class='cmr-10'>th</span></sup> <span class='cmbx-10x-x-109'>percentile</span>) of the pH data is 4.05, because
+     10% of the pH values (3.8 and 4.0) are <span class='mathjax-inline'>\(\leq \)</span>4.05. Thus, the median is equivalent to the “0.5 quantile”
+     or the “50 percentile”. The 25, 50 and 75 percentiles are also known as the <span class='cmbx-10x-x-109'>quartiles</span>. The
+     IQR marks the difference between the third and the first quartile (i.e., the 25 and 75
+     percentile).
+     </dd></dl>
+<!-- l. 183 --><p class='indent'>   Calculating the standard deviation of the pH data (whose mean is <span class='mathjax-inline'>\(\bar {x} = 5.0\)</span>):
+</p>
+<div class='center'>
+<!-- l. 186 --><p class='noindent'>
+</p>
+<div class='tabular'> <table class='tabular' id='TBL-3'><colgroup id='TBL-3-1g'><col id='TBL-3-1' /></colgroup><colgroup id='TBL-3-2g'><col id='TBL-3-2' /><col id='TBL-3-3' /><col id='TBL-3-4' /><col id='TBL-3-5' /><col id='TBL-3-6' /><col id='TBL-3-7' /><col id='TBL-3-8' /><col id='TBL-3-9' /><col id='TBL-3-10' /><col id='TBL-3-11' /><col id='TBL-3-12' /><col id='TBL-3-13' /><col id='TBL-3-14' /><col id='TBL-3-15' /><col id='TBL-3-16' /><col id='TBL-3-17' /><col id='TBL-3-18' /><col id='TBL-3-19' /><col id='TBL-3-20' /><col id='TBL-3-21' /></colgroup><tr id='TBL-3-1-' style='vertical-align:baseline;'><td class='td10' id='TBL-3-1-1' style='white-space:nowrap; text-align:center;'> <span class='mathjax-inline'>\(i\)</span></td><td class='td00' id='TBL-3-1-2' style='white-space:nowrap; text-align:center;'> 1   </td><td class='td00' id='TBL-3-1-3' style='white-space:nowrap; text-align:center;'> 2  </td><td class='td00' id='TBL-3-1-4' style='white-space:nowrap; text-align:center;'> 3  </td><td class='td00' id='TBL-3-1-5' style='white-space:nowrap; text-align:center;'> 4  </td><td class='td00' id='TBL-3-1-6' style='white-space:nowrap; text-align:center;'> 5  </td><td class='td00' id='TBL-3-1-7' style='white-space:nowrap; text-align:center;'> 6  </td><td class='td00' id='TBL-3-1-8' style='white-space:nowrap; text-align:center;'> 7  </td><td class='td00' id='TBL-3-1-9' style='white-space:nowrap; text-align:center;'> 8  </td><td class='td00' id='TBL-3-1-10' style='white-space:nowrap; text-align:center;'> 9   </td><td class='td00' id='TBL-3-1-11' style='white-space:nowrap; text-align:center;'> 10 </td><td class='td00' id='TBL-3-1-12' style='white-space:nowrap; text-align:center;'>11  </td><td class='td00' id='TBL-3-1-13' style='white-space:nowrap; text-align:center;'>12  </td><td class='td00' id='TBL-3-1-14' style='white-space:nowrap; text-align:center;'>13  </td><td class='td00' id='TBL-3-1-15' style='white-space:nowrap; text-align:center;'>14  </td><td class='td00' id='TBL-3-1-16' style='white-space:nowrap; text-align:center;'>15 </td><td class='td00' id='TBL-3-1-17' style='white-space:nowrap; text-align:center;'>16  </td><td class='td00' id='TBL-3-1-18' style='white-space:nowrap; text-align:center;'>17  </td><td class='td00' id='TBL-3-1-19' style='white-space:nowrap; text-align:center;'>18  </td><td class='td00' id='TBL-3-1-20' style='white-space:nowrap; text-align:center;'>19  </td><td class='td00' id='TBL-3-1-21' style='white-space:nowrap; text-align:center;'>20 </td></tr><tr class='hline'><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr id='TBL-3-2-' style='vertical-align:baseline;'><td class='td10' id='TBL-3-2-1' style='white-space:nowrap; text-align:center;'> <span class='mathjax-inline'>\(x_i\)</span> </td><td class='td00' id='TBL-3-2-2' style='white-space:nowrap; text-align:center;'> 6.2 </td><td class='td00' id='TBL-3-2-3' style='white-space:nowrap; text-align:center;'>4.4 </td><td class='td00' id='TBL-3-2-4' style='white-space:nowrap; text-align:center;'>5.6 </td><td class='td00' id='TBL-3-2-5' style='white-space:nowrap; text-align:center;'>5.2 </td><td class='td00' id='TBL-3-2-6' style='white-space:nowrap; text-align:center;'>4.5 </td><td class='td00' id='TBL-3-2-7' style='white-space:nowrap; text-align:center;'>5.4 </td><td class='td00' id='TBL-3-2-8' style='white-space:nowrap; text-align:center;'>4.8 </td><td class='td00' id='TBL-3-2-9' style='white-space:nowrap; text-align:center;'>5.9 </td><td class='td00' id='TBL-3-2-10' style='white-space:nowrap; text-align:center;'> 3.8 </td><td class='td00' id='TBL-3-2-11' style='white-space:nowrap; text-align:center;'> 4.0 </td><td class='td00' id='TBL-3-2-12' style='white-space:nowrap; text-align:center;'>5.0 </td><td class='td00' id='TBL-3-2-13' style='white-space:nowrap; text-align:center;'>4.1 </td><td class='td00' id='TBL-3-2-14' style='white-space:nowrap; text-align:center;'>5.2 </td><td class='td00' id='TBL-3-2-15' style='white-space:nowrap; text-align:center;'>5.5 </td><td class='td00' id='TBL-3-2-16' style='white-space:nowrap; text-align:center;'>5.3 </td><td class='td00' id='TBL-3-2-17' style='white-space:nowrap; text-align:center;'>4.6 </td><td class='td00' id='TBL-3-2-18' style='white-space:nowrap; text-align:center;'>5.7 </td><td class='td00' id='TBL-3-2-19' style='white-space:nowrap; text-align:center;'>4.6 </td><td class='td00' id='TBL-3-2-20' style='white-space:nowrap; text-align:center;'>4.6 </td><td class='td00' id='TBL-3-2-21' style='white-space:nowrap; text-align:center;'>5.6</td>
+</tr><tr id='TBL-3-3-' style='vertical-align:baseline;'><td class='td10' id='TBL-3-3-1' style='white-space:nowrap; text-align:center;'> <span class='mathjax-inline'>\((x_i-\bar {x})\)</span></td><td class='td00' id='TBL-3-3-2' style='white-space:nowrap; text-align:center;'> 1.2  </td><td class='td00' id='TBL-3-3-3' style='white-space:nowrap; text-align:center;'>-.6 </td><td class='td00' id='TBL-3-3-4' style='white-space:nowrap; text-align:center;'> .6  </td><td class='td00' id='TBL-3-3-5' style='white-space:nowrap; text-align:center;'> .2  </td><td class='td00' id='TBL-3-3-6' style='white-space:nowrap; text-align:center;'>-.5 </td><td class='td00' id='TBL-3-3-7' style='white-space:nowrap; text-align:center;'> .4  </td><td class='td00' id='TBL-3-3-8' style='white-space:nowrap; text-align:center;'>-.2 </td><td class='td00' id='TBL-3-3-9' style='white-space:nowrap; text-align:center;'> .9  </td><td class='td00' id='TBL-3-3-10' style='white-space:nowrap; text-align:center;'>-1.2 </td><td class='td00' id='TBL-3-3-11' style='white-space:nowrap; text-align:center;'>-1.0 </td><td class='td00' id='TBL-3-3-12' style='white-space:nowrap; text-align:center;'> .0  </td><td class='td00' id='TBL-3-3-13' style='white-space:nowrap; text-align:center;'>-.9 </td><td class='td00' id='TBL-3-3-14' style='white-space:nowrap; text-align:center;'> .2  </td><td class='td00' id='TBL-3-3-15' style='white-space:nowrap; text-align:center;'> .5  </td><td class='td00' id='TBL-3-3-16' style='white-space:nowrap; text-align:center;'> .3 </td><td class='td00' id='TBL-3-3-17' style='white-space:nowrap; text-align:center;'>-.4 </td><td class='td00' id='TBL-3-3-18' style='white-space:nowrap; text-align:center;'> .7  </td><td class='td00' id='TBL-3-3-19' style='white-space:nowrap; text-align:center;'>-.4 </td><td class='td00' id='TBL-3-3-20' style='white-space:nowrap; text-align:center;'>-.4 </td><td class='td00' id='TBL-3-3-21' style='white-space:nowrap; text-align:center;'> .6 </td>
+</tr><tr id='TBL-3-4-' style='vertical-align:baseline;'><td class='td10' id='TBL-3-4-1' style='white-space:nowrap; text-align:center;'> <span class='mathjax-inline'>\((x_i-\bar {x})^2\)</span></td><td class='td00' id='TBL-3-4-2' style='white-space:nowrap; text-align:center;'>1.44 </td><td class='td00' id='TBL-3-4-3' style='white-space:nowrap; text-align:center;'>.36 </td><td class='td00' id='TBL-3-4-4' style='white-space:nowrap; text-align:center;'>.36 </td><td class='td00' id='TBL-3-4-5' style='white-space:nowrap; text-align:center;'>.04 </td><td class='td00' id='TBL-3-4-6' style='white-space:nowrap; text-align:center;'>.25 </td><td class='td00' id='TBL-3-4-7' style='white-space:nowrap; text-align:center;'>.16 </td><td class='td00' id='TBL-3-4-8' style='white-space:nowrap; text-align:center;'>.04 </td><td class='td00' id='TBL-3-4-9' style='white-space:nowrap; text-align:center;'>.81 </td><td class='td00' id='TBL-3-4-10' style='white-space:nowrap; text-align:center;'>1.44 </td><td class='td00' id='TBL-3-4-11' style='white-space:nowrap; text-align:center;'> 1.0 </td><td class='td00' id='TBL-3-4-12' style='white-space:nowrap; text-align:center;'> .0  </td><td class='td00' id='TBL-3-4-13' style='white-space:nowrap; text-align:center;'>.81 </td><td class='td00' id='TBL-3-4-14' style='white-space:nowrap; text-align:center;'>.04 </td><td class='td00' id='TBL-3-4-15' style='white-space:nowrap; text-align:center;'>.25 </td><td class='td00' id='TBL-3-4-16' style='white-space:nowrap; text-align:center;'>.09 </td><td class='td00' id='TBL-3-4-17' style='white-space:nowrap; text-align:center;'>.16 </td><td class='td00' id='TBL-3-4-18' style='white-space:nowrap; text-align:center;'>.49 </td><td class='td00' id='TBL-3-4-19' style='white-space:nowrap; text-align:center;'>.16 </td><td class='td00' id='TBL-3-4-20' style='white-space:nowrap; text-align:center;'>.16 </td><td class='td00' id='TBL-3-4-21' style='white-space:nowrap; text-align:center;'>.36</td></tr></table></div></div>
+<!-- l. 205 --><p class='indent'>   Taking the sum of the last row: </p><div class='mathjax-block'>\[ \sum \limits _{i=1}^{20} (x_i-\bar {x})^2 = 8.42 \]</div>
+<!-- l. 210 --><p class='noindent'>from which we get: </p><div class='mathjax-block'>\[ s[x] = \sqrt {8.42/19} = 0.67 \]</div>
+<!-- l. 215 --><p class='indent'>   Sorting the pH values in increasing order and recalling that med<span class='mathjax-inline'>\((x) = 5.1\)</span>:
+</p>
+                                                                                       
+                                                                                       
+<div class='center'>
+<!-- l. 217 --><p class='noindent'>
+</p>
+<div class='tabular'> <table class='tabular' id='TBL-4'><colgroup id='TBL-4-1g'><col id='TBL-4-1' /></colgroup><colgroup id='TBL-4-2g'><col id='TBL-4-2' /><col id='TBL-4-3' /><col id='TBL-4-4' /><col id='TBL-4-5' /><col id='TBL-4-6' /></colgroup><colgroup id='TBL-4-7g'><col id='TBL-4-7' /><col id='TBL-4-8' /><col id='TBL-4-9' /><col id='TBL-4-10' /><col id='TBL-4-11' /></colgroup><colgroup id='TBL-4-12g'><col id='TBL-4-12' /><col id='TBL-4-13' /><col id='TBL-4-14' /><col id='TBL-4-15' /><col id='TBL-4-16' /></colgroup><colgroup id='TBL-4-17g'><col id='TBL-4-17' /><col id='TBL-4-18' /><col id='TBL-4-19' /><col id='TBL-4-20' /><col id='TBL-4-21' /></colgroup><tr id='TBL-4-1-' style='vertical-align:baseline;'><td class='td10' id='TBL-4-1-1' style='white-space:nowrap; text-align:center;'>   <span class='mathjax-inline'>\(i\)</span>  </td><td class='td00' id='TBL-4-1-2' style='white-space:nowrap; text-align:center;'> 1   </td><td class='td00' id='TBL-4-1-3' style='white-space:nowrap; text-align:center;'> 2   </td><td class='td00' id='TBL-4-1-4' style='white-space:nowrap; text-align:center;'> 3   </td><td class='td00' id='TBL-4-1-5' style='white-space:nowrap; text-align:center;'> 4   </td><td class='td00' id='TBL-4-1-6' style='white-space:nowrap; text-align:center;'> 5  </td><td class='td00' id='TBL-4-1-7' style='white-space:nowrap; text-align:center;'> 6   </td><td class='td00' id='TBL-4-1-8' style='white-space:nowrap; text-align:center;'> 7   </td><td class='td00' id='TBL-4-1-9' style='white-space:nowrap; text-align:center;'> 8   </td><td class='td00' id='TBL-4-1-10' style='white-space:nowrap; text-align:center;'> 9   </td><td class='td00' id='TBL-4-1-11' style='white-space:nowrap; text-align:center;'> 10 </td><td class='td00' id='TBL-4-1-12' style='white-space:nowrap; text-align:center;'> 11  </td><td class='td00' id='TBL-4-1-13' style='white-space:nowrap; text-align:center;'>12  </td><td class='td00' id='TBL-4-1-14' style='white-space:nowrap; text-align:center;'>13  </td><td class='td00' id='TBL-4-1-15' style='white-space:nowrap; text-align:center;'>14  </td><td class='td00' id='TBL-4-1-16' style='white-space:nowrap; text-align:center;'> 15 </td><td class='td00' id='TBL-4-1-17' style='white-space:nowrap; text-align:center;'> 16  </td><td class='td00' id='TBL-4-1-18' style='white-space:nowrap; text-align:center;'>17  </td><td class='td00' id='TBL-4-1-19' style='white-space:nowrap; text-align:center;'>18  </td><td class='td00' id='TBL-4-1-20' style='white-space:nowrap; text-align:center;'>19  </td><td class='td00' id='TBL-4-1-21' style='white-space:nowrap; text-align:center;'>20 </td></tr><tr class='hline'><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr id='TBL-4-2-' style='vertical-align:baseline;'><td class='td10' id='TBL-4-2-1' style='white-space:nowrap; text-align:center;'> <span class='mathjax-inline'>\(x_i\)</span> </td><td class='td00' id='TBL-4-2-2' style='white-space:nowrap; text-align:center;'> 3.8 </td><td class='td00' id='TBL-4-2-3' style='white-space:nowrap; text-align:center;'> 4.0 </td><td class='td00' id='TBL-4-2-4' style='white-space:nowrap; text-align:center;'> 4.1 </td><td class='td00' id='TBL-4-2-5' style='white-space:nowrap; text-align:center;'> 4.4 </td><td class='td00' id='TBL-4-2-6' style='white-space:nowrap; text-align:center;'><span class='cmbx-10x-x-109'>4.5 </span></td><td class='td00' id='TBL-4-2-7' style='white-space:nowrap; text-align:center;'><span class='cmbx-10x-x-109'>4.6 </span></td><td class='td00' id='TBL-4-2-8' style='white-space:nowrap; text-align:center;'> 4.6 </td><td class='td00' id='TBL-4-2-9' style='white-space:nowrap; text-align:center;'> 4.6 </td><td class='td00' id='TBL-4-2-10' style='white-space:nowrap; text-align:center;'> 4.8 </td><td class='td00' id='TBL-4-2-11' style='white-space:nowrap; text-align:center;'> 5.0 </td><td class='td00' id='TBL-4-2-12' style='white-space:nowrap; text-align:center;'>5.2 </td><td class='td00' id='TBL-4-2-13' style='white-space:nowrap; text-align:center;'>5.2 </td><td class='td00' id='TBL-4-2-14' style='white-space:nowrap; text-align:center;'>5.3 </td><td class='td00' id='TBL-4-2-15' style='white-space:nowrap; text-align:center;'>5.4 </td><td class='td00' id='TBL-4-2-16' style='white-space:nowrap; text-align:center;'><span class='cmbx-10x-x-109'>5.5</span></td><td class='td00' id='TBL-4-2-17' style='white-space:nowrap; text-align:center;'><span class='cmbx-10x-x-109'>5.6 </span></td><td class='td00' id='TBL-4-2-18' style='white-space:nowrap; text-align:center;'>5.6 </td><td class='td00' id='TBL-4-2-19' style='white-space:nowrap; text-align:center;'>5.7 </td><td class='td00' id='TBL-4-2-20' style='white-space:nowrap; text-align:center;'>5.9 </td><td class='td00' id='TBL-4-2-21' style='white-space:nowrap; text-align:center;'>6.2</td>
+</tr><tr id='TBL-4-3-' style='vertical-align:baseline;'><td class='td10' id='TBL-4-3-1' style='white-space:nowrap; text-align:center;'>    <span class='mathjax-inline'>\(x_i-\mbox {med}(x)\)</span>   </td><td class='td00' id='TBL-4-3-2' style='white-space:nowrap; text-align:center;'>-1.3 </td><td class='td00' id='TBL-4-3-3' style='white-space:nowrap; text-align:center;'>-1.1 </td><td class='td00' id='TBL-4-3-4' style='white-space:nowrap; text-align:center;'>-1.0 </td><td class='td00' id='TBL-4-3-5' style='white-space:nowrap; text-align:center;'>-0.7 </td><td class='td00' id='TBL-4-3-6' style='white-space:nowrap; text-align:center;'>-0.6</td><td class='td00' id='TBL-4-3-7' style='white-space:nowrap; text-align:center;'>-0.5 </td><td class='td00' id='TBL-4-3-8' style='white-space:nowrap; text-align:center;'>-0.5 </td><td class='td00' id='TBL-4-3-9' style='white-space:nowrap; text-align:center;'>-0.5 </td><td class='td00' id='TBL-4-3-10' style='white-space:nowrap; text-align:center;'>-0.3 </td><td class='td00' id='TBL-4-3-11' style='white-space:nowrap; text-align:center;'>-0.1</td><td class='td00' id='TBL-4-3-12' style='white-space:nowrap; text-align:center;'>0.1 </td><td class='td00' id='TBL-4-3-13' style='white-space:nowrap; text-align:center;'>0.1 </td><td class='td00' id='TBL-4-3-14' style='white-space:nowrap; text-align:center;'>0.2 </td><td class='td00' id='TBL-4-3-15' style='white-space:nowrap; text-align:center;'>0.3 </td><td class='td00' id='TBL-4-3-16' style='white-space:nowrap; text-align:center;'>0.4 </td><td class='td00' id='TBL-4-3-17' style='white-space:nowrap; text-align:center;'>0.5 </td><td class='td00' id='TBL-4-3-18' style='white-space:nowrap; text-align:center;'>0.5 </td><td class='td00' id='TBL-4-3-19' style='white-space:nowrap; text-align:center;'>0.6 </td><td class='td00' id='TBL-4-3-20' style='white-space:nowrap; text-align:center;'>0.8 </td><td class='td00' id='TBL-4-3-21' style='white-space:nowrap; text-align:center;'>1.1</td>
+</tr><tr id='TBL-4-4-' style='vertical-align:baseline;'><td class='td10' id='TBL-4-4-1' style='white-space:nowrap; text-align:center;'>    <span class='mathjax-inline'>\(|x_i-\mbox {med}(x)|\)</span>   </td><td class='td00' id='TBL-4-4-2' style='white-space:nowrap; text-align:center;'> 1.3  </td><td class='td00' id='TBL-4-4-3' style='white-space:nowrap; text-align:center;'> 1.1  </td><td class='td00' id='TBL-4-4-4' style='white-space:nowrap; text-align:center;'> 1.0  </td><td class='td00' id='TBL-4-4-5' style='white-space:nowrap; text-align:center;'> 0.7  </td><td class='td00' id='TBL-4-4-6' style='white-space:nowrap; text-align:center;'> 0.6 </td><td class='td00' id='TBL-4-4-7' style='white-space:nowrap; text-align:center;'> 0.5  </td><td class='td00' id='TBL-4-4-8' style='white-space:nowrap; text-align:center;'> 0.5  </td><td class='td00' id='TBL-4-4-9' style='white-space:nowrap; text-align:center;'> 0.5  </td><td class='td00' id='TBL-4-4-10' style='white-space:nowrap; text-align:center;'> 0.3  </td><td class='td00' id='TBL-4-4-11' style='white-space:nowrap; text-align:center;'> 0.1 </td><td class='td00' id='TBL-4-4-12' style='white-space:nowrap; text-align:center;'>0.1 </td><td class='td00' id='TBL-4-4-13' style='white-space:nowrap; text-align:center;'>0.1 </td><td class='td00' id='TBL-4-4-14' style='white-space:nowrap; text-align:center;'>0.2 </td><td class='td00' id='TBL-4-4-15' style='white-space:nowrap; text-align:center;'>0.3 </td><td class='td00' id='TBL-4-4-16' style='white-space:nowrap; text-align:center;'>0.4 </td><td class='td00' id='TBL-4-4-17' style='white-space:nowrap; text-align:center;'>0.5 </td><td class='td00' id='TBL-4-4-18' style='white-space:nowrap; text-align:center;'>0.5 </td><td class='td00' id='TBL-4-4-19' style='white-space:nowrap; text-align:center;'>0.6 </td><td class='td00' id='TBL-4-4-20' style='white-space:nowrap; text-align:center;'>0.8 </td><td class='td00' id='TBL-4-4-21' style='white-space:nowrap; text-align:center;'>1.1</td>
+</tr><tr id='TBL-4-5-' style='vertical-align:baseline;'><td class='td10' id='TBL-4-5-1' style='white-space:nowrap; text-align:center;'> sorted</td><td class='td00' id='TBL-4-5-2' style='white-space:nowrap; text-align:center;'> 0.1  </td><td class='td00' id='TBL-4-5-3' style='white-space:nowrap; text-align:center;'> 0.1  </td><td class='td00' id='TBL-4-5-4' style='white-space:nowrap; text-align:center;'> 0.1  </td><td class='td00' id='TBL-4-5-5' style='white-space:nowrap; text-align:center;'> 0.2  </td><td class='td00' id='TBL-4-5-6' style='white-space:nowrap; text-align:center;'> 0.3 </td><td class='td00' id='TBL-4-5-7' style='white-space:nowrap; text-align:center;'> 0.3  </td><td class='td00' id='TBL-4-5-8' style='white-space:nowrap; text-align:center;'> 0.4  </td><td class='td00' id='TBL-4-5-9' style='white-space:nowrap; text-align:center;'> 0.5  </td><td class='td00' id='TBL-4-5-10' style='white-space:nowrap; text-align:center;'> 0.5  </td><td class='td00' id='TBL-4-5-11' style='white-space:nowrap; text-align:center;'><span class='cmbx-10x-x-109'>0.5</span></td><td class='td00' id='TBL-4-5-12' style='white-space:nowrap; text-align:center;'><span class='cmbx-10x-x-109'>0.5 </span></td><td class='td00' id='TBL-4-5-13' style='white-space:nowrap; text-align:center;'>0.5 </td><td class='td00' id='TBL-4-5-14' style='white-space:nowrap; text-align:center;'>0.6 </td><td class='td00' id='TBL-4-5-15' style='white-space:nowrap; text-align:center;'>0.6 </td><td class='td00' id='TBL-4-5-16' style='white-space:nowrap; text-align:center;'>0.7 </td><td class='td00' id='TBL-4-5-17' style='white-space:nowrap; text-align:center;'>0.8 </td><td class='td00' id='TBL-4-5-18' style='white-space:nowrap; text-align:center;'>1.0 </td><td class='td00' id='TBL-4-5-19' style='white-space:nowrap; text-align:center;'>1.1 </td><td class='td00' id='TBL-4-5-20' style='white-space:nowrap; text-align:center;'>1.1 </td><td class='td00' id='TBL-4-5-21' style='white-space:nowrap; text-align:center;'>1.3</td></tr></table></div></div>
+<!-- l. 240 --><p class='indent'>   The MAD is given by the mean of the bold values on the final row of this table, yielding a value of
+MAD = 0.5.
+</p><!-- l. 243 --><p class='indent'>   The 25 and 75 percentiles are obtained by averaging the two pairs of bold faced numbers on the
+second row of the table. They are 4.55 and 5.55, respectively. Therefore, IQR = 5.55 - 4.55 = 1.00.
+Showing the same calculation on an ECDF:
+</p><!-- l. 248 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/IQRpH.svg' style='width:40%' />                               </div> <div class='minipage' id='ecdf-of-the-ph-data-with-indication-of-the-three-quantiles-namely-the-percentile-median-and-percentile-the-interquartile-range-iqr-is-defined-as-the-difference-between-the-and-percentiles-this-is-ph-unit-in-this-example-the-standard-deviation-and-median-absolute-deviation-are-sx-and-mad-ph-units-respectively'><a id='x5-12006r4'></a>
+<figcaption class='caption'><span class='id'>Figure 3.4: </span><span class='content'>ECDF of the pH data with indication of the
+three quantiles, namely the 25 percentile, median and 75
+percentile. The Interquartile Range (IQR) is defined as
+the difference between the 75 and 25 percentiles. This is
+1 pH unit in this example. The standard deviation and
+Median Absolute Deviation are <span class='mathjax-inline'>\(s[x] = 0.67\)</span> and MAD = 0.5 pH units,
+respectively.
+</span></figcaption><!-- tex4ht:label?: x5-12006r4  -->                                                                           </div>
+   
+   <h3 class='sectionHead' id='shape'><span class='titlemark'>3.3   </span> <a id='x5-130003.3'></a>Shape</h3>
+<!-- l. 263 --><p class='noindent'>The <span class='cmbx-10x-x-109'>skewness </span>of a distribution is defined as: </p><div class='mathjax-env mathjax-equation'>\begin{equation} \mbox {skew}(x) = \frac {1}{n \cdot s[x]^3}\sum \limits _{i=1}^{n}(x_i-\bar {x})^3 \label {eq:skew} \end{equation}</div><p><a id='x5-13001r5'></a>
+<!-- l. 269 --></p><p class='indent'>   To assess the meaning of this new summary statistic, let us plot the pH and Ca/Mg datasets
+alongside the age distribution of Covid-19 death rates (in deaths per 100,000 people) in the
+UK:
+</p><!-- l. 273 --><p class='noindent' id='a-the-frequency-distributions-of-the-ph-data-is-symmetric-and-is-characterised-by-a-near-zero-but-ever-so-slightly-negative-skewness-b-the-camg-measurements-are-positively-skewed-ie-they-heavily-lean-towards-small-values-with-a-heavy-tail-of-higher-values-c-finally-the-age-distribution-of-covid-death-rates-in-the-uk-for-the-year-is-negatively-skewed-old-people-are-much-more-likely-to-die-of-covid-than-young-people-'><img alt='PIC' class='graphics' src='../figures/skewness.svg' style='width:100%' /> <a id='x5-13002r5'></a>
+</p>
+<figcaption class='caption'><span class='id'>Figure 3.5: </span><span class='content'>a) the frequency distributions of the pH data is symmetric and is characterised by
+a near zero (but ever so slightly negative) skewness; b) the Ca/Mg measurements are positively
+skewed, i.e. they heavily lean towards small values with a heavy ‘tail’ of higher values; c) finally,
+the age distribution of Covid-19 death rates in the UK for the year 2020 is negatively skewed:
+old people are much more likely to die of covid than young people.
+</span></figcaption><!-- tex4ht:label?: x5-13002r5  -->
+   
+   <h3 class='sectionHead' id='boxandwhisker-plots'><span class='titlemark'>3.4   </span> <a id='x5-140003.4'></a>Box-and-whisker plots</h3>
+<!-- l. 286 --><p class='noindent'>A box-and-whisker plot is a compact way to jointly visualise the most important summary statistics in
+a dataset:
+</p><!-- l. 290 --><p class='indent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>a box is drawn from the first to the third quartile (i.e. from the 25 to the 75 percentile);
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>the median is marked by a line in the middle of the box;
+                                                                                       
+                                                                                       
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>two lines extend from the box towards the minimum and maximum value, ignoring outliers
+     (as defined next);
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>any points that fall more than 1.5 times the IQR below the first quartile, or more than 1.5
+     times the IQR above the third quartile are marked as outliers.</dd></dl>
+<!-- l. 300 --><p class='noindent'></p><div class='minipage'>
+<img alt='PIC' class='graphics' src='../figures/boxplot.svg' style='width:45%' />                                   </div> <div class='minipage' id='kde-top-and-boxandwhisker-plot-bottom-of-the-camg-data-the-width-of-the-box-marks-the-iqr-the-whiskers-extend-to-the-minimum-and-maximum-value-excluding-a-single-outlier-which-at-camg-is-more-than-iqr-larger-than-the-third-quartile-percentile-the-median-is-offset-towards-the-left-hand-side-of-the-box-indicating-the-positive-skewness-of-the-dataset'><a id='x5-14005r6'></a>
+<figcaption class='caption'><span class='id'>Figure 3.6:  </span><span class='content'>KDE  (top)  and  box-and-whisker  plot
+(bottom) of the Ca/Mg data. The width of the box
+marks the IQR. The whiskers extend to the minimum
+and maximum value, excluding a single outlier which,
+at Ca/Mg = 11, is more than 1.5 IQR larger than the
+third quartile (75 percentile). The median is offset
+towards the left hand side of the box, indicating the
+positive skewness of the dataset.
+</span></figcaption><!-- tex4ht:label?: x5-14005r6  -->                                                                     </div>
+                                                                                       
+                                                                                       
+   <!-- l. 1 --><div class='crosslinks'><p class='noindent'>[<a href='geostatsch4.html'>next</a>] [<a href='geostatsch2.html'>prev</a>] [<a href='geostatsch2.html#tailgeostatsch2.html'>prev-tail</a>] [<a href='geostatsch3.html'>front</a>] [<a href='index.html#geostatsch3.html'>up</a>] </p></div>
+<!-- l. 1 --><p class='indent'>   <a id='tailgeostatsch3.html'></a>  </p> 
+</body> 
+</html>

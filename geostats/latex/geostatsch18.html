@@ -1,0 +1,449 @@
+<!DOCTYPE html> 
+<html lang='en-US' xml:lang='en-US'> 
+<head><title>18 Exercises</title> 
+<meta charset='utf-8' /> 
+<meta content='TeX4ht (https://tug.org/tex4ht/)' name='generator' /> 
+<meta content='width=device-width,initial-scale=1' name='viewport' /> 
+<link href='geostats.css' rel='stylesheet' type='text/css' /> 
+<meta content='geostats.tex' name='src' /> 
+<script>window.MathJax = { tex: { packages: {"[+]": ["tagformat"]}, tags: "ams", tagformat: { number: function (n) { var chapter = parseInt(document.title); return isNaN(chapter) ? String(n) : chapter + "." + n; } }, macros: { gap: "\\hspace{4pt}", tgap: "\\hspace{1pt}" } } }</script> 
+<script async='async' id='MathJax-script' src='https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js' type='text/javascript'></script>  
+</head><body>
+   <!-- l. 1 --><div class='crosslinks'><p class='noindent'>[<a href='geostatsch19.html'>next</a>] [<a href='geostatsch17.html'>prev</a>] [<a href='geostatsch17.html#tailgeostatsch17.html'>prev-tail</a>] [<a href='#tailgeostatsch18.html'>tail</a>] [<a href='index.html#geostatsch18.html'>up</a>] </p></div>
+   <h2 class='chapterHead' id='exercises'><span class='titlemark'>Chapter 18</span><br /><a id='x20-10300018'></a>Exercises</h2>
+   
+   <h3 class='sectionHead' id='the-basics1'><span class='titlemark'>18.1   </span> <a id='x20-10400018.1'></a>The basics</h3>
+<!-- l. 8 --><p class='noindent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>Plot the sine and cosine functions from 0 to 2<span class='mathjax-inline'>\(\pi \)</span>.
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>Write a function to plot an ellipse: <div class='mathjax-block'>\[ \begin {cases} x = a\cos (\alpha )\cos (\beta ) - b\sin (\alpha )\sin (\beta )\\ y = a\sin (\alpha )\cos (\beta ) + b\cos (\alpha )\sin (\beta ) \end {cases} \mbox {where~}0 \leq \beta \leq 2\pi \]</div>
+     <!-- l. 19 --><p class='noindent'>and <span class='mathjax-inline'>\(\alpha \)</span> is the rotation angle of the ellipse.
+     </p></dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>Write a function that takes two numbers as input and tells the user whether these are
+     multiples of each other or not.
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>Write a function to print the following number triangle:
+     <!-- l. 26 --><p class='noindent'>1<br class='newline' />2 2<br class='newline' />3 3 3<br class='newline' />4 4 4 4<br class='newline' />5 5 5 5 5<br class='newline' /><span class='mathjax-inline'>\(\vdots \)</span>
+     </p><!-- l. 33 --><p class='noindent'>down to any value <span class='mathjax-inline'>\(n\)</span>
+</p>
+     </dd></dl>
+   
+   <h3 class='sectionHead' id='plotting-data2'><span class='titlemark'>18.2   </span> <a id='x20-10500018.2'></a>Plotting data</h3>
+<!-- l. 41 --><p class='noindent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>Using <span class='cmtt-10x-x-109'>geostats</span>’ <span class='cmtt-10x-x-109'>countQuakes </span>function (section <a href='geostatsch17.html#the-basics'>17.1<!-- tex4ht:ref: sec:R-basics  --></a>.<a href='geostatsch17.html#x19-8724913'>13<!-- tex4ht:ref: it:geostats  --></a>), plot the declustered earthquakes
+     of magnitude 4.5 and greater from 2000 to 2016 as a bar plot, and as a histogram.
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'><a id='x20-1050022'></a> Generate two samples (<span class='mathjax-inline'>\(A\)</span> and <span class='mathjax-inline'>\(B\)</span>, say) of 100 random numbers between 0 and 1; calculate the
+     ratios <span class='mathjax-inline'>\(A/B\)</span> and <span class='mathjax-inline'>\(B/A\)</span>; and create a <span class='mathjax-inline'>\({2}\times {2}\)</span> figure with KDEs and rug plots of <span class='mathjax-inline'>\(A/B\)</span>, <span class='mathjax-inline'>\(B/A\)</span>, <span class='mathjax-inline'>\(\ln (A/B)\)</span> and <span class='mathjax-inline'>\(\ln (B/A)\)</span>.
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'><a id='x20-1050033'></a> Create a bivariate (<span class='mathjax-inline'>\(x\)</span>, <span class='mathjax-inline'>\(y\)</span>) dataset of 1000 random uniform numbers where <span class='mathjax-inline'>\(-1\leq {x}\leq {+1}\)</span> and <span class='mathjax-inline'>\(2\leq {y}\leq {22}\)</span>. Construct
+     a 2-dimensional KDE for these data.
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>Plot the ECDFs of the <span class='mathjax-inline'>\(x\)</span> and <span class='mathjax-inline'>\(y\)</span> values of the previous exercise. What fraction of the <span class='mathjax-inline'>\(x\)</span>-values
+     is less than 0? What fraction of the <span class='mathjax-inline'>\(y\)</span>-values is less than 7? And less than 17?
+     </dd></dl>
+                                                                                       
+                                                                                       
+   
+   <h3 class='sectionHead' id='summary-statistics2'><span class='titlemark'>18.3   </span> <a id='x20-10600018.3'></a>Summary statistics</h3>
+<!-- l. 66 --><p class='noindent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>Calculate the means and variances of the Anscombe quartet, and store them in a <span class='mathjax-inline'>\({2}\times {8}\)</span> matrix.
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>Generate <span class='mathjax-inline'>\(n=10\)</span> random numbers between 0 and 1. Calculate their mean. Repeat 100 times and
+     store the mean values in a 100-element vector. Compute the mean and standard deviation
+     of this vector. Repeat for <span class='mathjax-inline'>\(n=100, 1000\)</span> and <span class='mathjax-inline'>\(10000\)</span>.
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>Generate 1000 random numbers between 0 and 200. Count the number of values that are
+     less than 1. Repeat 500 times to fill a vector of counts. Compute the mean and variance
+     of this vector.
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>Generate two samples (<span class='mathjax-inline'>\(A\)</span> and <span class='mathjax-inline'>\(B\)</span>) of 100 random numbers between 0 and 1, and calculate their
+     logratio <span class='mathjax-inline'>\(\ln (A/B)\)</span>. Repeat 10 times and visualise the results as a box plot.
+     </dd></dl>
+   
+   <h3 class='sectionHead' id='probability2'><span class='titlemark'>18.4   </span> <a id='x20-10700018.4'></a>Probability</h3>
+<!-- l. 89 --><p class='noindent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>The International Geo Sample Number (IGSN) is an alphanumeric code that is used to
+     identify geological rock specimens in the scientific literature. It consists of one to five letters
+     to identify the owner of the sample, followed by four characters (letters or numbers) to
+     identify the sample itself. Examples are PVERM1234 and UCL001B. How many samples
+     can each owner register? How many possible IGSNs are there in total?
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>20 students are taking part in a mapping exercise. How many ways are there to divide
+     them into 4 distinct groups of 5?
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>A thoroughly mixed conglomerate contains 30% andesite clasts, 20% basalt clasts, and
+     50% carbonate clasts. How many randomly selected clasts do we need to pick to be 95%
+     certain that we have collected at least one clast of each lithology?
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>95% of iron ore deposits are characterised by magnetic anomalies, and so are 98% of
+     chromium deposits and 1% of other rocks. 0.1% of all rocks contain iron ore, and 0.05%
+     of rocks contain chromium ore. Suppose that we have found a magnetic anomaly. What is
+     the probability that this is caused by an ore deposit?
+     </dd></dl>
+   
+                                                                                       
+                                                                                       
+   <h3 class='sectionHead' id='the-binomial-distribution2'><span class='titlemark'>18.5   </span> <a id='x20-10800018.5'></a>The binomial distribution</h3>
+<!-- l. 118 --><p class='noindent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>In palynology, the ratio of arboreal to non-arboreal pollen is widely used as an index
+     of landscape openness. This ratio is estimated by counting a representative number of
+     randomly selected pollen from a soil sample. Suppose that we have counted 20 pollen and
+     counted the number of arboreal or non-arboreal species among them. Further suppose that
+     the true arboreal/non-arboreal pollen ratio in the soil is 4. What is probability that the
+     arboreal/non-arboreal ratio of the 20 <span class='cmti-10x-x-109'>counts </span>is 9 or greater?
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>We believe that 50% of all dinosaur fossils are female (and 50% are male). A bone bed
+     contains 50 dinosaur fossils among which 32 are female (and 18 are male). Do we have
+     enough evidence to prove that the proportion of males and females is different? Do our
+     data support the notion that females are more common than males?
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>Draw 50 random numbers from a binomial distribution with <span class='mathjax-inline'>\(p=0.2\)</span> and <span class='mathjax-inline'>\(n=100\)</span>. For each of these values,
+     perform a two-sided test against the null hypothesis that <span class='mathjax-inline'>\(p=0.2\)</span>. Do all the values pass the test?
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>Given <span class='mathjax-inline'>\(A=12\)</span> arboreal pollen and <span class='mathjax-inline'>\(N=8\)</span> non-arboreal pollen, compute a 95% confidence interval for
+     the <span class='mathjax-inline'>\(A/N\)</span>-ratio of the soil.
+     </dd></dl>
+   
+   <h3 class='sectionHead' id='the-poisson-distribution2'><span class='titlemark'>18.6   </span> <a id='x20-10900018.6'></a>The Poisson distribution</h3>
+<!-- l. 149 --><p class='noindent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>On average a magnitude <span class='mathjax-inline'>\(\geq {9}\)</span> earthquake occurs once every 13.5 years. What is the probability
+     that two such earthquakes will happen next year? What is the probability that none will
+     happen in the next century?
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>The fission track method is a geochronological technique that is based on the spontaneous
+     fission of <sup class='textsuperscript'><span class='cmr-10'>238</span></sup>U in accessory minerals such as apatite. Spontaneous fission occurs with a
+     probability of <span class='mathjax-inline'>\(8.46\times {10}^{-17}\)</span> per atom of <sup class='textsuperscript'><span class='cmr-10'>238</span></sup>U per year. This is known as the decay constant. Suppose
+     that a 1 million year old apatite crystal contains 1 pmol of <sup class='textsuperscript'><span class='cmr-10'>238</span></sup>U (<span class='mathjax-inline'>\(=6.022\times {10}^{11}\)</span> atoms). What is the
+     probability that it contains 50 or fewer fission tracks? What is the probability that it
+     contains 41 to 60 tracks?
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>The Orange River in South Africa is famous for its alluvial diamonds. In order for mining
+     operations to be profitable, placer deposits must contain at least 2 diamonds per tonne. A
+     diamond mining company has sieved 10 tonnes of sand and found 12 diamonds. Assuming
+     that  the  diamonds  are  randomly  distributed  in  the  sand,  should  the  company  cease
+     operations? Or would it be premature to do so and should they acquire some more data
+     first?
+                                                                                       
+                                                                                       
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>At  another  site,  a  preliminary  mining  survey  has  yielded  30  diamonds  in  10  tonnes.
+     Construct a 95% confidence interval for the diamond yield in this deposit.
+     </dd></dl>
+   
+   <h3 class='sectionHead' id='the-normal-distribution2'><span class='titlemark'>18.7   </span> <a id='x20-11000018.7'></a>The normal distribution</h3>
+<!-- l. 183 --><p class='noindent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>Generate 100 random numbers from a Poisson distribution with <span class='mathjax-inline'>\(\lambda =1.2\)</span> and take their sum.
+     Repeat this 200 times and plot the results as a histogram. Calculate the mean and the
+     standard deviation of this synthetic dataset. What percentage of the values falls within
+     two standard deviations from the mean?
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>The <img alt='PIC' class='graphics' src='../figures/e.svg' style='width:1.7%' />-symbol on packaging guarantees consumers that they receive at least the amount
+     of product that they paid for. For example, 0.75 L <img alt='PIC' class='graphics' src='../figures/e.svg' style='width:1.7%' /> means that at most 1.5% of the
+     containers with this label are allowed to contain less than 0.75 L of fluid. Suppose that the
+     amount of wine that is dispensed by a bottle filling machine follows a normal distribution
+     with a standard deviation of 2 ml. On average, by how much do we have to overfill the
+     bottles to ensure that our wine receives the <img alt='PIC' class='graphics' src='../figures/e.svg' style='width:1.7%' />-label? Work out the solution by hand
+     using Table <a href='geostatsch20.html#upper-quantiles-of-the-standard-normal-distribution-lower-quantiles-are-the-negative-equivalents-of-these-values-for-reasons-of-symmetry'>20.1<!-- tex4ht:ref: tab:normal  --></a>.
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>The height of men follows a normal distribution with a mean of 175 cm and a standard
+     deviation of 7.7 cm. The height of women follows a normal distribution with a mean of
+     160 cm and the same standard deviation. Using Table <a href='geostatsch20.html#upper-quantiles-of-the-standard-normal-distribution-lower-quantiles-are-the-negative-equivalents-of-these-values-for-reasons-of-symmetry'>20.1<!-- tex4ht:ref: tab:normal  --></a>, determine the approximate
+     percentage of men who are shorter than the tallest 10% of women.
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>Using a normal approximation to the Poisson distribution, calculate the probability of <span class='mathjax-inline'>\(k&lt;{62}\)</span>
+     when <span class='mathjax-inline'>\(\lambda =64\)</span>.
+     </dd><dt class='enumerate-enumitem'>
+   5. </dt><dd class='enumerate-enumitem'>Consider two bivariate normal distributions with mean vectors <span class='mathjax-inline'>\(\mu _X\)</span> and <span class='mathjax-inline'>\(\mu _Y\)</span>, and covariance
+     matrices <span class='mathjax-inline'>\(\Sigma _X\)</span> and <span class='mathjax-inline'>\(\Sigma _Y\)</span>, respectively: <div class='mathjax-block'>\[ \mu _X = \left [ \begin {array}{c} 1\\ 2 \end {array} \right ]\mbox {,~} \Sigma _X = \left [ \begin {array}{cc} 1 &amp; -1\\ -1 &amp; 3 \end {array} \right ]\mbox {,~} \mu _Y = \left [ \begin {array}{c} 3\\ 4 \end {array} \right ]\mbox {~and~} \Sigma _Y = \left [ \begin {array}{cc} 2 &amp; 2\\ 2 &amp; 7 \end {array} \right ] \]</div>
+     <!-- l. 246 --><p class='noindent'>Which outcome is most likely: </p><div class='mathjax-block'>\[ X = \left [ \begin {array}{c} 2\\ 1 \end {array} \right ]\mbox {~or~} Y = \left [ \begin {array}{c} 5\\ 7 \end {array} \right ]\mbox {?} \]</div>
+     </dd></dl>
+   
+   <h3 class='sectionHead' id='error-propagation2'><span class='titlemark'>18.8   </span> <a id='x20-11100018.8'></a>Error propagation</h3>
+<!-- l. 269 --><p class='noindent'>In the following questions, the uncertainties are assumed to be independent (i.e. covariances are
+zero).
+</p><!-- l. 273 --><p class='indent'>
+                                                                                       
+                                                                                       
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>The height difference between Ordnance Survey benchmark A and a second point B is
+     <span class='mathjax-inline'>\(25\pm 0.25\)</span> m, and the height difference between B and a third point C is <span class='mathjax-inline'>\(50\pm 0.5\)</span> m. Calculate the height
+     difference between A and C and propagate its uncertainty.
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>Consider the following two rock specimens:
+     <div class='tabular'> <table class='tabular' id='TBL-81'><colgroup id='TBL-81-1g'><col id='TBL-81-1' /><col id='TBL-81-2' /><col id='TBL-81-3' /><col id='TBL-81-4' /><col id='TBL-81-5' /></colgroup><tr id='TBL-81-1-' style='vertical-align:baseline;'><td class='td11' id='TBL-81-1-1' style='white-space:nowrap; text-align:center;'> specimen  </td><td class='td11' id='TBL-81-1-2' style='white-space:nowrap; text-align:center;'> mass (g)  </td><td class='td11' id='TBL-81-1-3' style='white-space:nowrap; text-align:center;'> <span class='mathjax-inline'>\(\sigma \)</span>(mass)  </td><td class='td11' id='TBL-81-1-4' style='white-space:nowrap; text-align:center;'> volume (cm<span class='mathjax-inline'>\(^3\)</span>)  </td><td class='td11' id='TBL-81-1-5' style='white-space:nowrap; text-align:center;'> <span class='mathjax-inline'>\(\sigma \)</span>(volume)  </td>
+</tr><tr class='hline'><td></td><td></td><td></td><td></td><td></td></tr><tr id='TBL-81-2-' style='vertical-align:baseline;'><td class='td11' id='TBL-81-2-1' style='white-space:nowrap; text-align:center;'>    A       </td><td class='td11' id='TBL-81-2-2' style='white-space:nowrap; text-align:center;'>   105     </td><td class='td11' id='TBL-81-2-3' style='white-space:nowrap; text-align:center;'>   2     </td><td class='td11' id='TBL-81-2-4' style='white-space:nowrap; text-align:center;'>     36        </td><td class='td11' id='TBL-81-2-5' style='white-space:nowrap; text-align:center;'>   0.15     </td></tr><tr id='TBL-81-3-' style='vertical-align:baseline;'><td class='td11' id='TBL-81-3-1' style='white-space:nowrap; text-align:center;'> B </td> <td class='td11' id='TBL-81-3-2' style='white-space:nowrap; text-align:center;'> 30 </td> <td class='td11' id='TBL-81-3-3' style='white-space:nowrap; text-align:center;'> 2.5 </td> <td class='td11' id='TBL-81-3-4' style='white-space:nowrap; text-align:center;'> 10 </td> <td class='td11' id='TBL-81-3-5' style='white-space:nowrap; text-align:center;'> 0.4</td>
+</tr></table>                                                                                                                             </div>
+     <!-- l. 289 --><p class='indent'>
+          </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+      (a) </dt><dd class='enumerate-enumitem'>Compute the densities of rocks A and B.
+          </dd><dt class='enumerate-enumitem'>
+      (b) </dt><dd class='enumerate-enumitem'>Propagate their respective uncertainties.
+          </dd><dt class='enumerate-enumitem'>
+      (c) </dt><dd class='enumerate-enumitem'>Construct approximate 95% confidence intervals for the two densities.
+          </dd><dt class='enumerate-enumitem'>
+      (d) </dt><dd class='enumerate-enumitem'>Is there a significant difference in density between samples A and B?</dd></dl>
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>Sand may contain a variety of minerals with different densities. For example, zircon has a density
+     of <span class='mathjax-inline'>\(\rho _z=4.85\pm 0.10\)</span> g/cm<sup class='textsuperscript'><span class='cmr-10'>3</span></sup> (1<span class='mathjax-inline'>\(\sigma \)</span>), whereas quartz has a density of <span class='mathjax-inline'>\(\rho _q=2.65\pm 0.05\)</span> g/cm<sup class='textsuperscript'><span class='cmr-10'>3</span></sup> (1<span class='mathjax-inline'>\(\sigma \)</span>). The settling velocity of sand grains in
+     water depends on two factors: density and grain size. Dense grains settle more quickly than light
+     ones, and large grains settle more quickly than small ones. When a balance is reached between these
+     two factors, small zircons settle at the same rate as large quartz grains. This results in a <span class='cmti-10x-x-109'>size shift</span>
+     (<span class='mathjax-inline'>\(SS\)</span>)<span class='footnote-mark'><a href='#fn1x341' id='fn1x341-bk'><sup class='textsuperscript'>1</sup></a></span><a id='x20-111008f1'></a>
+     between zircon and quartz in beach and river sands, which can be predicted from their respective
+     densities: <div class='mathjax-block'>\[ SS = \frac {1}{0.69}\ln \left (\frac {\rho _z-1}{\rho _q-1}\right ) \]</div>
+     <!-- l. 313 --><p class='noindent'>Calculate <span class='mathjax-inline'>\(SS\)</span> and propagate its uncertainty.
+     </p></dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>We measured the following <sup class='textsuperscript'><span class='cmr-10'>40</span></sup>K and <sup class='textsuperscript'><span class='cmr-10'>40</span></sup>Ar concentrations:
+     <div class='center'>
+<!-- l. 317 --><p class='noindent'>
+</p>
+<div class='tabular'> <table class='tabular' id='TBL-82'><colgroup id='TBL-82-1g'><col id='TBL-82-1' /></colgroup><colgroup id='TBL-82-2g'><col id='TBL-82-2' /><col id='TBL-82-3' /><col id='TBL-82-4' /><col id='TBL-82-5' /><col id='TBL-82-6' /><col id='TBL-82-7' /></colgroup><tr id='TBL-82-1-' style='vertical-align:baseline;'><td class='td11' id='TBL-82-1-1' style='white-space:nowrap; text-align:center;'> <sup class='textsuperscript'><span class='cmr-10'>40</span></sup>K (<span class='mathjax-inline'>\(\times \)</span>10<span class='mathjax-inline'>\(^{-10}\)</span> mol/g)  </td><td class='td11' id='TBL-82-1-2' style='white-space:nowrap; text-align:center;'> 2,093  </td><td class='td11' id='TBL-82-1-3' style='white-space:nowrap; text-align:center;'> 2,105  </td><td class='td11' id='TBL-82-1-4' style='white-space:nowrap; text-align:center;'> 2,055  </td><td class='td11' id='TBL-82-1-5' style='white-space:nowrap; text-align:center;'> 2,099  </td><td class='td11' id='TBL-82-1-6' style='white-space:nowrap; text-align:center;'> 2,030  </td><td class='td11' id='TBL-82-1-7' style='white-space:nowrap; text-align:center;'>        </td>
+</tr><tr id='TBL-82-2-' style='vertical-align:baseline;'><td class='td11' id='TBL-82-2-1' style='white-space:nowrap; text-align:center;'> <sup class='textsuperscript'><span class='cmr-10'>40</span></sup>Ar (<span class='mathjax-inline'>\(\times \)</span>10<span class='mathjax-inline'>\(^{-10}\)</span> mol/g)  </td><td class='td11' id='TBL-82-2-2' style='white-space:nowrap; text-align:center;'> 6.015  </td><td class='td11' id='TBL-82-2-3' style='white-space:nowrap; text-align:center;'> 6.010  </td><td class='td11' id='TBL-82-2-4' style='white-space:nowrap; text-align:center;'> 6.030  </td><td class='td11' id='TBL-82-2-5' style='white-space:nowrap; text-align:center;'> 6.005  </td><td class='td11' id='TBL-82-2-6' style='white-space:nowrap; text-align:center;'> 6.020  </td><td class='td11' id='TBL-82-2-7' style='white-space:nowrap; text-align:center;'> 6.018  </td>
+</tr></table>                                                                                       </div></div>
+  <!-- l. 324 --><p class='noindent'>
+          </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+      (a) </dt><dd class='enumerate-enumitem'>Calculate the mean <span class='mathjax-inline'>\(^{40}\)</span>K and <span class='mathjax-inline'>\(^{40}\)</span>Ar concentrations.
+          </dd><dt class='enumerate-enumitem'>
+      (b) </dt><dd class='enumerate-enumitem'>Calculate the standard error of these means.
+          </dd><dt class='enumerate-enumitem'>
+      (c) </dt><dd class='enumerate-enumitem'>Estimate the <span class='mathjax-inline'>\(^{40}\)</span>Ar/<span class='mathjax-inline'>\(^{40}\)</span>K-ratio and its standard error.
+          </dd><dt class='enumerate-enumitem'>
+      (d) </dt><dd class='enumerate-enumitem'>The age equation for the <span class='mathjax-inline'>\(^{40}\)</span>K-<span class='mathjax-inline'>\(^{40}\)</span>Ar method is as follows: <div class='mathjax-block'>\[ t = \frac {1}{\lambda } \ln \left [ 1 + \frac {\lambda }{\lambda _e} \left (\frac {^{40}Ar }{^{40}K}\right ) \right ] \]</div>
+          <!-- l. 333 --><p class='noindent'>with <span class='mathjax-inline'>\(\lambda \)</span> = 5.543 <span class='mathjax-inline'>\(\times \)</span> 10<span class='mathjax-inline'>\(^{-4}\)</span> Myr<span class='mathjax-inline'>\(^{-1}\)</span> and <span class='mathjax-inline'>\(\lambda /\lambda _e\)</span> = 9.3284. Calculate the age and its standard error.</p></dd></dl>
+                                                                                       
+                                                                                       
+     </dd></dl>
+   
+   <h3 class='sectionHead' id='comparing-distributions2'><span class='titlemark'>18.9   </span> <a id='x20-11200018.9'></a>Comparing distributions</h3>
+<!-- l. 343 --><p class='noindent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'><a id='x20-1120011'></a> We have measured the contents of five randomly selected bottles of wine: <div class='mathjax-block'>\[ 750.1, 750.4, 749.9, 750.3, 750.3 \]</div>
+     <!-- l. 351 --><p class='indent'>
+          </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+      (a) </dt><dd class='enumerate-enumitem'><a id='x20-1120021'></a> Can we conclude, at a 95% confidence level, that the mean volume exceeds 750 ml?
+          </dd><dt class='enumerate-enumitem'>
+      (b) </dt><dd class='enumerate-enumitem'><a id='x20-1120032'></a> Can we conclude that the mean volume is <span class='cmti-10x-x-109'>different </span>than 750 ml?
+          </dd><dt class='enumerate-enumitem'>
+      (c) </dt><dd class='enumerate-enumitem'>Compute a 95% confidence interval for the mean volume of the wine bottles.</dd></dl>
+     <!-- l. 359 --><p class='noindent'>Work the solutions out by hand using Table <a href='geostatsch20.html#upper-quantiles-of-the-tdistribution-with-df-degrees-of-freedom-lower-quantiles-are-the-negative-equivalents-of-these-values-for-reasons-of-symmetry'>20.2<!-- tex4ht:ref: tab:t  --></a> and check the results with <span class='cmtt-10x-x-109'>R</span>.
+     </p></dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'><span class='cmtt-10x-x-109'>geostats </span>contains a dataset with foraminifera counts for two surface sediments (A and B) from
+     the Atlantic Ocean:
+     <!-- l. 365 --><p class='noindent'>
+</p>
+     <pre class='fancyvrb' id='fancyvrb187'><a id='x20-112007r1'></a><span class='cmtt-10x-x-109'>&gt; data(forams,package='geostats')</span> 
+<a id='x20-112009r2'></a><span class='cmtt-10x-x-109'>&gt; forams</span> 
+<a id='x20-112011r3'></a><span class='cmtt-10x-x-109'>  uvula scitula quinqueloba pachyderma incompta glutinata bulloides</span> 
+<a id='x20-112013r4'></a><span class='cmtt-10x-x-109'>A     9       1          13         15       16        10        10</span> 
+<a id='x20-112015r5'></a><span class='cmtt-10x-x-109'>B    20      15          35         30       40        20        18</span></pre>
+     <!-- l. 373 --><p class='noindent'>Is there sufficient evidence that the two samples represent different ecosystems, i.e. that the
+     proportions of the different species in both samples is significantly different?
+     </p></dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>Using Table <a href='geostatsch20.html#quantiles-of-the-chisquare-distribution-with-df-degrees-of-freedom'>20.3<!-- tex4ht:ref: tab:chi2  --></a>, test if the following histogram is consistent with a uniform distribution:
+     <div class='tabular'> <table class='tabular' id='TBL-83'><colgroup id='TBL-83-1g'><col id='TBL-83-1' /></colgroup><colgroup id='TBL-83-2g'><col id='TBL-83-2' /><col id='TBL-83-3' /><col id='TBL-83-4' /><col id='TBL-83-5' /><col id='TBL-83-6' /></colgroup><tr id='TBL-83-1-' style='vertical-align:baseline;'><td class='td11' id='TBL-83-1-1' style='white-space:nowrap; text-align:center;'> count  </td> <td class='td11' id='TBL-83-1-2' style='white-space:nowrap; text-align:center;'>  20   </td><td class='td11' id='TBL-83-1-3' style='white-space:nowrap; text-align:center;'>  28    </td><td class='td11' id='TBL-83-1-4' style='white-space:nowrap; text-align:center;'>  16    </td><td class='td11' id='TBL-83-1-5' style='white-space:nowrap; text-align:center;'>  12    </td><td class='td11' id='TBL-83-1-6' style='white-space:nowrap; text-align:center;'>   24    </td></tr><tr id='TBL-83-2-' style='vertical-align:baseline;'><td class='td11' id='TBL-83-2-1' style='white-space:nowrap; text-align:center;'> bin </td> <td class='td11' id='TBL-83-2-2' style='white-space:nowrap; text-align:center;'> 0-20 </td> <td class='td11' id='TBL-83-2-3' style='white-space:nowrap; text-align:center;'> 20-40 </td> <td class='td11' id='TBL-83-2-4' style='white-space:nowrap; text-align:center;'> 40-60 </td> <td class='td11' id='TBL-83-2-5' style='white-space:nowrap; text-align:center;'> 60-80 </td> <td class='td11' id='TBL-83-2-6' style='white-space:nowrap; text-align:center;'> 80-100</td></tr></table>                                           </div>
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>A gemologist has ranked 15 diamonds in order of increasing quality. The diamonds belong to two
+     different categories: synthetic (‘S’) and natural (‘N’):
+     <div class='tabular'> <table class='tabular' id='TBL-84'><colgroup id='TBL-84-1g'><col id='TBL-84-1' /></colgroup><colgroup id='TBL-84-2g'><col id='TBL-84-2' /><col id='TBL-84-3' /><col id='TBL-84-4' /><col id='TBL-84-5' /><col id='TBL-84-6' /><col id='TBL-84-7' /><col id='TBL-84-8' /><col id='TBL-84-9' /><col id='TBL-84-10' /><col id='TBL-84-11' /><col id='TBL-84-12' /><col id='TBL-84-13' /><col id='TBL-84-14' /><col id='TBL-84-15' /><col id='TBL-84-16' /></colgroup><tr id='TBL-84-1-' style='vertical-align:baseline;'><td class='td00' id='TBL-84-1-1' style='white-space:nowrap; text-align:right;'> rank  </td> <td class='td00' id='TBL-84-1-2' style='white-space:nowrap; text-align:right;'>  1  </td><td class='td00' id='TBL-84-1-3' style='white-space:nowrap; text-align:right;'>2  </td><td class='td00' id='TBL-84-1-4' style='white-space:nowrap; text-align:right;'> 3  </td><td class='td00' id='TBL-84-1-5' style='white-space:nowrap; text-align:right;'> 4  </td><td class='td00' id='TBL-84-1-6' style='white-space:nowrap; text-align:right;'>5  </td><td class='td00' id='TBL-84-1-7' style='white-space:nowrap; text-align:right;'>6  </td><td class='td00' id='TBL-84-1-8' style='white-space:nowrap; text-align:right;'>7  </td><td class='td00' id='TBL-84-1-9' style='white-space:nowrap; text-align:right;'> 8  </td><td class='td00' id='TBL-84-1-10' style='white-space:nowrap; text-align:right;'> 9  </td><td class='td00' id='TBL-84-1-11' style='white-space:nowrap; text-align:right;'>10  </td><td class='td00' id='TBL-84-1-12' style='white-space:nowrap; text-align:right;'>11  </td><td class='td00' id='TBL-84-1-13' style='white-space:nowrap; text-align:right;'>12  </td><td class='td00' id='TBL-84-1-14' style='white-space:nowrap; text-align:right;'>13  </td><td class='td00' id='TBL-84-1-15' style='white-space:nowrap; text-align:right;'>14  </td><td class='td00' id='TBL-84-1-16' style='white-space:nowrap; text-align:right;'>15</td></tr><tr class='hline'><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr id='TBL-84-2-' style='vertical-align:baseline;'><td class='td00' id='TBL-84-2-1' style='white-space:nowrap; text-align:right;'>variety  </td> <td class='td00' id='TBL-84-2-2' style='white-space:nowrap; text-align:right;'> N  </td> <td class='td00' id='TBL-84-2-3' style='white-space:nowrap; text-align:right;'>S  </td> <td class='td00' id='TBL-84-2-4' style='white-space:nowrap; text-align:right;'>N  </td> <td class='td00' id='TBL-84-2-5' style='white-space:nowrap; text-align:right;'>N  </td> <td class='td00' id='TBL-84-2-6' style='white-space:nowrap; text-align:right;'>S  </td> <td class='td00' id='TBL-84-2-7' style='white-space:nowrap; text-align:right;'>S  </td> <td class='td00' id='TBL-84-2-8' style='white-space:nowrap; text-align:right;'>S  </td> <td class='td00' id='TBL-84-2-9' style='white-space:nowrap; text-align:right;'>N  </td> <td class='td00' id='TBL-84-2-10' style='white-space:nowrap; text-align:right;'>N  </td> <td class='td00' id='TBL-84-2-11' style='white-space:nowrap; text-align:right;'> N  </td> <td class='td00' id='TBL-84-2-12' style='white-space:nowrap; text-align:right;'> N  </td> <td class='td00' id='TBL-84-2-13' style='white-space:nowrap; text-align:right;'> S  </td> <td class='td00' id='TBL-84-2-14' style='white-space:nowrap; text-align:right;'> S  </td> <td class='td00' id='TBL-84-2-15' style='white-space:nowrap; text-align:right;'> S  </td> <td class='td00' id='TBL-84-2-16' style='white-space:nowrap; text-align:right;'> S</td>
+</tr></table>                                                                                                                                                </div>
+     <!-- l. 394 --><p class='noindent'>Using Table <a href='geostatsch20.html#lower-percentiles-upper-bounds-of-the-rejection-region-for-ie-the-largest-values-w-for-which-pw-w-of-wilcoxon-ranksum-distributions-for-different-sample-sizes-n-column-labels-and-n-row-labels-where-n-n'>20.4<!-- tex4ht:ref: tab:w0.025  --></a> or <a href='geostatsch20.html#lower-percentiles-upper-bounds-of-the-rejection-region-for-ie-the-largest-values-w-for-which-pw-w-of-wilcoxon-ranksum-distributions-for-sample-sizes-n-column-labels-and-n-row-labels-where-n-n'>20.5<!-- tex4ht:ref: tab:w0.05  --></a>, is there a statistically significant difference in quality between the two
+     diamond varieties at a 95% confidence level?
+     </p></dd><dt class='enumerate-enumitem'>
+   5. </dt><dd class='enumerate-enumitem'>Compare the following two samples, first with a t-test, then with a Wilcoxon test:
+     <div class='tabular'> <table class='tabular' id='TBL-85'><colgroup id='TBL-85-1g'><col id='TBL-85-1' /></colgroup><colgroup id='TBL-85-2g'><col id='TBL-85-2' /><col id='TBL-85-3' /><col id='TBL-85-4' /><col id='TBL-85-5' /><col id='TBL-85-6' /><col id='TBL-85-7' /><col id='TBL-85-8' /></colgroup><tr id='TBL-85-1-' style='vertical-align:baseline;'><td class='td11' id='TBL-85-1-1' style='white-space:nowrap; text-align:center;'> A  </td> <td class='td11' id='TBL-85-1-2' style='white-space:nowrap; text-align:center;'> 0  </td><td class='td11' id='TBL-85-1-3' style='white-space:nowrap; text-align:center;'> 2  </td><td class='td11' id='TBL-85-1-4' style='white-space:nowrap; text-align:center;'> 4  </td><td class='td11' id='TBL-85-1-5' style='white-space:nowrap; text-align:center;'> 6  </td><td class='td11' id='TBL-85-1-6' style='white-space:nowrap; text-align:center;'>  8  </td><td class='td11' id='TBL-85-1-7' style='white-space:nowrap; text-align:center;'>    </td><td class='td11' id='TBL-85-1-8' style='white-space:nowrap; text-align:center;'>    </td></tr><tr id='TBL-85-2-' style='vertical-align:baseline;'><td class='td11' id='TBL-85-2-1' style='white-space:nowrap; text-align:center;'> B </td> <td class='td11' id='TBL-85-2-2' style='white-space:nowrap; text-align:center;'> 3 </td> <td class='td11' id='TBL-85-2-3' style='white-space:nowrap; text-align:center;'> 5 </td> <td class='td11' id='TBL-85-2-4' style='white-space:nowrap; text-align:center;'> 7 </td> <td class='td11' id='TBL-85-2-5' style='white-space:nowrap; text-align:center;'> 9 </td> <td class='td11' id='TBL-85-2-6' style='white-space:nowrap; text-align:center;'> 11 </td> <td class='td11' id='TBL-85-2-7' style='white-space:nowrap; text-align:center;'> 13 </td> <td class='td11' id='TBL-85-2-8' style='white-space:nowrap; text-align:center;'> 15</td></tr></table>                                                       </div>
+     <!-- l. 406 --><p class='noindent'>Which of the two tests is more powerful?
+                                                                                       
+                                                                                       
+     </p></dd><dt class='enumerate-enumitem'>
+   6. </dt><dd class='enumerate-enumitem'>The <span class='cmtt-10x-x-109'>DZ </span>dataset in the <span class='cmtt-10x-x-109'>geostats </span>package contains a list of 13 detrital zircon U–Pb age
+     distributions. Calculate the Kolmogorov-Smirnov statistic for all possible pairs of samples. Which
+     two samples are the most similar? Which are the least similar? Show the resulting two pairs as
+     two Q-Q plots.
+     </dd></dl>
+   
+   <h3 class='sectionHead' id='regression2'><span class='titlemark'>18.10   </span> <a id='x20-11300018.10'></a>Regression</h3>
+<!-- l. 421 --><p class='noindent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'><span class='cmtt-10x-x-109'>trees </span>is one of  <span class='cmtt-10x-x-109'>R</span>’s built-in datasets. Have a look at it by typing <span class='cmtt-10x-x-109'>plot(trees) </span>at the
+     command prompt. Now calculate the correlation coefficients of all possible combinations
+     of variables. Which variables have the strongest correlation? Determine the corresponding
+     slope and intercept.
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'><span class='cmtt-10x-x-109'>geostats </span>contains a dataset called <span class='cmtt-10x-x-109'>worldpop</span>, which tallies the world’s population from
+     1750 until 2014. From 1960 onwards, the world population has been growing at a linear
+     rate. Fit a straight line through these values and extrapolate it to today. Then compare
+     your prediction with the value reported on  <a href='https://www.worldometers.info'><span class='cmtt-10x-x-109'>https://www.worldometers.info</span></a>.
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>Let  <span class='mathjax-inline'>\(x\)</span>,  <span class='mathjax-inline'>\(y\)</span>  and  <span class='mathjax-inline'>\(z\)</span>  be  three  independent  normally  distributed  sets  of  <span class='mathjax-inline'>\(n=100\)</span>  measurements  with
+     coefficients of variation <span class='mathjax-inline'>\(\sigma _x/\mu _x=0.05\)</span>, <span class='mathjax-inline'>\(\sigma _y/\mu _y=0.01\)</span> and <span class='mathjax-inline'>\(\sigma _z/\mu _z=0.1\)</span>, respectively. Form two new variables by taking the ratios <span class='mathjax-inline'>\(X=x/z\)</span>
+     and <span class='mathjax-inline'>\(Y=y/z\)</span>. What is the expected null correlation for <span class='mathjax-inline'>\(X\)</span> and <span class='mathjax-inline'>\(Y\)</span>? Compare with the actual value.
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>Consider the following three samples:
+     <div class='center'>
+<!-- l. 443 --><p class='noindent'>
+</p>
+<div class='tabular'> <table class='tabular' id='TBL-86'><colgroup id='TBL-86-1g'><col id='TBL-86-1' /><col id='TBL-86-2' /><col id='TBL-86-3' /><col id='TBL-86-4' /><col id='TBL-86-5' /><col id='TBL-86-6' /></colgroup><tr id='TBL-86-1-' style='vertical-align:baseline;'><td class='td11' id='TBL-86-1-1' style='white-space:nowrap; text-align:center;'> <span class='mathjax-inline'>\(i\)</span> </td><td class='td11' id='TBL-86-1-2' style='white-space:nowrap; text-align:center;'>  <span class='mathjax-inline'>\(x\)</span>  </td><td class='td11' id='TBL-86-1-3' style='white-space:nowrap; text-align:center;'>  <span class='mathjax-inline'>\(s[x]\)</span>  </td><td class='td11' id='TBL-86-1-4' style='white-space:nowrap; text-align:center;'>  <span class='mathjax-inline'>\(y\)</span>  </td><td class='td11' id='TBL-86-1-5' style='white-space:nowrap; text-align:center;'>  <span class='mathjax-inline'>\(s[y]\)</span>  </td><td class='td11' id='TBL-86-1-6' style='white-space:nowrap; text-align:center;'>   <span class='mathjax-inline'>\(cov[x_i,y_i]\)</span>   </td></tr><tr class='hline'><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr id='TBL-86-2-' style='vertical-align:baseline;'><td class='td11' id='TBL-86-2-1' style='white-space:nowrap; text-align:center;'> 1 </td><td class='td11' id='TBL-86-2-2' style='white-space:nowrap; text-align:center;'> 10 </td><td class='td11' id='TBL-86-2-3' style='white-space:nowrap; text-align:center;'> 1 </td><td class='td11' id='TBL-86-2-4' style='white-space:nowrap; text-align:center;'> 20 </td><td class='td11' id='TBL-86-2-5' style='white-space:nowrap; text-align:center;'> 1 </td><td class='td11' id='TBL-86-2-6' style='white-space:nowrap; text-align:center;'> 0.9</td>
+</tr><tr id='TBL-86-3-' style='vertical-align:baseline;'><td class='td11' id='TBL-86-3-1' style='white-space:nowrap; text-align:center;'> 2  </td><td class='td11' id='TBL-86-3-2' style='white-space:nowrap; text-align:center;'> 20  </td><td class='td11' id='TBL-86-3-3' style='white-space:nowrap; text-align:center;'> 1  </td><td class='td11' id='TBL-86-3-4' style='white-space:nowrap; text-align:center;'> 30  </td><td class='td11' id='TBL-86-3-5' style='white-space:nowrap; text-align:center;'> 1  </td><td class='td11' id='TBL-86-3-6' style='white-space:nowrap; text-align:center;'> 0.9  </td>
+</tr><tr id='TBL-86-4-' style='vertical-align:baseline;'><td class='td11' id='TBL-86-4-1' style='white-space:nowrap; text-align:center;'> 3  </td><td class='td11' id='TBL-86-4-2' style='white-space:nowrap; text-align:center;'> 28  </td><td class='td11' id='TBL-86-4-3' style='white-space:nowrap; text-align:center;'> 1  </td><td class='td11' id='TBL-86-4-4' style='white-space:nowrap; text-align:center;'> 42  </td><td class='td11' id='TBL-86-4-5' style='white-space:nowrap; text-align:center;'> 1  </td><td class='td11' id='TBL-86-4-6' style='white-space:nowrap; text-align:center;'> -0.9  </td>
+</tr></table>                                                                                       </div></div>
+     <!-- l. 453 --><p class='noindent'>Fit a straight line through the (<span class='mathjax-inline'>\(x_i, y_i\)</span>)-data, first ignoring the uncertainties (<span class='mathjax-inline'>\(s[x_i]\)</span>, <span class='mathjax-inline'>\(s[y_i]\)</span>, <span class='mathjax-inline'>\(cov[x_i,y_i]\)</span>), and then using error
+     weighted regression.
+</p>
+     </dd></dl>
+   
+   <h3 class='sectionHead' id='fractals-and-chaos2'><span class='titlemark'>18.11   </span> <a id='x20-11400018.11'></a>Fractals and chaos</h3>
+<!-- l. 463 --><p class='noindent'>
+                                                                                       
+                                                                                       
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>Plot the size-frequency distribution of North American rivers using <span class='cmtt-10x-x-109'>R</span>’s built-in <span class='cmtt-10x-x-109'>rivers</span>
+     dataset.
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>Use the <span class='cmtt-10x-x-109'>boxcount </span>function in <span class='cmtt-10x-x-109'>geostats </span>to count how many <span class='mathjax-inline'>\(4\times {4}\)</span> boxes are needed to cover all
+     the fractures in <span class='cmtt-10x-x-109'>geostats</span>’ <span class='cmtt-10x-x-109'>fractures </span>dataset. How many <span class='mathjax-inline'>\(8\times {8}\)</span> boxes are needed? Compute
+     the fractal dimension of the fracture pattern.
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>Using the last 50 years of the <span class='cmtt-10x-x-109'>geostats</span>’ <span class='cmtt-10x-x-109'>declustered </span>dataset, estimate the chance of
+     observing at least one magnitude <span class='mathjax-inline'>\(\geq \)</span>6 earthquake in the western United States next year.
+     Hint: use a combination of fractal and Poisson distributions.
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>Use <span class='cmtt-10x-x-109'>geostats</span>’ <span class='cmtt-10x-x-109'>pendulum </span>function to repeat the pendulum experiment of Section <a href='geostatsch11.html#chaos'>11.4<!-- tex4ht:ref: sec:chaos  --></a>. Try
+     different initial positions, velocities, numbers of magnets etc. See <span class='cmtt-10x-x-109'>?pendulum </span>for details.
+     </dd></dl>
+   
+   <h3 class='sectionHead' id='unsupervised-learning2'><span class='titlemark'>18.12   </span> <a id='x20-11500018.12'></a>Unsupervised learning</h3>
+<!-- l. 490 --><p class='noindent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>Visualise  <span class='cmtt-10x-x-109'>R</span>’s  built-in  <span class='cmtt-10x-x-109'>iris </span>dataset  as  a  PCA  biplot  and  interpret  the  results.  Hint:
+     remove the <span class='cmtt-10x-x-109'>Species </span>column from the <span class='cmtt-10x-x-109'>iris </span>data to get a matrix of four-dimensional data
+     (Section <a href='geostatsch17.html#unsupervised-learning1'>17.12<!-- tex4ht:ref: sec:R-unsupervised  --></a>.<a href='geostatsch17.html#x19-980495'>5<!-- tex4ht:ref: it:R-kmeans  --></a>).
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>Analyse the same <span class='cmtt-10x-x-109'>iris </span>data by MDS. Check if the results are consistent with the output
+     of the previous exercise.
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'><a id='x20-1150033'></a> The <span class='cmtt-10x-x-109'>kmeans </span>function of Section <a href='geostatsch17.html#unsupervised-learning1'>17.12<!-- tex4ht:ref: sec:R-unsupervised  --></a>.<a href='geostatsch17.html#x19-980495'>5<!-- tex4ht:ref: it:R-kmeans  --></a> returns a 9-element list. This list includes an
+     item called <span class='cmtt-10x-x-109'>withinss</span>, which contains the sum of squared distances of all the items in each
+     cluster to their respective centres, and another item called <span class='cmtt-10x-x-109'>tot.withinss</span>, which contains
+     the sum of the <span class='cmtt-10x-x-109'>withinss </span>values. Plot the value of <span class='cmtt-10x-x-109'>tot.withinss </span>against the number of
+     clusters (<span class='mathjax-inline'>\(k\)</span>) for the <span class='cmtt-10x-x-109'>iris </span>dataset, for <span class='mathjax-inline'>\(1\leq {k}\leq {10}\)</span>. The ‘elbow’ in this curve marks the optimal number
+     of clusters.
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>Use  the  <span class='cmtt-10x-x-109'>ksdist </span>function  of  the  <span class='cmtt-10x-x-109'>geostats </span>package  to  create  a  distance  matrix  of
+     Kolmogorov-Smirnov statistics for the <span class='cmtt-10x-x-109'>DZ </span>dataset. Then use the output of this function
+     to build a hierarchical clustering tree for those detrital zircon U–Pb ages. Are the results
+     consistent with the MDS configuration of Figure <a href='geostatsch12.html#mds-configuration-of-the-detrital-zircon-upb-data-samples-that-have-similar-age-distributions-such-as-y-and-t-are-characterised-by-low-ks-statistics-eg-dyt-and-plot-close-together-samples-that-have-greatly-differing-age-distributions-such-as-l-and-are-characterised-by-high-ks-statistics-eg-dl-and-plot-far-apart-on-the-mds-map-'>12.8<!-- tex4ht:ref: fig:DZmds  --></a>?
+     </dd></dl>
+   
+                                                                                       
+                                                                                       
+   <h3 class='sectionHead' id='supervised-learning2'><span class='titlemark'>18.13   </span> <a id='x20-11600018.13'></a>Supervised learning</h3>
+<!-- l. 524 --><p class='noindent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'><a id='x20-1160011'></a> The <span class='cmtt-10x-x-109'>geostats </span>package includes a dataset called <span class='cmtt-10x-x-109'>training</span>, which contains the SiO<sub class='textsubscript'><span class='cmr-10'>2</span></sub>, TiO<sub class='textsubscript'><span class='cmr-10'>2</span></sub>,
+     Al<sub class='textsubscript'><span class='cmr-10'>2</span></sub>O<sub class='textsubscript'><span class='cmr-10'>3</span></sub>, CaO, MgO, MnO, K<sub class='textsubscript'><span class='cmr-10'>2</span></sub>O and Na<sub class='textsubscript'><span class='cmr-10'>2</span></sub>O concentrations (in wt%) of 227 island arc basalts
+     (IAB), 221 mid oceanic ridge basalts (MORB), and 198 ocean island basalts (OIB). Build
+     an LDA model for the data. What is the misclassification rate of the data?
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'><a id='x20-1160022'></a>  The  <span class='cmtt-10x-x-109'>geostats </span>package  also  contains  a  second  dataset  of  IAB,  MORB  and  OIB
+     compositions  called  <span class='cmtt-10x-x-109'>test</span>.  Classify  these  data  using  the  LDA  model  obtained  under
+     question <a href='#x20-1160011'>1<!-- tex4ht:ref: it:LDA-training  --></a>. What is the misclassification rate? Compare this to the misclassification rate
+     of the <span class='cmtt-10x-x-109'>training </span>data.
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'><a id='x20-1160033'></a> Build a decision tree for the <span class='cmtt-10x-x-109'>training </span>data. What is the misclassification rate of the
+     optimal tree?
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'><a id='x20-1160044'></a> Analyse the <span class='cmtt-10x-x-109'>test </span>data with the decision tree of question <a href='#x20-1160033'>3<!-- tex4ht:ref: it:rpart-training  --></a>. How does its misclassification
+     rate compare to that of the <span class='cmtt-10x-x-109'>training </span>data? And to the LDA analysis of questions <a href='#x20-1160011'>1<!-- tex4ht:ref: it:LDA-training  --></a> and
+     <a href='#x20-1160022'>2<!-- tex4ht:ref: it:LDA-test  --></a>?
+     </dd></dl>
+   
+   <h3 class='sectionHead' id='compositional-data2'><span class='titlemark'>18.14   </span> <a id='x20-11700018.14'></a>Compositional data</h3>
+<!-- l. 556 --><p class='noindent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'><span class='cmtt-10x-x-109'>mtcars </span>is one of <span class='cmtt-10x-x-109'>R</span>’s built-in datasets. It contains a table with the fuel consumption and 10
+     aspects of automobile design and performance for 32 automobiles features in a 1974 edition of
+     ‘Motor Trend’ magazine.
+          <dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+      (a) </dt><dd class='enumerate-enumitem'><a id='x20-1170021'></a> Calculate the average fuel consumption of these 32 vehicles –which are listed in miles
+          per gallon– using the arithmetic mean.
+          </dd><dt class='enumerate-enumitem'>
+      (b) </dt><dd class='enumerate-enumitem'><a id='x20-1170032'></a>  Convert  the  data  to  European  units,  namely  litres  per  100km.  <span class='mathjax-inline'>\(x\)</span>  miles/gallon  <span class='mathjax-inline'>\(= y\)</span>
+          litres/100km, where: <div class='mathjax-block'>\[ y = \frac {235.21}{x} \]</div>
+          </dd><dt class='enumerate-enumitem'>
+      (c) </dt><dd class='enumerate-enumitem'><a id='x20-1170043'></a> Calculate the arithmetic mean fuel consumption in litres/100km.
+          </dd><dt class='enumerate-enumitem'>
+      (d) </dt><dd class='enumerate-enumitem'><a id='x20-1170054'></a> Convert the arithmetic mean number of mpg (from step <a href='#x20-1170021'>1a<!-- tex4ht:ref: it:mpg1  --></a>) to units of litres/100km.
+          How does the resulting value compare with that obtained from step <a href='#x20-1170043'>1c<!-- tex4ht:ref: it:mpg3  --></a>?
+          </dd><dt class='enumerate-enumitem'>
+      (e) </dt><dd class='enumerate-enumitem'><a id='x20-1170065'></a> Compute the geometric mean fuel consumption in mpg and litres/100km. Then
+          convert the units of these mean values and compare with the result observed under
+          step <a href='#x20-1170054'>1d<!-- tex4ht:ref: it:mpg4  --></a>.</dd></dl>
+                                                                                       
+                                                                                       
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>Load <span class='cmtt-10x-x-109'>geostats</span>’ <span class='cmtt-10x-x-109'>test </span>data into memory and plot the CaO–K<sub class='textsubscript'><span class='cmr-10'>2</span></sub>O–Na<sub class='textsubscript'><span class='cmr-10'>2</span></sub>O <span class='cmbx-10x-x-109'>subcomposition </span>on a
+     ternary diagram. Add the arithmetic and logratio mean compositions to the plot.
+     Experiment with the arguments to the <span class='cmtt-10x-x-109'>ternary </span>function to make the plot look as clear as
+     possible.
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>Perform compositional PCA on the <span class='cmtt-10x-x-109'>test </span>data and interpret the results on a biplot. Use the
+     optional <span class='cmtt-10x-x-109'>col </span>argument of the <span class='cmtt-10x-x-109'>biplot </span>function to enhance the figure.
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>Repeat the LDA exercise of Sections <a href='#supervised-learning2'>18.13<!-- tex4ht:ref: sec:ex-supervised  --></a>.<a href='#x20-1160011'>1<!-- tex4ht:ref: it:LDA-training  --></a> and <a href='#x20-1160022'>2<!-- tex4ht:ref: it:LDA-test  --></a>, but using a logratio transformation. How
+     does the transformation affect the misclassification rates?
+     </dd></dl>
+   
+   <h3 class='sectionHead' id='directional-data2'><span class='titlemark'>18.15   </span> <a id='x20-11800018.15'></a>Directional data</h3>
+<!-- l. 605 --><p class='noindent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>Consider the following two sets of compass bearings:
+     <div class='tabular'> <table class='tabular' id='TBL-87'><colgroup id='TBL-87-1g'><col id='TBL-87-1' /></colgroup><colgroup id='TBL-87-2g'><col id='TBL-87-2' /><col id='TBL-87-3' /><col id='TBL-87-4' /><col id='TBL-87-5' /><col id='TBL-87-6' /></colgroup><tr id='TBL-87-1-' style='vertical-align:baseline;'><td class='td11' id='TBL-87-1-1' style='white-space:nowrap; text-align:center;'> <span class='mathjax-inline'>\(A\)</span> </td> <td class='td11' id='TBL-87-1-2' style='white-space:nowrap; text-align:center;'>  50  </td><td class='td11' id='TBL-87-1-3' style='white-space:nowrap; text-align:center;'> 55  </td><td class='td11' id='TBL-87-1-4' style='white-space:nowrap; text-align:center;'> 40  </td><td class='td11' id='TBL-87-1-5' style='white-space:nowrap; text-align:center;'>  60  </td><td class='td11' id='TBL-87-1-6' style='white-space:nowrap; text-align:center;'> 45  </td></tr><tr id='TBL-87-2-' style='vertical-align:baseline;'><td class='td11' id='TBL-87-2-1' style='white-space:nowrap; text-align:center;'> <span class='mathjax-inline'>\(B\)</span> </td> <td class='td11' id='TBL-87-2-2' style='white-space:nowrap; text-align:center;'> 350 </td> <td class='td11' id='TBL-87-2-3' style='white-space:nowrap; text-align:center;'> 10 </td> <td class='td11' id='TBL-87-2-4' style='white-space:nowrap; text-align:center;'> 5 </td> <td class='td11' id='TBL-87-2-5' style='white-space:nowrap; text-align:center;'> 358 </td> <td class='td11' id='TBL-87-2-6' style='white-space:nowrap; text-align:center;'></td></tr></table>                                           </div>
+     <!-- l. 613 --><p class='noindent'>What is the difference of the vector means for <span class='mathjax-inline'>\(A\)</span> and <span class='mathjax-inline'>\(B\)</span>?
+     </p></dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>The <span class='cmtt-10x-x-109'>earthquakes </span>dataset in the <span class='cmtt-10x-x-109'>geostats </span>package contains two columns with the longitude and
+     latitude of 20,000 earthquakes. Extract the events that took place between longitudes <span class='mathjax-inline'>\(-90^\circ \)</span>W and +<span class='mathjax-inline'>\(90^\circ \)</span>E
+     and plot them on a Schmidt stereonet.
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>Consider the following two sets of fault measurements:
+     <div class='tabular'> <table class='tabular' id='TBL-88'><colgroup id='TBL-88-1g'><col id='TBL-88-1' /></colgroup><colgroup id='TBL-88-2g'><col id='TBL-88-2' /><col id='TBL-88-3' /><col id='TBL-88-4' /><col id='TBL-88-5' /></colgroup><colgroup id='TBL-88-6g'><col id='TBL-88-6' /><col id='TBL-88-7' /><col id='TBL-88-8' /><col id='TBL-88-9' /><col id='TBL-88-10' /></colgroup><tr id='TBL-88-1-' style='vertical-align:baseline;'><td class='td11' id='TBL-88-1-1' style='white-space:nowrap; text-align:center;'>        </td> <td class='td11' colspan='3' id='TBL-88-1-2' style='white-space:nowrap; text-align:center;'></td>         <div class='multicolumn' style='white-space:nowrap; text-align:center;'>1<sup class='textsuperscript'><span class='cmr-10'>th</span></sup> fault</div>                <td class='td11' colspan='3' id='TBL-88-1-6' style='white-space:nowrap; text-align:center;'></td>          <div class='multicolumn' style='white-space:nowrap; text-align:center;'>2<sup class='textsuperscript'><span class='cmr-10'>nd</span></sup> fault</div></tr><tr class='hline'><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr id='TBL-88-2-' style='vertical-align:baseline;'><td class='td11' id='TBL-88-2-1' style='white-space:nowrap; text-align:center;'> strike </td> <td class='td11' id='TBL-88-2-2' style='white-space:nowrap; text-align:center;'> 200 </td> <td class='td11' id='TBL-88-2-3' style='white-space:nowrap; text-align:center;'> 195 </td> <td class='td11' id='TBL-88-2-4' style='white-space:nowrap; text-align:center;'> 210 </td> <td class='td11' id='TBL-88-2-5' style='white-space:nowrap; text-align:center;'> 205 </td> <td class='td11' id='TBL-88-2-6' style='white-space:nowrap; text-align:center;'> 20 </td> <td class='td11' id='TBL-88-2-7' style='white-space:nowrap; text-align:center;'> 25 </td> <td class='td11' id='TBL-88-2-8' style='white-space:nowrap; text-align:center;'> 18 </td> <td class='td11' id='TBL-88-2-9' style='white-space:nowrap; text-align:center;'> 17  </td><td class='td11' id='TBL-88-2-10' style='white-space:nowrap; text-align:center;'> 16  </td>
+</tr><tr id='TBL-88-3-' style='vertical-align:baseline;'><td class='td11' id='TBL-88-3-1' style='white-space:nowrap; text-align:center;'>  dip   </td> <td class='td11' id='TBL-88-3-2' style='white-space:nowrap; text-align:center;'>  70  </td><td class='td11' id='TBL-88-3-3' style='white-space:nowrap; text-align:center;'>  68  </td><td class='td11' id='TBL-88-3-4' style='white-space:nowrap; text-align:center;'>  71  </td><td class='td11' id='TBL-88-3-5' style='white-space:nowrap; text-align:center;'>  67  </td> <td class='td11' id='TBL-88-3-6' style='white-space:nowrap; text-align:center;'> 10  </td><td class='td11' id='TBL-88-3-7' style='white-space:nowrap; text-align:center;'> 12  </td><td class='td11' id='TBL-88-3-8' style='white-space:nowrap; text-align:center;'>  9  </td><td class='td11' id='TBL-88-3-9' style='white-space:nowrap; text-align:center;'> 14  </td><td class='td11' id='TBL-88-3-10' style='white-space:nowrap; text-align:center;'> 11  </td></tr></table>                    </div>
+     <!-- l. 630 --><p class='noindent'>Plot the two sets of faults on a Wulff net and calculate the difference of their mean strike and
+     dip.
+     </p></dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>Which of <span class='cmtt-10x-x-109'>geostats</span>’ built-in datasets is more tightly clustered: <span class='cmtt-10x-x-109'>palaeomag </span>or <span class='cmtt-10x-x-109'>fault</span>?
+     </dd></dl>
+   
+   <h3 class='sectionHead' id='spatial-data2'><span class='titlemark'>18.16   </span> <a id='x20-11900018.16'></a>Spatial data</h3>
+<!-- l. 642 --><p class='noindent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'><a id='x20-1190011'></a> The <span class='cmtt-10x-x-109'>geostats </span>package contains a dataset called <span class='cmtt-10x-x-109'>hills</span>, which tabulates 150 topographic
+     measurements for a synthetic landscape comprised of three bivariate normal ‘hills’. Fit
+     an exponential, Gaussian and spherical model to the semivariogram. Subjectively assess
+     which model fits the empirical semivariogram best.
+                                                                                       
+                                                                                       
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>Using  the  semivariogram  model  obtained  under  question <a href='#x20-1190011'>1<!-- tex4ht:ref: it:hillsemivariogram  --></a>,  estimate  the  elevation  at
+     position <span class='mathjax-inline'>\(\{x=0,y=0\}\)</span>, and its standard error.
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>Create a contour plot of the <span class='cmtt-10x-x-109'>hills </span>dataset.
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>Using the Meuse data, create a contour map of the difference between kriging models using
+     a spherical and exponential semivariogram model.
+     </dd></dl>
+                                                                                       
+                                                                                       
+   <div class='footnotes'><a id='x20-111009x1'></a>
+<!-- l. 306 --><p class='noindent'><span class='footnote-mark'><a href='#fn1x341-bk' id='fn1x341'><sup class='textsuperscript'>1</sup></a></span><span class='mathjax-inline'>\(SS \equiv \log _2(D_z/D_q)\) </span><span class='cmr-9'>where </span><span class='mathjax-inline'>\(D_z\) </span><span class='cmr-9'>= diameter of zircon grains and </span><span class='mathjax-inline'>\(D_q\) </span><span class='cmr-9'>= diameter of quartz grains.</span></p>                                                  </div>
+<!-- l. 1 --><div class='crosslinks'><p class='noindent'>[<a href='geostatsch19.html'>next</a>] [<a href='geostatsch17.html'>prev</a>] [<a href='geostatsch17.html#tailgeostatsch17.html'>prev-tail</a>] [<a href='geostatsch18.html'>front</a>] [<a href='index.html#geostatsch18.html'>up</a>] </p></div>
+<!-- l. 1 --><p class='indent'>   <a id='tailgeostatsch18.html'></a>  </p> 
+</body> 
+</html>
